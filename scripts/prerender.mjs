@@ -102,6 +102,7 @@ for (const route of new Set(prerenderRoutes)) {
 
 await mkdir(path.join(root, '.generated'), { recursive: true });
 await writeFile(path.join(root, '.generated/markdown-pages.json'), JSON.stringify(markdownPages));
+await writeFile(path.join(root, '.generated/markdown-pages.js'), `export default ${JSON.stringify(markdownPages)};\n`);
 await writeFile(path.join(distDir, 'sitemap.md'), '# muesli page index\n\n' + markdownIndex.join('\n') + '\n');
 const agentFiles = generateAgentFiles();
 for (const [filename, content] of Object.entries(agentFiles)) {

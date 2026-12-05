@@ -1,8 +1,8 @@
 import { next } from '@vercel/functions';
-import pages from './.generated/markdown-pages.json' with { type: 'json' };
+import pages from './.generated/markdown-pages.js';
 import { prefersMarkdown } from './src/agentNegotiation.js';
 
-export const config = { matcher: ['/((?!assets/|markdown/|brand/|feature-loops/|.*\\.).*)'] };
+export const config = { matcher: ['/((?!assets/|markdown/|feature-loops/|.*\\.).*)'] };
 
 export default function middleware(request) {
   const url = new URL(request.url);
