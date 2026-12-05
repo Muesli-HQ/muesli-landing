@@ -12,6 +12,10 @@ export function renderMarkdown(html, meta) {
     .map(node => JSON.parse(node.textContent));
   const main = document.querySelector('main');
   if (!main) throw new Error(`Missing main content: ${meta.canonical}`);
+  // Browser-only feeds cannot load after an agent receives a static response.
+  for (const feed of main.querySelectorAll('.changelog-loading')) {
+    feed.innerHTML = '<p>Read the current release notes on <a href="https://github.com/Muesli-HQ/muesli/releases">GitHub Releases</a>.</p>';
+  }
   // Remove site chrome and controls, retaining article headings, tables and code.
   main.querySelectorAll('script, style, nav, footer, svg, button, video, [aria-hidden="true"]').forEach(node => node.remove());
   for (const node of main.querySelectorAll('a[href], img[src]')) {

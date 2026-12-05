@@ -8,6 +8,7 @@ export function prefersMarkdown(accept = '') {
   });
   const markdown = types.find(entry => entry.type === 'text/markdown');
   if (!markdown || markdown.q === 0) return false;
-  const html = types.find(entry => entry.type === 'text/html');
+  const html = ['text/html', 'text/*', '*/*']
+    .map(type => types.find(entry => entry.type === type)).find(Boolean);
   return !html || markdown.q > html.q || (markdown.q === html.q && markdown.index < html.index);
 }
