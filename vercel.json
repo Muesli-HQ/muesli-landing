@@ -262,5 +262,51 @@
     "deploymentEnabled": {
       "main": true
     }
-  }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Signal",
+          "value": "search=yes, ai-input=yes, ai-train=no"
+        },
+        {
+          "key": "Link",
+          "value": "<https://muesli.works/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <https://muesli.works/facts.json>; rel=\"describedby\"; type=\"application/json\", <https://muesli.works/sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+        }
+      ]
+    },
+    {
+      "source": "/markdown/(.*)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.md",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/auth.md",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        }
+      ]
+    }
+  ]
 }

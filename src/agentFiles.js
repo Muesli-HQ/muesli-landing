@@ -50,6 +50,13 @@ export function generateAgentFiles() {
 
 ${siteData.description}
 
+## Reading this site
+- All public pages: ${siteData.siteUrl}/sitemap.md
+- Structured product facts: ${siteData.siteUrl}/facts.json
+- Authentication and scope: ${siteData.siteUrl}/auth.md
+- Send Accept: text/markdown to receive page content as Markdown. Ordinary browser requests receive HTML.
+- Search indexing and use in AI answers are welcome. AI training is disallowed by our Content Signals policy.
+
 ## Brand Assets
 - Official logos, wordmarks, and social images: https://muesli.works/brand
 - Machine-readable asset index: https://muesli.works/brand/assets.json

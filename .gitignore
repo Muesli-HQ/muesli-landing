@@ -60,3 +60,6 @@ context.md
 *~
 .vercel
 docs/reports/meeting-transcription-pipeline.svg
+
+# Agent representations regenerated with every build
+.generated/

@@ -1,5 +1,6 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { markdownPath, renderMarkdown } from './agent-markdown.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -75,9 +76,17 @@ function withHeadMeta(html, meta) {
   return next;
 }
 
-for (const route of prerenderRoutes) {
+const markdownPages = {};
+const markdownIndex = [];
+for (const route of new Set(prerenderRoutes)) {
   const appHtml = render(route);
   const meta = getMeta(route);
+  const mdPath = markdownPath(route);
+  const markdown = renderMarkdown(appHtml, meta);
+  markdownPages[route] = markdown;
+  markdownIndex.push(`- [${meta.title}](https://muesli.works${mdPath}): ${meta.description}`);
+  await mkdir(path.dirname(path.join(distDir, mdPath)), { recursive: true });
+  await writeFile(path.join(distDir, mdPath), markdown);
   const html = withHeadMeta(
     template.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`),
     meta
@@ -87,9 +96,13 @@ for (const route of prerenderRoutes) {
     : path.join(distDir, route.slice(1), 'index.html');
 
   await mkdir(path.dirname(filePath), { recursive: true });
-  await writeFile(filePath, html);
+  await writeFile(filePath, html.replace('</head>', `<link rel="alternate" type="text/markdown" href="https://muesli.works${mdPath}" />
+</head>`));
 }
 
+await mkdir(path.join(root, '.generated'), { recursive: true });
+await writeFile(path.join(root, '.generated/markdown-pages.json'), JSON.stringify(markdownPages));
+await writeFile(path.join(distDir, 'sitemap.md'), '# muesli page index\n\n' + markdownIndex.join('\n') + '\n');
 const agentFiles = generateAgentFiles();
 for (const [filename, content] of Object.entries(agentFiles)) {
   await writeFile(path.join(distDir, filename), content);
