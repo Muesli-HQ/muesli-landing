@@ -1,4 +1,6 @@
-# Reading muesli.works
+# Auth.md
+
+## Reading muesli.works
 
 The public marketing pages, guides, comparisons, blog posts, brand assets, and CLI documentation at https://muesli.works require no login or API key.
 
