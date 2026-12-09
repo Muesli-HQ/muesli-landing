@@ -4,6 +4,7 @@ import { ProductMenu, HomepageFeatures, FeaturePage, CoreFeatureVisual } from '.
 import { featureRoutes, newFeatures } from './featureData.js';
 import { granolaComparison, superwhisperComparison, muesliSources, reviewed } from './evidenceComparisons.js';
 import githubStats from './githubStats.json';
+import releaseSnapshot from './releaseSnapshot.json';
 import { articlePosts } from './articlePosts.js';
 import React, { useEffect, useRef, useState } from 'react';
 import {
@@ -5379,6 +5380,28 @@ function HeroBackdrop() {
   );
 }
 
+function ReleaseAnnouncement() {
+  const [release, setRelease] = useState(releaseSnapshot);
+  useEffect(() => {
+    const controller = new AbortController();
+    const moduleUrl = '/latest-stable-release.mjs';
+    import(/* @vite-ignore */ moduleUrl)
+      .then(({ latestStableRelease }) => latestStableRelease({ signal: controller.signal }))
+      .then(({ version, notesUrl }) => {
+        if (!controller.signal.aborted) setRelease({ version, notesUrl });
+      })
+      .catch(() => {}); // The prerendered release and its notes stay paired if GitHub is unavailable.
+    return () => controller.abort();
+  }, []);
+
+  return (
+    <a className="plugin-announcement" href={release.notesUrl}>
+      <span>{`muesli ${release.version} is here`}</span>
+      <span className="plugin-announcement-link">See what’s new <ArrowRight size={14} aria-hidden="true" /></span>
+    </a>
+  );
+}
+
 function LandingPage() {
   const [stars, setStars] = useState(githubStats.stars);
   const [brewCopied, setBrewCopied] = useState(false);
@@ -5444,10 +5467,7 @@ function LandingPage() {
 
   return (
     <main className="no-graphics has-plugin-announcement">
-      <a className="plugin-announcement" href="/changelog">
-        <span>muesli 0.8.6 is here</span>
-        <span className="plugin-announcement-link">See what’s new <ArrowRight size={14} aria-hidden="true" /></span>
-      </a>
+      <ReleaseAnnouncement />
       <JsonLd data={landingStructuredData} />
       <FloatingNav className="nav">
         <a className="brand" href="#top" aria-label="muesli home">
