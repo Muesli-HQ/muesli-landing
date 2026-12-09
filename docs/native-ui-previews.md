@@ -17,7 +17,7 @@
 
 The 1100 × 780 logical canvas scales uniformly with ResizeObserver. Sidebar width is 240pt, matching the inspected app. Typography, spacing and controls retain their point dimensions at all website breakpoints. The brand uses the app's default blue accent rather than a user-specific saved accent. Native window controls are shown in a windowed presentation.
 
-The Notes documents and all names, conversations and timestamps are illustrative content. Cotypist's ghost text stays after the insertion caret. The classic recording indicator follows the native five-bar profile, distinct from the brand logo.
+The Notes documents and all names, conversations and timestamps are illustrative content. Autotype's ghost text stays after the insertion caret. The classic recording indicator follows the native five-bar profile, distinct from the brand logo.
 
 Each preview can be enlarged in a native HTML dialog. Escape and the close button dismiss it. Reduced-motion disables the visual animations.
 

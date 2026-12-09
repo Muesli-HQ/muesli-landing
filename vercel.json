@@ -22,6 +22,36 @@
       "source": "/terms.html",
       "destination": "/terms",
       "permanent": true
+    },
+    {
+      "source": "/features/cotypist",
+      "destination": "/features/autotype",
+      "permanent": true
+    },
+    {
+      "source": "/features/cotypist/",
+      "destination": "/features/autotype/",
+      "permanent": true
+    },
+    {
+      "source": "/markdown/features/cotypist.md",
+      "destination": "/markdown/features/autotype.md",
+      "permanent": true
+    },
+    {
+      "source": "/images/og/cotypist.jpg",
+      "destination": "/images/og/autotype.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/feature-loops/cotypist.mp4",
+      "destination": "/feature-loops/autotype.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/feature-loops/cotypist.webp",
+      "destination": "/feature-loops/autotype.webp",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -42,8 +72,8 @@
       "destination": "/features/vidshots/index.html"
     },
     {
-      "source": "/features/cotypist",
-      "destination": "/features/cotypist/index.html"
+      "source": "/features/autotype",
+      "destination": "/features/autotype/index.html"
     },
     {
       "source": "/features/chat-and-agents",

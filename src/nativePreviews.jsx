@@ -40,7 +40,7 @@ function WritingScreen({ dictation=false }) {
   return <div className="np-writing"><NotesDocument ghost={!dictation} dictation={dictation}/>{dictation?<div className="np-recording-pill">{[.6,.85,1,.85,.6].map((weight,i)=><i key={i} style={{'--amplitude':weight,'--delay':`${i*.07}s`}}/>)}</div>:<div className="np-key-caption"><kbd>tab</kbd> Accept suggestion <kbd>⌥ →</kbd> Accept a word</div>}</div>;
 }
 const screens = {meeting:MeetingScreen,dictation:()=> <WritingScreen dictation/>};
-const labels = {'time-turner':'Time Turner history',vidshots:'Vidshot recording','chat-and-agents':'Chat',meeting:'Meeting notes',cotypist:'Cotypist inline suggestion',dictation:'Dictation'};
+const labels = {'time-turner':'Time Turner history',vidshots:'Vidshot recording','chat-and-agents':'Chat',meeting:'Meeting notes',autotype:'Autotype inline suggestion',dictation:'Dictation'};
 function ScaledScreen({type}) {
   const ref=useRef(null);
   const [scale,setScale]=useState(.5);

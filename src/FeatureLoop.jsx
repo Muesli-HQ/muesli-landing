@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 export const loopDescriptions = {
   'time-turner': 'Rewind from the Atlas launch checklist to the pricing page in Time Turner history.',
   vidshots: 'Select the Atlas Analytics window, record a Vidshot, and see when it is ready to copy.',
-  cotypist: 'Accept one suggested word with Option and Right Arrow, then accept the rest with Tab.',
+  autotype: 'Accept one suggested word with Option and Right Arrow, then accept the rest with Tab.',
   'chat-and-agents': 'Ask about the Studio trial and see the answer with a passage from the pricing review.',
 };
 

@@ -6,7 +6,7 @@ export const featureLinks = [
   { title:'Meeting notes', description:'Record, revisit and export', href:'/meeting-notes/', Icon:CalendarDays },
   { title:'Time Turner', description:'Find your way back to your work', href:'/features/time-turner/', Icon:({size})=><NativeIcon name="time-turner" size={size}/> },
   { title:'Vidshots', description:'Show your agent what you mean', href:'/features/vidshots/', Icon:({size})=><NativeIcon name="vidshot" size={size}/> },
-  { title:'Cotypist', description:'Get suggestions as you type', href:'/features/cotypist/', Icon:Keyboard },
+  { title:'Autotype', description:'Get suggestions as you type', href:'/features/autotype/', Icon:Keyboard },
   { title:'Chat & agents', description:'Put your context to work', href:'/features/chat-and-agents/', Icon:MessageCircle },
 ];
 
@@ -39,13 +39,13 @@ export function ProductMenu() {
  return <details ref={menuRef} className="nav-feature-menu m-product-menu"><summary>Product <ChevronDown className="m-chevron" size={16} aria-hidden="true"/></summary><div className="nav-dropdown m-product-dropdown"><div className="m-product-grid">{featureLinks.map(({title,description,href,Icon})=><a href={href} key={title}><span className="m-product-icon"><Icon size={19}/></span><span><strong>{title}</strong><small>{description}</small></span><ArrowRight size={15} className="m-menu-arrow"/></a>)}</div><div className="m-product-extra"><a href="/local-first-ai/">Local-first AI <ArrowRight size={14}/></a><a href="/ios">muesli for iPhone <span>Coming soon</span></a></div></div></details>;
 }
 
-export function CoreFeatureVisual({type}) { const isMeeting=type==='meeting'; return <section className={`m-core-feature m-core-${type}`}><div><h2>{isMeeting ? 'Every conversation, ready when you need it.' : 'Your voice, right where you work.'}</h2><p>{isMeeting ? 'Record microphone and computer audio, review your transcript and keep the notes on your Mac. Import your Granola export to bring your history along.' : 'Hold your hotkey to dictate into your current app. In hands-free mode, supported Parakeet and Whisper models can show words as you speak.'}</p><a href={isMeeting ? '/blog/import-granola-notes/' : '/features/cotypist/'}>{isMeeting ? 'Bring your Granola history' : 'Meet Cotypist'} <ArrowRight size={17}/></a></div><div className="m-core-art">{isMeeting ? <NativePreview type="meeting"/> : <NativePreview type="dictation"/>}</div></section>; }
+export function CoreFeatureVisual({type}) { const isMeeting=type==='meeting'; return <section className={`m-core-feature m-core-${type}`}><div><h2>{isMeeting ? 'Every conversation, ready when you need it.' : 'Your voice, right where you work.'}</h2><p>{isMeeting ? 'Record microphone and computer audio, review your transcript and keep the notes on your Mac. Import your Granola export to bring your history along.' : 'Hold your hotkey to dictate into your current app. In hands-free mode, supported Parakeet and Whisper models can show words as you speak.'}</p><a href={isMeeting ? '/blog/import-granola-notes/' : '/features/autotype/'}>{isMeeting ? 'Bring your Granola history' : 'Meet Autotype'} <ArrowRight size={17}/></a></div><div className="m-core-art">{isMeeting ? <NativePreview type="meeting"/> : <NativePreview type="dictation"/>}</div></section>; }
 export function FeatureVisual({type}) { return <NativePreview type={type}/>; }
 
 const homeFeatures = [
  {type:'time-turner',...newFeatures['/features/time-turner'],href:'/features/time-turner/'},
  {type:'vidshots',...newFeatures['/features/vidshots'],href:'/features/vidshots/'},
- {type:'cotypist',...newFeatures['/features/cotypist'],href:'/features/cotypist/'},
+ {type:'autotype',...newFeatures['/features/autotype'],href:'/features/autotype/'},
  {type:'chat-and-agents',...newFeatures['/features/chat-and-agents'],href:'/features/chat-and-agents/'},
 ];
 export function HomepageFeatures() { return <section className="m-feature-story" id="features" aria-label="More ways to use muesli"><div className="m-feature-intro"><h2>Muesli is the home for all your context</h2><p>Your conversations, your ideas and the things you meant to come back to. Muesli keeps them close.</p></div><div className="m-feature-rows">{homeFeatures.map((f,i)=><article className={`m-feature-row m-feature-row-${f.type}`} key={f.type}><div className="m-feature-copy"><h3>{f.headline}</h3><p>{f.intro}</p><a href={f.href}>{f.cta} <ArrowRight size={18}/></a></div><div className="m-feature-stage"><FeatureVisual type={f.type}/></div></article>)}</div></section>; }
