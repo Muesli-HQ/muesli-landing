@@ -124,6 +124,18 @@
       "destination": "/docs/cli/index.html"
     },
     {
+      "source": "/docs/cli/chat",
+      "destination": "/docs/cli/chat/index.html"
+    },
+    {
+      "source": "/docs/cli/settings",
+      "destination": "/docs/cli/settings/index.html"
+    },
+    {
+      "source": "/docs/cli/mcp",
+      "destination": "/docs/cli/mcp/index.html"
+    },
+    {
       "source": "/docs/cli/meetings",
       "destination": "/docs/cli/meetings/index.html"
     },
