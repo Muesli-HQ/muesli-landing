@@ -6332,6 +6332,11 @@ main.no-graphics .hero-summary {
 .article-guide-image { margin: 28px 0; }
 .article-guide-image img { display: block; width: 100%; height: auto; border-radius: 10px; }
 .article-guide-image figcaption { margin-top: 10px; color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
+.medical-dictation-tutorial { max-width: 900px; }
+.medical-dictation-tutorial figcaption { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+.medical-dictation-tutorial button { cursor: pointer; font: inherit; font-weight: 700; padding: 8px 16px; color: #fff; background: #133453; border: 0; border-radius: 8px; }
+.medical-dictation-tutorial button:hover { background: #20496e; }
+
 .blog-featured-image img[src="/images/granola-export-guide.png"],
 .blog-card-image img[src="/images/granola-export-guide.png"] { object-fit: contain; background: #1c1e1e; }
 

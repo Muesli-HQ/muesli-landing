@@ -154,7 +154,7 @@ export const siteData = {
       title: 'Medical Dictation for Mac',
       path: '/medical-dictation-mac',
       url: 'https://muesli.works/medical-dictation-mac',
-      description: 'A healthcare dictation guide for doctors and medical professionals on Mac who want privacy-focused local speech-to-text before clinical notes move into EHR workflows.',
+      description: 'Set up MedASR for English medical dictation and MedGemma for local transcript cleanup on Apple Silicon.',
     },
     {
       title: searchGuides['/local-meeting-transcription-mac'].label,
@@ -320,7 +320,7 @@ export const siteData = {
     '/medical-dictation-mac': {
       title: 'Medical dictation for Mac and healthcare transcription · muesli',
       canonical: 'https://muesli.works/medical-dictation-mac',
-      description: 'Medical dictation for doctors and healthcare professionals on Mac: local speech-to-text on Apple Silicon, privacy-focused drafts, and how muesli compares with Dragon, Abridge, Suki, Nabla, DeepScribe, Augmedix, and Freed.',
+      description: 'Dictate English medical notes on your Mac with MedASR and clean up the draft locally with MedGemma 2 E4B. Compare this workflow with clinical scribes.',
     },
     '/local-meeting-transcription-mac': {
       title: searchGuides['/local-meeting-transcription-mac'].title,

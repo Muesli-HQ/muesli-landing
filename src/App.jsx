@@ -1011,26 +1011,23 @@ const speechToTextGuideConfigs = {
     image: solarpunkMedicalDictationMacUrl,
     imageAlt: 'Solarpunk medical dictation workspace on a MacBook with local transcript notes, a microphone, private on-device processing, and no visible human faces',
     kicker: 'Medical dictation for Mac',
-    headline: 'The best medical dictation tool might be the one that starts on your own Mac.',
-    subcopy: 'Doctors have been dictating notes forever. The part that changed is the privacy question: should every first draft, patient instruction, and clinical thought start in a cloud transcription pipeline?',
-    articleHeadline: 'Medical dictation for Mac with local speech-to-text',
-    factsEyebrow: 'Quick answer',
+    headline: 'Medical dictation on your Mac',
+    subcopy: 'Dictate a referral letter or a chart note in English. MedASR transcribes your words, then MedGemma 2 E4B cleans up the draft. Both models run on your Mac.',
+    articleHeadline: 'On-device medical dictation with MedASR and MedGemma',
+    factsEyebrow: 'Setup',
     tableEyebrow: 'Which tool fits?',
     sourceHeading: 'Product sources and healthcare AI references',
-    ctaTitle: 'Keep the first draft of clinical speech on your own Mac.',
-    ctaBody: 'muesli is open-source, Mac-native, and built around local ASR models for privacy-focused dictation and meeting transcription on Apple Silicon.',
+    ctaTitle: 'Try it with a passage from your specialty.',
+    ctaBody: 'Start with a de-identified note and check the draft against what you said.',
     lede: [
-      'Medical transcription is not a new AI category. It is one of the oldest reasons people cared about speech-to-text in the first place. Doctors dictated notes because typing after a full clinic day is miserable, because the phrasing matters, and because the fastest interface for clinical thought is still speech.',
-      'What feels new in 2026 is not that clinicians want less paperwork. That part was obvious. The new question is where the audio goes before it becomes text. muesli’s answer is intentionally narrow: if you are a doctor, therapist, dentist, nurse practitioner, clinic operator, or healthcare professional using a MacBook with Apple Silicon, the first draft should be able to start locally on your own machine.',
+      'For English medical dictation, we recommend this pair on an Apple Silicon Mac running macOS 15 or later. muesli added MedASR in 0.8.6 and MedGemma cleanup in 0.8.7. Once downloaded, both work offline.',
     ],
-    factsTitle: 'What is the right solution for medical dictation on Mac?',
+    factsTitle: 'Set up medical dictation in muesli',
+    tutorial: MedicalDictationTutorial,
     facts: [
-      ['If you need full EHR workflow', 'Look at Dragon Medical One, Dragon Copilot, Abridge, Suki, Nabla, DeepScribe, Augmedix, or Freed. They are built for clinical documentation systems, ambient scribing, coding, and health-system deployment.'],
-      ['If you need private first drafts', 'Use a local speech layer. muesli is strongest when you want referral drafts, patient instructions, chart-adjacent notes, or internal summaries to begin on your Mac before they move anywhere else.'],
-      ['If you care about patient data minimization', 'Local transcription is the cleanest default. Audio becomes text on-device instead of starting as another cloud upload, vendor workspace item, or ambient recording pipeline.'],
-      ['If you use Apple Silicon', 'Modern local ASR models such as Parakeet, Whisper, and Qwen3 ASR make private Mac dictation much more practical than the old “local models are toys” story.'],
-      ['If you need clinical compliance sign-off', 'Treat muesli as software your organization still needs to evaluate. Local-first architecture helps the privacy story, but it is not a replacement for policy, consent, BAA review, or clinical documentation controls.'],
-      ['If you want the honest answer', 'muesli is not trying to be Epic. It is trying to be the local speech-to-text layer before Epic, email, notes, documents, or your approved clinical system.'],
+      ['Choose MedASR for dictation', 'In Models, find MedASR under Dictation. Review the terms, download the model, and choose Set Active.'],
+      ['Choose MedGemma for cleanup', 'Under Models → Cleanup, download MedGemma 2 E4B after reviewing its terms. Choose Use for Cleanup, then turn on AI transcript cleanup in Settings.'],
+      ['Dictate and review', 'Place your cursor in a draft, hold your dictation hotkey, speak, and release. Check the result against what you said, especially medication names, doses, left and right, and words like “no.”'],
     ],
     sections: [
       {
@@ -1071,6 +1068,7 @@ const speechToTextGuideConfigs = {
       ],
     },
     relatedLinks: [
+      ['Try MedASR and MedGemma on Mac', '/blog/medical-dictation-mac-medasr/', 'Test the setup with a sample dictation and see what Google measured for MedASR.'],
       ['Mac dictation app', '/mac-dictation-app', 'How muesli works as a local speech-to-text layer across everyday Mac apps.'],
       ['Offline dictation for Mac', '/offline-dictation-mac', 'Why local ASR matters when you do not want every spoken draft to start with a cloud upload.'],
       ['Apple Neural Engine speech-to-text on Mac', '/apple-neural-engine-speech-to-text-mac', 'How Apple Silicon changes the latency and privacy tradeoffs for local transcription.'],
@@ -1078,6 +1076,7 @@ const speechToTextGuideConfigs = {
       ['Bot-free meeting notes', '/bot-free-meeting-notes', 'For care-team discussions where the Mac already in the call can capture notes without adding a meeting bot.'],
     ],
     sources: [
+      ['muesli 0.8.7 release notes', 'https://github.com/Muesli-HQ/muesli/releases/tag/v0.8.7'],
       ['Microsoft Dragon Medical One', 'https://www.microsoft.com/en-us/health-solutions/clinical-workflow/dragon-medical-one'],
       ['Microsoft Dragon Copilot', 'https://www.microsoft.com/en-us/health-solutions/clinical-workflow/dragon-copilot'],
       ['Abridge clinical conversations platform', 'https://www.abridge.com/product'],
@@ -1353,8 +1352,8 @@ const blogPostEntries = [
   ...articlePosts.map(post => ({ ...post, excerpt: post.description })),
   {
     path: '/medical-dictation-mac',
-    title: 'The best medical dictation tool might start on your own Mac',
-    excerpt: 'A privacy-first look at medical dictation, clinical scribes, and the local speech-to-text layer doctors can control before notes enter an approved system.',
+    title: 'Medical dictation on your Mac',
+    excerpt: 'Set up MedASR and MedGemma for local dictation, and compare the workflow with a clinical scribe.',
     category: 'Healthcare',
     tags: ['Healthcare', 'Privacy', 'Local AI'],
     date: '2026-07-06',
@@ -3033,6 +3032,23 @@ function ArticleShareBar({ route, title }) {
   );
 }
 
+function MedicalDictationTutorial() {
+  const [playing, setPlaying] = useState(false);
+  const base = '/tour/0.8.7/medical-dictation';
+  return (
+    <figure className="article-guide-image medical-dictation-tutorial">
+      <img src={base + (playing ? '.gif' : '.webp')} width="900" height="560" loading="lazy"
+        alt={playing ? 'Choose MedASR for dictation, select MedGemma 2 E4B for cleanup, then enable AI transcript cleanup in Settings.' : 'MedASR model card in muesli’s Dictation tab with the Download button.'} />
+      <figcaption>
+        <button type="button" onClick={() => setPlaying(!playing)}>
+          {playing ? 'Stop tutorial' : 'Play setup tutorial'}
+        </button>
+        <span>MedASR and MedGemma · 23 seconds</span>
+      </figcaption>
+    </figure>
+  );
+}
+
 function ArticleInline({ text }) {
   return text.split(/(\[[^\]]+\]\((?:https?:\/\/|\/(?!\/))[^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g).map((part, index) => {
     if (part.startsWith('**') && part.endsWith('**')) return <strong key={index}>{part.slice(2, -2)}</strong>;
@@ -3099,6 +3115,8 @@ function BodhanArticle({ post }) {
             ? <blockquote key={index}>{block.text}</blockquote>
           : block.type === 'tweet'
             ? <div className="article-tweet" key={block.url}><blockquote className="twitter-tweet" data-dnt="true" data-conversation="none" data-theme="light"><p>{block.text}</p><a href={block.url}>{block.author} · {block.date}</a></blockquote></div>
+          : block.type === 'medicalDictationTutorial'
+            ? <MedicalDictationTutorial key={index} />
           : block.type === 'image'
             ? <figure className="article-guide-image" key={index}><a href={block.src} target="_blank" rel="noreferrer" aria-label="Open the three-step export guide at full size"><img src={block.src} alt={block.alt} width={block.width} height={block.height} loading="lazy" /></a><figcaption>Granola’s official export. Select the image to view it at full size.</figcaption></figure>
           : block.type === 'orderedList'
@@ -4626,6 +4644,7 @@ function SpeechToTextGuidePage({ route }) {
             <span>{config.factsEyebrow || 'Model map'}</span>
             <h2>{config.factsTitle}</h2>
           </div>
+          {config.tutorial && <config.tutorial />}
           <div className="seo-card-grid seo-guide-fact-grid">
             {config.facts.map(([title, body]) => (
               <article key={title}>
