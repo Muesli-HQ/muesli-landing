@@ -56,11 +56,11 @@ export default function DocsPage({ route }) {
       '@context': 'https://schema.org', '@type': 'TechArticle',
       headline: page.title, description: page.description,
       url: `https://muesli.works${route}/`, inLanguage: 'en',
-      publisher: { '@type': 'Organization', name: 'Muesli', url: 'https://muesli.works/' },
+      publisher: { '@type': 'Organization', name: 'muesli', url: 'https://muesli.works/' },
     }).replace(/</g, '\\u003c')}</script>
     <a className="docs-skip" href="#docs-content">Skip to content</a>
     <header className="docs-topbar"><div className="docs-topbar-inner">
-      <a className="docs-brand" href="/" aria-label="Muesli home"><img src={iconUrl} alt="" />muesli<span>docs</span></a>
+      <a className="docs-brand" href="/" aria-label="muesli home"><img src={iconUrl} alt="" />muesli<span>docs</span></a>
       <div className="docs-top-actions"><a className="docs-github" href="https://github.com/Muesli-HQ/muesli"><Github size={17} /><span>GitHub</span></a><a className="docs-download download-cta" href="/download/">Download</a>
       <div className="docs-themes" role="group" aria-label="Color theme">{[['light', Sun], ['dark', Moon], ['system', Monitor]].map(([value, Icon]) => <button key={value} type="button" aria-label={`${value[0].toUpperCase() + value.slice(1)} theme`} aria-pressed={theme === value} title={`${value} theme`} onClick={() => chooseTheme(value)}><Icon size={16} /></button>)}</div></div>
     </div></header>
@@ -71,7 +71,7 @@ export default function DocsPage({ route }) {
         <details className="docs-mobile-toc"><summary>On this page</summary><nav aria-label="Page sections">{page.sections.map(section => <a href={`#${section.id}`} key={section.id}>{section.title}</a>)}</nav></details>
         {page.sections.map(section => <section id={section.id} key={section.id}><h2><a href={`#${section.id}`}>{section.title}</a></h2>{section.code && <CodeBlock>{section.code}</CodeBlock>}{section.text?.map(text => <p key={text}>{text}</p>)}{section.items && <div className="docs-topic-grid">{section.items.map(item => <a className="docs-topic" id={item.id} href={`${item.path}/`} key={item.path}><strong>{item.label}<ArrowRight size={16} /></strong><span>{item.summary}</span></a>)}</div>}{section.after && <p>{section.after}</p>}{section.link && <a className="docs-text-link" href={section.link[0]}>{section.link[1]} <ArrowRight size={16} /></a>}</section>)}
         <div className="docs-next">{adjacentRoutes.map(path => <a href={`${path}/`} key={path}>{docLabels[path]} <ArrowRight size={16} /></a>)}</div>
-        <footer className="docs-footer"><span>© 2026 Muesli</span><div><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/">Back to Muesli ↗</a></div></footer>
+        <footer className="docs-footer"><span>© 2026 muesli</span><div><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/">Back to muesli ↗</a></div></footer>
       </article>
       <aside className="docs-toc"><p>On this page</p><nav aria-label="On this page">{page.sections.map(section => <a href={`#${section.id}`} key={section.id} aria-current={active === section.id ? 'location' : undefined}>{section.title}</a>)}</nav></aside>
     </div>

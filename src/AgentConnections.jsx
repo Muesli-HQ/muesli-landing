@@ -4,7 +4,7 @@ import iconUrl from '../docs/icon.png';
 import './agentConnections.css';
 
 const agents = {
-  chatgpt: { name: 'ChatGPT', logo: '/images/agents/chatgpt.svg', prompt: 'What did we decide about the launch? Pull out the next steps.', tasks: ['Find the launch discussion', 'Read the transcript and notes', 'Turn decisions into next steps'], link: 'https://chatgpt.com/plugins/plugins_6abe2bb24af081919ea718e221cfdafa', cta: 'Get the Muesli plugin', detail: 'Use the Muesli plugin in a session with access to your Mac’s local tools.' },
+  chatgpt: { name: 'ChatGPT', logo: '/images/agents/chatgpt.svg', prompt: 'What did we decide about the launch? Pull out the next steps.', tasks: ['Find the launch discussion', 'Read the transcript and notes', 'Turn decisions into next steps'], link: 'https://chatgpt.com/plugins/plugins_6abe2bb24af081919ea718e221cfdafa', cta: 'Get the muesli plugin', detail: 'Use the muesli plugin in a session with access to your Mac’s local tools.' },
   claude: { name: 'Claude Code', logo: '/images/agents/claude.svg', prompt: 'Read the product review. Make an implementation plan for this repo.', tasks: ['Find the product review', 'Read the meeting alongside the code', 'Draft an implementation plan'], link: '/docs/agents/', cta: 'Set up Claude Code', detail: 'Give Claude Code access to muesli-cli on the Mac where your meetings live.' },
 };
 
@@ -43,7 +43,7 @@ export default function AgentConnections() {
       </button>
       <div className="agent-node agent-node-muesli">
         <span className="agent-muesli-orbit" aria-hidden="true" />
-        <span className="agent-muesli-icon"><img src={iconUrl} width="100" height="100" alt="Muesli" /></span>
+        <span className="agent-muesli-icon"><img src={iconUrl} width="100" height="100" alt="muesli" /></span>
         <span className="agent-muesli-name">muesli</span><span className="agent-node-caption">Your conversations, on your Mac</span>
       </div>
       <button type="button" className="agent-node agent-node-claude" aria-pressed={selected === 'claude'} aria-controls="agent-workflow-preview" onClick={() => setSelected('claude')}>

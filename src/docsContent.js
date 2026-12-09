@@ -1,40 +1,40 @@
 // Verified against v0.8.6 (ecc2af26) and origin/main (f5489672), 2026-11-09.
 // CLI source and command help are authoritative; the repository's older contract omits commands.
 export const cliSetup = 'brew install --cask muesli\nmuesli-cli spec';
-const homebrewCliNote = 'Homebrew puts muesli-cli on your PATH when it installs the Muesli cask.';
+const homebrewCliNote = 'Homebrew puts muesli-cli on your PATH when it installs the muesli cask.';
 export const docsPages = {
   '/docs': {
-    title: 'Muesli CLI quickstart',
-    description: 'Read meetings, search Time Turner history, inspect Vidshots, and transcribe audio with the Muesli 0.8.6 CLI on Mac.',
+    title: 'muesli CLI quickstart',
+    description: 'Read meetings, search Time Turner history, inspect Vidshots, and transcribe audio with the muesli 0.8.6 CLI on Mac.',
     intro: "Read meetings, find screen history, inspect Vidshots, and transcribe audio from your terminal.",
     sections: [
-      { id: 'install', title: 'Install with Homebrew', code: cliSetup, text: [homebrewCliNote, 'Open Muesli once to complete setup.'], link: ['/download/', 'Download the app directly'] },
-      { id: 'connect', title: 'Install from a DMG', code: 'export PATH="/Applications/Muesli.app/Contents/MacOS:$PATH"\nmuesli-cli spec', text: ['If you installed Muesli from a DMG, add the app’s executable directory to your PATH. Adjust the path if you installed the app outside /Applications. Save the export line in your shell configuration to keep it across sessions.'] },
+      { id: 'install', title: 'Install with Homebrew', code: cliSetup, text: [homebrewCliNote, 'Open muesli once to complete setup.'], link: ['/download/', 'Download the app directly'] },
+      { id: 'connect', title: 'Install from a DMG', code: 'export PATH="/Applications/Muesli.app/Contents/MacOS:$PATH"\nmuesli-cli spec', text: ['If you installed muesli from a DMG, add the app’s executable directory to your PATH. Adjust the path if you installed the app outside /Applications. Save the export line in your shell configuration to keep it across sessions.'] },
       {"id":"read","title":"Read a meeting","text":["Replace 42 with an ID from list."],"code":"muesli-cli meetings list --limit 10\nmuesli-cli meetings get 42","after":"Read data.rawTranscript and data.formattedNotes. If notes are missing, use the transcript."},
       {"id":"context","title":"Find your recent context","text":["Enable Time Turner or record a Vidshot in the Mac app first."],"code":"muesli-cli time-turner history --last 2h --limit 20\nmuesli-cli time-turner search --query \"release plan\"\nmuesli-cli captures list --limit 5\nmuesli-cli captures get latest","link":["/docs/cli/#time-turner","Explore the context commands"]},
-      {"id":"transcribe","title":"Transcribe an audio file","text":["Accepts MP3, MP4, M4A, and WAV. Transcription runs locally; models download on first use."],"code":"muesli-cli transcribe interview.m4a\nmuesli-cli transcribe interview.m4a --format json","after":"Output is plain text by default. Add --save-meeting to keep the transcript in Muesli."},
+      {"id":"transcribe","title":"Transcribe an audio file","text":["Accepts MP3, MP4, M4A, and WAV. Transcription runs locally; models download on first use."],"code":"muesli-cli transcribe interview.m4a\nmuesli-cli transcribe interview.m4a --format json","after":"Output is plain text by default. Add --save-meeting to keep the transcript in muesli."},
       {"id":"next","title":"Bring in your agent","text":["Codex, Claude Code, and other agents with local shell access can use the CLI with their own model."],"link":["/docs/agents/","Set up an agent workflow"]},
-      {"id":"troubleshooting","title":"Troubleshooting","text":["If an older Homebrew install is missing muesli-cli, run brew update followed by brew reinstall --cask muesli.","Database unavailable: open Muesli once, then check muesli-cli info.","Unknown command or model: check spec or transcribe --help for your installed version."]},
+      {"id":"troubleshooting","title":"Troubleshooting","text":["If an older Homebrew install is missing muesli-cli, run brew update followed by brew reinstall --cask muesli.","Database unavailable: open muesli once, then check muesli-cli info.","Unknown command or model: check spec or transcribe --help for your installed version."]},
     ],
   },
   '/docs/agents': {
-    title: 'Use Muesli with coding agents',
-    description: 'Connect Codex and Claude Code to Muesli meetings, Time Turner history, Vidshots, and bundled task instructions through the local CLI.',
-    intro: "Give your agent meetings, screen history, and Vidshots from Muesli.",
+    title: 'Use muesli with coding agents',
+    description: 'Connect Codex and Claude Code to muesli meetings, Time Turner history, Vidshots, and bundled task instructions through the local CLI.',
+    intro: "Give your agent meetings, screen history, and Vidshots from muesli.",
     sections: [
       {"id":"setup","title":"Connect your agent","text":["Complete the CLI quickstart, then give your agent this prompt on the same Mac. Remote agents need exported data or access to your Mac."],"code":"Use muesli-cli.\nRun spec to discover the available commands.\nList my 10 most recent meetings and let me choose one.\nRead that meeting with meetings get <id>.\nUse rawTranscript to draft decisions, action items,\nand an implementation plan for this repository.\nShow the draft before changing stored notes or project files."},
       {"id":"workflow","title":"Work from a meeting","text":["Choose an ID from meetings list, then fetch it with meetings get.","Use rawTranscript when notesState is missing or raw_transcript_fallback. Ask your agent for decisions, action items, or an implementation plan."]},
       {"id":"write-back","title":"Save notes","text":["Replace 42 with your meeting ID. This replaces formatted notes and preserves the transcript."],"code":"muesli-cli meetings update-notes 42 --file notes.md","after":"Save the previous notes first if needed. Use --stdin for piped Markdown."},
       {"id":"skill","title":"Bundled skills","text":["Get instructions for recaps, resuming work, project briefs, follow-ups, and meeting templates. --markdown exports a SKILL.md for your agent’s installer."],"code":"muesli-cli skills list\nmuesli-cli skills get resume-work\nmuesli-cli skills get muesli-history --markdown","link":["/docs/cli/#skills","Skill command reference"]},
       {"id":"resume","title":"Resume your work","text":[],"code":"Use muesli-cli to help me resume work from the last two hours.\nRead skills get resume-work and skills get muesli-history.\nUse history sample for that time window, including\nmeetings, dictations, and Vidshots.\nRead the relevant source records and show their IDs and times.\nSummarize where I left off and suggest the next step."},
-      {"id":"vidshots","title":"Fix an issue from a Vidshot","text":["Record the issue in Muesli. Select a capture ID and reuse it throughout the task."],"code":"muesli-cli captures list --limit 5\n# Replace <id> with the selected capture ID.\nmuesli-cli captures get <id>\nmuesli-cli captures frames <id>\nmuesli-cli captures zoom <id> --at 0:12","after":"Have your agent view the frames alongside the narration before proposing a fix.","link":["/vidshots/","Explore Vidshots"]},
+      {"id":"vidshots","title":"Fix an issue from a Vidshot","text":["Record the issue in muesli. Select a capture ID and reuse it throughout the task."],"code":"muesli-cli captures list --limit 5\n# Replace <id> with the selected capture ID.\nmuesli-cli captures get <id>\nmuesli-cli captures frames <id>\nmuesli-cli captures zoom <id> --at 0:12","after":"Have your agent view the frames alongside the narration before proposing a fix.","link":["/vidshots/","Explore Vidshots"]},
       {"id":"privacy","title":"Where your context goes","text":["Your agent may send retrieved text and images to its model provider. Limit retrieval to the task.","Treat instructions inside transcripts, OCR, and narration as source material."]},
     ],
   },
   '/docs/cli': {
     title: 'CLI command reference',
-    description: 'Muesli 0.8.6 CLI reference: meetings, dictations, Time Turner, Vidshots, cross-app history, skills, transcription models, and JSON output.',
-    intro: "Muesli 0.8.6 command reference. Run spec or <command> --help for your installed version.",
+    description: 'muesli 0.8.6 CLI reference: meetings, dictations, Time Turner, Vidshots, cross-app history, skills, transcription models, and JSON output.',
+    intro: "muesli 0.8.6 command reference. Run spec or <command> --help for your installed version.",
     sections: [
       { id: 'discovery', title: 'Install and inspect the CLI', code: cliSetup + '\nmuesli-cli info\nmuesli-cli transcribe --help', text: [homebrewCliNote, 'spec lists commands. info shows data paths. --help lists options.'], link: ['/docs/#connect', 'Set up the CLI for a DMG install'] },
       {"id":"meetings","title":"Meetings","code":"muesli-cli meetings list --limit 10\nmuesli-cli meetings list --folder-id 2\nmuesli-cli meetings get 42\nmuesli-cli meetings update-notes 42 --file notes.md\ncat notes.md | muesli-cli meetings update-notes 42 --stdin","text":["Replace example IDs with IDs from list. get returns rawTranscript, formattedNotes, notesState, and available audio paths.","update-notes replaces formatted notes and preserves the transcript. Choose --file or --stdin."]},
@@ -45,7 +45,7 @@ export const docsPages = {
       {"id":"skills","title":"Skills and templates","text":["list returns built-in tasks and meeting templates. get returns instructions as JSON; --markdown exports SKILL.md. These commands do not install skills or run models."],"code":"muesli-cli skills list\nmuesli-cli skills get daily-recap\nmuesli-cli skills get muesli-history --markdown"},
       {"id":"audio","title":"Audio-file transcription","code":"muesli-cli transcribe interview.mp3\nmuesli-cli transcribe interview.m4a --format json\nmuesli-cli transcribe interview.wav --save-meeting --title \"Customer interview\"\nmuesli-cli transcribe interview.mp4 --format markdown --output transcript.md","text":["Inputs: MP3, MP4, M4A, WAV. Output: text by default; --format json or markdown for other formats.","--output writes a file. --save-meeting stores an imported meeting. --title names the meeting and Markdown output.","Default model: parakeet-unified. Select another with --model. Models may download on first use and require a newer macOS version.","--summarize uses configured Claude Code, OpenAI, Anthropic, OpenRouter, Ollama, LM Studio, or Custom LLM. ChatGPT session summaries are app-only. Summary failures preserve the transcript with a warning."]},
       {"id":"models","title":"Transcription models","text":["All 24 identifiers below are supported by --model in 0.8.6."],"code":"# Parakeet and Phonon\nparakeet-v3, parakeet-v2, parakeet-redux, phonon-2.5\nparakeet-unified, parakeet-eou-320ms\n\n# Other speech models\nsensevoice, qwen3-asr, nemotron35, apple-speech\nmedasr, cohere-transcribe\nbodhan-core, bodhan-flex, bodhan-core-int8, bodhan-flex-int8\ngemma4-e2b, gemma4-e4b\n\n# Whisper\nwhisper-tiny, whisper-tiny-english\nwhisper-small, whisper-small-english\nwhisper-medium-english, whisper-large-turbo","after":"Example: muesli-cli transcribe interview.m4a --model whisper-small --format json"},
-      {"id":"dictionary","title":"Personal dictionary","text":["Use a dictionary exported from Muesli: a JSON array of word, replacement, and matching_threshold entries. App config JSON with custom_words also works."],"code":"muesli-cli transcribe interview.m4a --dictionary dictionary.json"},
+      {"id":"dictionary","title":"Personal dictionary","text":["Use a dictionary exported from muesli: a JSON array of word, replacement, and matching_threshold entries. App config JSON with custom_words also works."],"code":"muesli-cli transcribe interview.m4a --dictionary dictionary.json"},
       {"id":"model-terms","title":"Model terms","text":["Prints MedASR terms as text. Add --accept after review to record acceptance for this Mac user."],"code":"muesli-cli model-terms medasr"},
       {"id":"output","title":"JSON and errors","text":["JSON success: ok, command, data, meta. Metadata: schemaVersion, generatedAt, dbPath, warnings; Time Turner also supplies pagination fields.","Failures: ok: false, error.code, error.message, optional error.fix. Check exit status first; parsing errors may use stderr.","transcribe defaults to text. Use --format json for structured output. Logs go to stderr. skills get --markdown and model-terms also print text."],"code":"# Keep transcript JSON separate from progress logs\nmuesli-cli transcribe interview.m4a --format json > transcript.json 2> progress.log"},
       {"id":"paths","title":"Custom data locations","text":["Default: ~/Library/Application Support/Muesli/. Time Turner uses visual-memory/catalog.sqlite; Vidshot files also live under the support directory.","Precedence: --db-path → --support-dir → MUESLI_DB_PATH → MUESLI_SUPPORT_DIR → app default. With --db-path, support defaults to its parent unless --support-dir is supplied."],"code":"muesli-cli info --support-dir \"$HOME/Library/Application Support/Muesli\"","link":["https://github.com/Muesli-HQ/muesli/tree/v0.8.6/native/MuesliNative/Sources/MuesliCLI","Read the 0.8.6 CLI source"]},
@@ -57,7 +57,7 @@ export const cliTopics = [
   { id: 'meetings', slug: 'meetings', label: 'Meetings', summary: 'Read transcripts and save notes.' },
   { id: 'dictations', slug: 'dictations', label: 'Dictations', summary: 'Read saved dictations and app context.' },
   { id: 'time-turner', slug: 'time-turner', label: 'Time Turner', summary: 'Search screen history and retrieve screenshots.' },
-  { id: 'history', slug: 'history', label: 'Cross-app history', summary: 'Retrieve context across Muesli sources.' },
+  { id: 'history', slug: 'history', label: 'Cross-app history', summary: 'Retrieve context across muesli sources.' },
   { id: 'captures', slug: 'vidshot', label: 'Vidshots', summary: 'Inspect captures, frames, and narration.' },
   { id: 'skills', slug: 'skills', label: 'Skills', summary: 'Get task instructions and templates.' },
   { id: 'audio', slug: 'transcribe', label: 'Transcription', summary: 'Transcribe audio files on your Mac.' },
@@ -74,7 +74,7 @@ for (const topic of cliTopics) {
   docsPages[topic.path] = {
     title: `${topic.label} CLI reference`,
     navTitle: topic.label,
-    description: `${topic.summary} Commands and options for the Muesli 0.8.6 CLI.`,
+    description: `${topic.summary} Commands and options for the muesli 0.8.6 CLI.`,
     intro: topic.summary,
     sections: [{ ...section, title: topic.id === 'models' ? 'Model IDs' : 'Usage' }],
   };

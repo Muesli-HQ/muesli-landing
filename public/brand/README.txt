@@ -1,6 +1,6 @@
-Official Muesli app icon, monochrome variants, outlined wordmarks, logo lockups, and social preview images.
+Official muesli app icon, monochrome variants, outlined wordmarks, logo lockups, and social preview images.
 
-Use these assets when referring to Muesli. Preserve proportions, leave clear space, and choose a version with good contrast. Partner logos in article artwork belong to their respective owners.
+Use these assets when referring to muesli. Preserve proportions, leave clear space, and choose a version with good contrast. Partner logos in article artwork belong to their respective owners.
 
 Source: https://muesli.works/brand
 Asset index: https://muesli.works/brand/assets.json
@@ -35,15 +35,15 @@ Light blue waveform and lowercase muesli wordmark on #080e16, matching the siteâ
 
 Primary wordmark
 https://muesli.works/brand/muesli-wordmark-primary.svg
-Lowercase Muesli lettering, supplied as outlined paths so no font installation is needed.
+Lowercase muesli lettering, supplied as outlined paths so no font installation is needed.
 
 Black wordmark
 https://muesli.works/brand/muesli-wordmark-black.svg
-Lowercase Muesli lettering, supplied as outlined paths so no font installation is needed.
+Lowercase muesli lettering, supplied as outlined paths so no font installation is needed.
 
 White wordmark
 https://muesli.works/brand/muesli-wordmark-white.svg
-Lowercase Muesli lettering, supplied as outlined paths so no font installation is needed.
+Lowercase muesli lettering, supplied as outlined paths so no font installation is needed.
 
 Website preview
 https://muesli.works/og-muesli.jpg
@@ -61,7 +61,7 @@ GitHub repository preview
 https://muesli.works/brand/repository-open-graph.png
 Illustrated repository sharing card with the Nunito wordmark; matches the website and README artwork.
 
-Muesli on Hugging Face
+muesli on Hugging Face
 https://muesli.works/images/muesli-hugging-face-banner.webp
 Article banner for our published models and Apple Silicon ports. Includes the Hugging Face logo.
 
@@ -69,6 +69,6 @@ Granola export guide
 https://muesli.works/images/granola-export-guide.png
 The three-step export illustration used in the Granola import article.
 
-Muesli on ChatGPT
+muesli on ChatGPT
 https://muesli.works/images/muesli-chatgpt-plugin-live.webp
-Article banner announcing the Muesli ChatGPT plugin. Includes the ChatGPT logo.
+Article banner announcing the muesli ChatGPT plugin. Includes the ChatGPT logo.

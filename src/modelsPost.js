@@ -1,8 +1,8 @@
 export const modelsPost = {
   "path": "/blog/muesli-models-hugging-face",
-  "title": "Muesli models are on Hugging Face",
-  "seoTitle": "Muesli Cleanup Models and Apple Silicon Ports on Hugging Face",
-  "description": "Download Muesli dictation cleanup models in MLX, GGUF, and LiteRT formats, plus CoreML speech recognition ports for Apple Silicon.",
+  "title": "muesli models are on Hugging Face",
+  "seoTitle": "muesli Cleanup Models and Apple Silicon Ports on Hugging Face",
+  "description": "Download muesli dictation cleanup models in MLX, GGUF, and LiteRT formats, plus CoreML speech recognition ports for Apple Silicon.",
   "date": "2026-10-26",
   "category": "Model Guides",
   "tags": [
@@ -12,14 +12,14 @@ export const modelsPost = {
   ],
   "readTime": "3 min read",
   "image": "/images/muesli-hugging-face-banner.webp",
-  "imageAlt": "Muesli’s blue waveform logo beside the yellow Hugging Face logo, above the words Muesli models on Hugging Face.",
+  "imageAlt": "muesli’s blue waveform logo beside the yellow Hugging Face logo, above the words muesli models on Hugging Face.",
   "imageWidth": 1774,
   "imageHeight": 887,
   "imageInBody": false,
   "blocks": [
     {
       "type": "paragraph",
-      "text": "We are publishing the models we fine-tune and port for Muesli on [Muesli HQ on Hugging Face](https://huggingface.co/Muesli-HQ). Download the weights, read the prompts, and use them in your own local speech tools under each model’s license."
+      "text": "We are publishing the models we fine-tune and port for muesli on [muesli HQ on Hugging Face](https://huggingface.co/Muesli-HQ). Download the weights, read the prompts, and use them in your own local speech tools under each model’s license."
     },
     {
       "type": "paragraph",
@@ -71,7 +71,7 @@ export const modelsPost = {
     },
     {
       "type": "paragraph",
-      "text": "Start with the [Muesli model collection](https://huggingface.co/Muesli-HQ/models), or explore the [Muesli source code](https://github.com/Muesli-HQ/muesli). For the app, [download Muesli](https://muesli.works/download/). Our [Bodhan CoreML and MLX guide](https://muesli.works/blog/bodhan-coreml-mlx-apple-silicon/) goes deeper into the Apple ports."
+      "text": "Start with the [muesli model collection](https://huggingface.co/Muesli-HQ/models), or explore the [muesli source code](https://github.com/Muesli-HQ/muesli). For the app, [download muesli](https://muesli.works/download/). Our [Bodhan CoreML and MLX guide](https://muesli.works/blog/bodhan-coreml-mlx-apple-silicon/) goes deeper into the Apple ports."
     }
   ],
   "imageBanner": true

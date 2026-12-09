@@ -1,7 +1,7 @@
 export const medasrPost = {
   "path": "/blog/medical-dictation-mac-medasr",
   "title": "Medical dictation on Mac with Google MedASR",
-  "seoTitle": "Medical Dictation on Mac with Google MedASR | Muesli",
+  "seoTitle": "Medical Dictation on Mac with Google MedASR | muesli",
   "description": "Use Google MedASR to dictate medical terminology on an Apple Silicon Mac. Try a sample report, check the transcript, and compare the published accuracy results.",
   "date": "2026-11-11",
   "category": "Model Guides",
@@ -23,11 +23,11 @@ export const medasrPost = {
     },
     {
       "type": "paragraph",
-      "text": "In Muesli 0.8.6, we added Google’s MedASR to the dictation hotkey. It’s a speech model trained on English physician dictations. Hold the key, speak in the vocabulary you use at work, and release. Muesli types the draft at your cursor. Your Mac handles the transcription, including when you’re offline. [Muesli 0.8.6 release notes](https://github.com/Muesli-HQ/muesli/releases/tag/v0.8.6)"
+      "text": "In muesli 0.8.6, we added Google’s MedASR to the dictation hotkey. It’s a speech model trained on English physician dictations. Hold the key, speak in the vocabulary you use at work, and release. muesli types the draft at your cursor. Your Mac handles the transcription, including when you’re offline. [muesli 0.8.6 release notes](https://github.com/Muesli-HQ/muesli/releases/tag/v0.8.6)"
     },
     {
       "type": "paragraph",
-      "text": "MedASR is still an unusual option in a Mac dictation app. Handy also offers it. For Muesli, we converted the model to Apple’s Core ML format and published the weights. The same model handles a sentence you dictate live and a recording you transcribe later. [Our Core ML model](https://huggingface.co/Muesli-HQ/medasr-coreml) · [Handy’s model list](https://models.handy.computer/models/medasr/)"
+      "text": "MedASR is still an unusual option in a Mac dictation app. Handy also offers it. For muesli, we converted the model to Apple’s Core ML format and published the weights. The same model handles a sentence you dictate live and a recording you transcribe later. [Our Core ML model](https://huggingface.co/Muesli-HQ/medasr-coreml) · [Handy’s model list](https://models.handy.computer/models/medasr/)"
     },
     {
       "type": "heading",
@@ -35,15 +35,15 @@ export const medasrPost = {
     },
     {
       "type": "paragraph",
-      "text": "On an Apple Silicon Mac running macOS 14.2 or later, open **Models → Dictation** in Muesli. Find **MedASR**, review Google’s terms, and choose **Agree & Continue**. Download the model and set it active. It takes about 212 MB on disk. [MedASR setup](https://github.com/Muesli-HQ/muesli/blob/v0.8.6/docs/medasr.md)"
+      "text": "On an Apple Silicon Mac running macOS 14.2 or later, open **Models → Dictation** in muesli. Find **MedASR**, review Google’s terms, and choose **Agree & Continue**. Download the model and set it active. It takes about 212 MB on disk. [MedASR setup](https://github.com/Muesli-HQ/muesli/blob/v0.8.6/docs/medasr.md)"
     },
     {
       "type": "paragraph",
-      "text": "For a first pass, open a blank note and dictate “Small left pleural effusion. No pneumothorax.” Read the sample back. Did it keep *left*? Did it keep *no*? Try saying “new paragraph” before the impression. Muesli turns that spoken cue into a paragraph break."
+      "text": "For a first pass, open a blank note and dictate “Small left pleural effusion. No pneumothorax.” Read the sample back. Did it keep *left*? Did it keep *no*? Try saying “new paragraph” before the impression. muesli turns that spoken cue into a paragraph break."
     },
     {
       "type": "paragraph",
-      "text": "A family physician preparing a teaching case can dictate a medication history and check the names and doses against the script. A department comparing dictation tools can give each model the same de-identified recording. To run that comparison with Muesli, use `muesli-cli transcribe sample.wav --model medasr`. [CLI transcription guide](/docs/cli/transcribe/)"
+      "text": "A family physician preparing a teaching case can dictate a medication history and check the names and doses against the script. A department comparing dictation tools can give each model the same de-identified recording. To run that comparison with muesli, use `muesli-cli transcribe sample.wav --model medasr`. [CLI transcription guide](/docs/cli/transcribe/)"
     },
     {
       "type": "heading",
@@ -51,7 +51,7 @@ export const medasrPost = {
     },
     {
       "type": "paragraph",
-      "text": "On Google’s held-out radiologist dictations, MedASR had a **6.6% word error rate** with greedy decoding. Whisper Large v3 scored **25.3%** on the same recordings. Google measured those results on its own dataset. We haven’t measured a clinical error rate for Muesli’s Mac conversion. [Google’s MedASR evaluation](https://huggingface.co/google/medasr#performance-and-evaluations)"
+      "text": "On Google’s held-out radiologist dictations, MedASR had a **6.6% word error rate** with greedy decoding. Whisper Large v3 scored **25.3%** on the same recordings. Google measured those results on its own dataset. We haven’t measured a clinical error rate for muesli’s Mac conversion. [Google’s MedASR evaluation](https://huggingface.co/google/medasr#performance-and-evaluations)"
     },
     {
       "type": "paragraph",
@@ -59,7 +59,7 @@ export const medasrPost = {
     },
     {
       "type": "paragraph",
-      "text": "[Download Muesli for Mac](/download/)"
+      "text": "[Download muesli for Mac](/download/)"
     }
   ]
 };

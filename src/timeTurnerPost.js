@@ -2,7 +2,7 @@ export const timeTurnerPost = {
   path: '/blog/time-turner-local-screen-history',
   title: 'Time Turner: go back to your work without paying to remember it',
   titleIcon: '/images/features/time-turner.svg',
-  seoTitle: 'Time Turner: Free Local Screen History for Mac | Muesli',
+  seoTitle: 'Time Turner: Free Local Screen History for Mac | muesli',
   description: 'Find the tab, shared slide, or debugging session you meant to return to. Time Turner keeps searchable screen history on your Mac, without a subscription.',
   date: '2026-11-10',
   category: 'Local AI',
@@ -32,7 +32,7 @@ export const timeTurnerPost = {
     },
     {
       type: 'paragraph',
-      text: 'Muesli’s local screen capture and search are free. You choose how long to keep screenshots and searchable text, with storage limits you control. Time Turner starts off; you enable it, exclude apps, and pause capture whenever you need to.',
+      text: 'muesli’s local screen capture and search are free. You choose how long to keep screenshots and searchable text, with storage limits you control. Time Turner starts off; you enable it, exclude apps, and pause capture whenever you need to.',
     },
     { type: 'paragraph', text: 'A few places it earns its keep:' },
     {
@@ -51,11 +51,11 @@ export const timeTurnerPost = {
     },
     {
       type: 'paragraph',
-      text: 'Our position is simple: your captured history belongs on your Mac, and searching it shouldn’t require a subscription. Muesli brings that history together with meeting transcripts, dictation, and Vidshots, ready for you or your agent to use.',
+      text: 'Our position is simple: your captured history belongs on your Mac, and searching it shouldn’t require a subscription. muesli brings that history together with meeting transcripts, dictation, and Vidshots, ready for you or your agent to use.',
     },
     {
       type: 'paragraph',
-      text: 'We’re building Muesli to be the ultimate context capture app for your Mac. Time Turner keeps what you saw; meeting transcription keeps what people said. Dictation captures your thoughts, while [Vidshots](/features/vidshots/) lets you record a problem and explain it in your own words. Your agent can retrieve that context when you ask for help.',
+      text: 'We’re building muesli to be the ultimate context capture app for your Mac. Time Turner keeps what you saw; meeting transcription keeps what people said. Dictation captures your thoughts, while [Vidshots](/features/vidshots/) lets you record a problem and explain it in your own words. Your agent can retrieve that context when you ask for help.',
     },
     {
       type: 'paragraph',
@@ -63,7 +63,7 @@ export const timeTurnerPost = {
     },
     {
       type: 'paragraph',
-      text: '[Download Muesli](/download/), turn on Time Turner, and choose what you want your Mac to remember. Your work already happened. You should be able to find it again.',
+      text: '[Download muesli](/download/), turn on Time Turner, and choose what you want your Mac to remember. Your work already happened. You should be able to find it again.',
     },
   ],
 };

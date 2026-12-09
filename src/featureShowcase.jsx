@@ -10,7 +10,7 @@ export const featureLinks = [
   { title:'Chat & agents', description:'Put your context to work', href:'/features/chat-and-agents/', Icon:MessageCircle },
 ];
 
-import { newFeatures } from './featureData.js';
+import { FeatureTour } from './FeatureTour.jsx';
 import { NativePreview, NativeIcon } from './nativePreviews.jsx';
 
 export function ProductMenu() {
@@ -43,10 +43,27 @@ export function CoreFeatureVisual({type}) { const isMeeting=type==='meeting'; re
 export function FeatureVisual({type}) { return <NativePreview type={type}/>; }
 
 const homeFeatures = [
- {type:'time-turner',...newFeatures['/features/time-turner'],href:'/features/time-turner/'},
- {type:'vidshots',...newFeatures['/features/vidshots'],href:'/features/vidshots/'},
- {type:'autotype',...newFeatures['/features/autotype'],href:'/features/autotype/'},
- {type:'chat-and-agents',...newFeatures['/features/chat-and-agents'],href:'/features/chat-and-agents/'},
+  ['Time Turner', 'Find the slide you saw on a call or the page you had open yesterday.', 'time-turner'],
+  ['Vidshots', 'Record a bug and talk your coding agent through it.', 'vidshots'],
+  ['Autotype', 'Press Tab to finish a sentence with a suggestion from your Mac.', 'autotype'],
+  ['Chat & agents', 'Ask a question about your meetings and work with the answer in your favorite agent.', 'chat-and-agents'],
 ];
-export function HomepageFeatures() { return <section className="m-feature-story" id="features" aria-label="More ways to use muesli"><div className="m-feature-intro"><h2>Muesli is the home for all your context</h2><p>Your conversations, your ideas and the things you meant to come back to. Muesli keeps them close.</p></div><div className="m-feature-rows">{homeFeatures.map((f,i)=><article className={`m-feature-row m-feature-row-${f.type}`} key={f.type}><div className="m-feature-copy"><h3>{f.headline}</h3><p>{f.intro}</p><a href={f.href}>{f.cta} <ArrowRight size={18}/></a></div><div className="m-feature-stage"><FeatureVisual type={f.type}/></div></article>)}</div></section>; }
-export function FeaturePage({feature, type, nav, footer}) { useEffect(() => { document.title = feature.meta; const canonical = document.querySelector('link[rel=canonical]'); if (canonical) canonical.href = `https://muesli.works/features/${type}`; }, [feature, type]); return <main className={`m-feature-page m-page-${type}`}>{nav}<section className="m-feature-hero"><div className="m-feature-hero-copy"><a href="/#features" className="m-back-link">← All features</a><h1>{feature.headline}</h1><p>{feature.intro}</p><a className="m-feature-download download-cta" href="/download/">Download muesli <ArrowRight size={18}/></a><span>Free and open source · Apple Silicon Mac</span></div><div className="m-feature-hero-art"><FeatureVisual type={type}/></div></section><div className="m-feature-facts">{feature.facts.map(f=><div key={f}><Check size={17}/><span>{f}</span></div>)}</div><section className="m-feature-details"><div className="m-feature-details-title"><h2>Made for the way you work.</h2></div><div>{feature.sections.map(([title,body],i)=><article key={title}><span>0{i+1}</span><div><h3>{title}</h3><p>{body}</p></div></article>)}</div></section>{type === 'chat-and-agents' && <div className="m-feature-related"><a href="/docs/agents/">Set up a coding agent <ArrowRight size={16}/></a><a href="/docs/">Explore the muesli CLI <ArrowRight size={16}/></a></div>}{type === 'vidshots' && <div className="m-feature-related"><a href="/docs/">Explore the muesli CLI <ArrowRight size={16}/></a></div>}<section className="m-feature-next"><div><h2>There’s more to muesli.</h2><p>One app for the words, conversations and context behind your work.</p></div><div>{featureLinks.filter(f=>f.title!==feature.title).slice(0,4).map(({title,href,Icon})=><a href={href} key={title}><Icon size={18}/><span>{title}</span><ArrowRight size={16}/></a>)}</div></section>{footer}</main>; }
+
+export function HomepageFeatures() {
+  return (
+    <section className="m-feature-story" id="features" aria-labelledby="home-context-title">
+      <div className="m-feature-intro"><h2 id="home-context-title">muesli is the home for all your context</h2></div>
+      <div className="home-feature-index">
+        {homeFeatures.map(([title, description, slug]) => (
+          <a key={slug} href={`/features/${slug}/`}>
+            <h3>{title}</h3>
+            <p>{description}</p>
+            <ArrowRight size={20} aria-hidden="true" />
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function FeaturePage({feature, type, nav, footer}) { useEffect(() => { document.title = feature.meta; const canonical = document.querySelector('link[rel=canonical]'); if (canonical) canonical.href = `https://muesli.works/features/${type}`; }, [feature, type]); return <main className={`m-feature-page m-page-${type}`}>{nav}<section className="m-feature-hero"><div className="m-feature-hero-copy"><a href="/#features" className="m-back-link">← All features</a><h1>{feature.headline}</h1><p>{feature.intro}</p><a className="m-feature-download download-cta" href="/download/">Download muesli <ArrowRight size={18}/></a><span>Free and open source · Apple Silicon Mac</span></div><div className="m-feature-hero-art"><FeatureVisual type={type}/></div></section><div className="m-feature-facts">{feature.facts.map(f=><div key={f}><Check size={17}/><span>{f}</span></div>)}</div><section className="m-feature-details"><div className="m-feature-details-title"><h2>Made for the way you work.</h2></div><div>{feature.sections.map(([title,body],i)=><article key={title}><span>0{i+1}</span><div><h3>{title}</h3><p>{body}</p></div></article>)}</div></section><FeatureTour type={type} />{type === 'chat-and-agents' && <div className="m-feature-related"><a href="/docs/agents/">Set up a coding agent <ArrowRight size={16}/></a><a href="/docs/">Explore the muesli CLI <ArrowRight size={16}/></a></div>}{type === 'vidshots' && <div className="m-feature-related"><a href="/docs/">Explore the muesli CLI <ArrowRight size={16}/></a></div>}<section className="m-feature-next"><div><h2>There’s more to muesli.</h2><p>One app for the words, conversations and context behind your work.</p></div><div>{featureLinks.filter(f=>f.title!==feature.title).slice(0,4).map(({title,href,Icon})=><a href={href} key={title}><Icon size={18}/><span>{title}</span><ArrowRight size={16}/></a>)}</div></section>{footer}</main>; }

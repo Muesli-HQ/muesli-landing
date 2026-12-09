@@ -16,7 +16,7 @@ Send `Accept: text/markdown` when requesting a public page to read its Markdown 
 
 ## Access to user data
 
-This public website does not expose meeting transcripts, dictation history, or a public meeting-data API. Access to a person's Muesli data requires their authorization and the relevant local app or authenticated integration. Public website access does not grant access to notes.muesli.works or other services.
+This public website does not expose meeting transcripts, dictation history, or a public meeting-data API. Access to a person's muesli data requires their authorization and the relevant local app or authenticated integration. Public website access does not grant access to notes.muesli.works or other services.
 
 For local agent setup, follow https://muesli.works/docs/agents/ and inspect the installed CLI with `muesli-cli spec`. Never send credentials or private meeting content to the public marketing site.
 

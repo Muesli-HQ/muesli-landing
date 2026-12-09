@@ -2,8 +2,8 @@
 export const bodhanPosts = [
   {
     "path": "/blog/hinglish-indic-meeting-notes-mac",
-    "title": "Hinglish and Indic language meeting notes on Mac with Muesli",
-    "description": "Create meeting notes from Hinglish, English, and Indic conversations on Mac. Use Bodhan for local transcription in Muesli, then review summaries and action items.",
+    "title": "Hinglish and Indic language meeting notes on Mac with muesli",
+    "description": "Create meeting notes from Hinglish, English, and Indic conversations on Mac. Use Bodhan for local transcription in muesli, then review summaries and action items.",
     "date": "2026-09-24",
     "category": "Meeting Notes",
     "tags": [
@@ -30,11 +30,11 @@ export const bodhanPosts = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "Muesli can turn a Hinglish or Indic-language meeting into a local transcript using Bodhan Core or Flex on an Apple Silicon Mac. You can then generate structured meeting notes with your configured summarization model. Bodhan support starts with Muesli 0.8.4 and requires macOS 15 or later. [Muesli’s versioned model and meeting guide](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/README.md)"
+        "text": "muesli can turn a Hinglish or Indic-language meeting into a local transcript using Bodhan Core or Flex on an Apple Silicon Mac. You can then generate structured meeting notes with your configured summarization model. Bodhan support starts with muesli 0.8.4 and requires macOS 15 or later. [muesli’s versioned model and meeting guide](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/README.md)"
       },
       {
         "type": "paragraph",
-        "text": "The speech recognition models are developed by [Bodhan AI](https://bodhan.ai/). Read the team’s [Indic-Transcribe research article](https://bodhan.ai/research/blogs/indic-transcribe) for the model family, language coverage, and output modes. Muesli adapts Core and Flex for local use on Apple Silicon."
+        "text": "The speech recognition models are developed by [Bodhan AI](https://bodhan.ai/). Read the team’s [Indic-Transcribe research article](https://bodhan.ai/research/blogs/indic-transcribe) for the model family, language coverage, and output modes. muesli adapts Core and Flex for local use on Apple Silicon."
       },
       {
         "type": "heading",
@@ -54,7 +54,7 @@ export const bodhanPosts = [
       },
       {
         "type": "paragraph",
-        "text": "Muesli offers Core for native-script output and Flex for mixed-script output. For a Hindi-English meeting, Flex is a practical first model to try: Hindi appears in Devanagari while English terms can remain in Latin letters. Muesli 0.8.4 does not expose Flex’s upstream Romanized-output mode as an app setting."
+        "text": "muesli offers Core for native-script output and Flex for mixed-script output. For a Hindi-English meeting, Flex is a practical first model to try: Hindi appears in Devanagari while English terms can remain in Latin letters. muesli 0.8.4 does not expose Flex’s upstream Romanized-output mode as an app setting."
       },
       {
         "type": "paragraph",
@@ -67,16 +67,16 @@ export const bodhanPosts = [
       {
         "type": "list",
         "items": [
-          "Download and prepare Bodhan Core or Flex in Muesli’s Models tab. Choose the language and FP16 or INT8 variant you want to use.",
+          "Download and prepare Bodhan Core or Flex in muesli’s Models tab. Choose the language and FP16 or INT8 variant you want to use.",
           "Select Bodhan as the meeting transcription model. Check which model is responsible for the final transcript if you also use a live-transcript mode.",
           "Check microphone and system-audio capture with a short call. Confirm that both your voice and the remote participant’s voice appear in the saved transcript.",
-          "Let participants know you are recording, start a meeting recording in Muesli, and use your usual call app.",
+          "Let participants know you are recording, start a meeting recording in muesli, and use your usual call app.",
           "After the meeting, review the transcript before sharing the notes. Check names, quantities, deadlines, and any words spoken while people were talking over one another."
         ]
       },
       {
         "type": "paragraph",
-        "text": "Muesli captures microphone and system audio on your Mac. It does not need a separate meeting bot to join the call. Bodhan is a final-transcription model in Muesli; selecting it does not provide a Bodhan-powered streaming caption mode. See the [meeting transcription overview](https://muesli.works/meeting-notes/) for the recording workflow."
+        "text": "muesli captures microphone and system audio on your Mac. It does not need a separate meeting bot to join the call. Bodhan is a final-transcription model in muesli; selecting it does not provide a Bodhan-powered streaming caption mode. See the [meeting transcription overview](https://muesli.works/meeting-notes/) for the recording workflow."
       },
       {
         "type": "heading",
@@ -84,7 +84,7 @@ export const bodhanPosts = [
       },
       {
         "type": "paragraph",
-        "text": "Bodhan handles speech recognition. Muesli’s configured summary model creates the meeting notes from the transcript. Available summary options include OpenAI, OpenRouter, a ChatGPT subscription connection, and local Ollama models. Choose a summary model that handles the languages in your discussion, then use a built-in or custom meeting template."
+        "text": "Bodhan handles speech recognition. muesli’s configured summary model creates the meeting notes from the transcript. Available summary options include OpenAI, OpenRouter, a ChatGPT subscription connection, and local Ollama models. Choose a summary model that handles the languages in your discussion, then use a built-in or custom meeting template."
       },
       {
         "type": "paragraph",
@@ -129,18 +129,18 @@ export const bodhanPosts = [
       },
       {
         "type": "paragraph",
-        "text": "Muesli supports PDF and Markdown export for meeting notes and transcripts. Its bundled CLI also lets local coding agents read saved meeting records and write updated notes. A useful workflow is to review a Hinglish technical discussion, then ask your agent to turn the confirmed action items into an implementation plan. Hosted agents may receive the text you provide. See the [coding-agent documentation](https://muesli.works/docs/agents/)."
+        "text": "muesli supports PDF and Markdown export for meeting notes and transcripts. Its bundled CLI also lets local coding agents read saved meeting records and write updated notes. A useful workflow is to review a Hinglish technical discussion, then ask your agent to turn the confirmed action items into an implementation plan. Hosted agents may receive the text you provide. See the [coding-agent documentation](https://muesli.works/docs/agents/)."
       },
       {
         "type": "paragraph",
-        "text": "[Download Muesli](https://muesli.works/download/) to try a short meeting with Bodhan. For individual messages and documents, read [Hinglish and Indic language dictation on Mac with Muesli](https://muesli.works/blog/hinglish-dictation-mac/)."
+        "text": "[Download muesli](https://muesli.works/download/) to try a short meeting with Bodhan. For individual messages and documents, read [Hinglish and Indic language dictation on Mac with muesli](https://muesli.works/blog/hinglish-dictation-mac/)."
       }
     ]
   },
   {
     "path": "/blog/hinglish-dictation-mac",
-    "title": "Hinglish Dictation on Mac: Hindi-English Voice Typing with Muesli",
-    "description": "Type Hindi-English speech on Mac with Muesli and Bodhan Flex. Set up free, on-device Hinglish dictation with Native, Mixed, or Romanized output.",
+    "title": "Hinglish Dictation on Mac: Hindi-English Voice Typing with muesli",
+    "description": "Type Hindi-English speech on Mac with muesli and Bodhan Flex. Set up free, on-device Hinglish dictation with Native, Mixed, or Romanized output.",
     "date": "2026-09-24",
     "category": "Model Guides",
     "tags": [
@@ -158,15 +158,15 @@ export const bodhanPosts = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "Muesli is a free, open-source Hinglish dictation app for Apple Silicon Macs. Bodhan Flex transcribes Hindi-English speech on your Mac and offers Native, Mixed, or Romanized output. Choose Romanized to write Hindi words in Latin letters, or Mixed for Hindi in Devanagari alongside English terms. Script selection is available from Muesli 0.8.5; Bodhan requires macOS 15 or later. [Muesli 0.8.5](https://github.com/Muesli-HQ/muesli/releases/tag/v0.8.5)"
+        "text": "muesli is a free, open-source Hinglish dictation app for Apple Silicon Macs. Bodhan Flex transcribes Hindi-English speech on your Mac and offers Native, Mixed, or Romanized output. Choose Romanized to write Hindi words in Latin letters, or Mixed for Hindi in Devanagari alongside English terms. Script selection is available from muesli 0.8.5; Bodhan requires macOS 15 or later. [muesli 0.8.5](https://github.com/Muesli-HQ/muesli/releases/tag/v0.8.5)"
       },
       {
         "type": "paragraph",
-        "text": "The speech recognition models are developed by [Bodhan AI](https://bodhan.ai/). Read the team’s [Indic-Transcribe research article](https://bodhan.ai/research/blogs/indic-transcribe) for the model family, language coverage, and output modes. Muesli adapts Core and Flex for local use on Apple Silicon."
+        "text": "The speech recognition models are developed by [Bodhan AI](https://bodhan.ai/). Read the team’s [Indic-Transcribe research article](https://bodhan.ai/research/blogs/indic-transcribe) for the model family, language coverage, and output modes. muesli adapts Core and Flex for local use on Apple Silicon."
       },
       {
         "type": "paragraph",
-        "text": "A message to a teammate might start in Hindi, include English product names, and end with a deadline in English. Muesli lets you try that Hindi-English workflow in the text field where you already write. Check that the transcript preserves both languages and the details that make the message useful."
+        "text": "A message to a teammate might start in Hindi, include English product names, and end with a deadline in English. muesli lets you try that Hindi-English workflow in the text field where you already write. Check that the transcript preserves both languages and the details that make the message useful."
       },
       {
         "type": "heading",
@@ -182,7 +182,7 @@ export const bodhanPosts = [
       },
       {
         "type": "heading",
-        "text": "Choosing Bodhan Flex for Hindi and English in Muesli"
+        "text": "Choosing Bodhan Flex for Hindi and English in muesli"
       },
       {
         "type": "paragraph",
@@ -190,11 +190,11 @@ export const bodhanPosts = [
       },
       {
         "type": "paragraph",
-        "text": "In Muesli 0.8.5 and later, open Models → Dictation → Bodhan Flex and choose Native, Mixed, or Romanized output. The setting uses the same downloaded Flex model. Bodhan Core produces native-script output. [Versioned Bodhan output modes](https://github.com/Muesli-HQ/muesli/blob/v0.8.5/native/MuesliNative/Sources/MuesliNativeApp/BodhanBackend.swift)"
+        "text": "In muesli 0.8.5 and later, open Models → Dictation → Bodhan Flex and choose Native, Mixed, or Romanized output. The setting uses the same downloaded Flex model. Bodhan Core produces native-script output. [Versioned Bodhan output modes](https://github.com/Muesli-HQ/muesli/blob/v0.8.5/native/MuesliNative/Sources/MuesliNativeApp/BodhanBackend.swift)"
       },
       {
         "type": "paragraph",
-        "text": "For example, “आज design review है” illustrates mixed-script writing. “Aaj design review hai” illustrates Romanized Hinglish, which represents Hindi words in Latin letters rather than translating them into English. These are format illustrations, not measured Muesli transcription results."
+        "text": "For example, “आज design review है” illustrates mixed-script writing. “Aaj design review hai” illustrates Romanized Hinglish, which represents Hindi words in Latin letters rather than translating them into English. These are format illustrations, not measured muesli transcription results."
       },
       {
         "type": "heading",
@@ -223,7 +223,7 @@ export const bodhanPosts = [
       {
         "type": "list",
         "items": [
-          "Install Muesli 0.8.5 or later on an Apple Silicon Mac running macOS 15 or later. Complete the microphone, hotkey, and paste-permission steps in onboarding.",
+          "Install muesli 0.8.5 or later on an Apple Silicon Mac running macOS 15 or later. Complete the microphone, hotkey, and paste-permission steps in onboarding.",
           "Open Models, find Bodhan Flex, and choose an FP16 or INT8 variant. Download the model and wait for preparation to finish.",
           "In Models → Dictation → Bodhan Flex, choose Romanized for Hindi in Latin letters, Mixed for Hindi and English in their respective scripts, or Native for native-script output.",
           "Select Hindi for a Hindi-led message containing English words. Automatic language detection is also available; compare it with an explicit selection using your own speech.",
@@ -263,7 +263,7 @@ export const bodhanPosts = [
       },
       {
         "type": "paragraph",
-        "text": "After the model assets are downloaded and prepared, Bodhan speech recognition runs on your Mac. Muesli uses a CoreML encoder and an MLX Swift decoder. You can dictate with Bodhan without a hosted speech-to-text service. See [how the Apple Silicon integration works](https://muesli.works/blog/bodhan-coreml-mlx-apple-silicon/)."
+        "text": "After the model assets are downloaded and prepared, Bodhan speech recognition runs on your Mac. muesli uses a CoreML encoder and an MLX Swift decoder. You can dictate with Bodhan without a hosted speech-to-text service. See [how the Apple Silicon integration works](https://muesli.works/blog/bodhan-coreml-mlx-apple-silicon/)."
       },
       {
         "type": "paragraph",
@@ -275,7 +275,7 @@ export const bodhanPosts = [
       },
       {
         "type": "paragraph",
-        "text": "Check that Bodhan Flex is selected and inspect its output setting. Choose Romanized for Latin letters or Mixed for Devanagari alongside English. Disable optional cleanup while testing: a cleanup model can rewrite text after speech recognition. If you cannot see the script choices, update to Muesli 0.8.5 or later."
+        "text": "Check that Bodhan Flex is selected and inspect its output setting. Choose Romanized for Latin letters or Mixed for Devanagari alongside English. Disable optional cleanup while testing: a cleanup model can rewrite text after speech recognition. If you cannot see the script choices, update to muesli 0.8.5 or later."
       },
       {
         "type": "heading",
@@ -283,23 +283,23 @@ export const bodhanPosts = [
       },
       {
         "type": "paragraph",
-        "text": "Bodhan is also available for [meeting transcription in Muesli](https://muesli.works/meeting-notes/). Try a short discussion before relying on it for a longer meeting. Review speaker changes, overlapping speech, and action items, especially when a deadline or quantity matters. A dictation test with one speaker does not establish accuracy for a group conversation."
+        "text": "Bodhan is also available for [meeting transcription in muesli](https://muesli.works/meeting-notes/). Try a short discussion before relying on it for a longer meeting. Review speaker changes, overlapping speech, and action items, especially when a deadline or quantity matters. A dictation test with one speaker does not establish accuracy for a group conversation."
       },
       {
         "type": "heading",
-        "text": "Is Hinglish dictation free in Muesli?"
+        "text": "Is Hinglish dictation free in muesli?"
       },
       {
         "type": "paragraph",
-        "text": "Muesli is a free, open-source app. Local Bodhan transcription requires a model download and a compatible Mac. Any hosted service you choose for optional cleanup or summaries has its own access requirements and costs."
+        "text": "muesli is a free, open-source app. Local Bodhan transcription requires a model download and a compatible Mac. Any hosted service you choose for optional cleanup or summaries has its own access requirements and costs."
       },
       {
         "type": "heading",
-        "text": "Can Muesli write Hinglish entirely in English letters?"
+        "text": "Can muesli write Hinglish entirely in English letters?"
       },
       {
         "type": "paragraph",
-        "text": "Yes. In Muesli 0.8.5 or later, select Bodhan Flex and choose Romanized under its output settings. Hindi is written in Latin letters, which is useful for everyday Hinglish messages. If the option is missing, update Muesli and confirm that Flex is selected; Bodhan Core uses native-script output."
+        "text": "Yes. In muesli 0.8.5 or later, select Bodhan Flex and choose Romanized under its output settings. Hindi is written in Latin letters, which is useful for everyday Hinglish messages. If the option is missing, update muesli and confirm that Flex is selected; Bodhan Core uses native-script output."
       },
       {
         "type": "heading",
@@ -311,23 +311,23 @@ export const bodhanPosts = [
       },
       {
         "type": "paragraph",
-        "text": "[Download Muesli](https://muesli.works/download/), choose Bodhan Flex, and try a short Hindi-English message in your usual writing app."
+        "text": "[Download muesli](https://muesli.works/download/), choose Bodhan Flex, and try a short Hindi-English message in your usual writing app."
       },
       {
         "type": "paragraph",
-        "text": "For team conversations, see [Hinglish and Indic language meeting notes on Mac with Muesli](https://muesli.works/blog/hinglish-indic-meeting-notes-mac/)."
+        "text": "For team conversations, see [Hinglish and Indic language meeting notes on Mac with muesli](https://muesli.works/blog/hinglish-indic-meeting-notes-mac/)."
       }
     ],
     "artArtist": "Koodrutoollah",
     "artDate": "1880",
     "artCollection": "The Metropolitan Museum of Art",
-    "seoTitle": "Hinglish Dictation on Mac: Hindi-English Voice Typing | Muesli",
+    "seoTitle": "Hinglish Dictation on Mac: Hindi-English Voice Typing | muesli",
     "modifiedDate": "2026-10-20"
   },
   {
     "path": "/blog/bodhan-indic-transcription-mac",
-    "title": "Bodhan comes to Mac: Indic speech-to-text in Muesli 0.8.4",
-    "description": "Use Bodhan Core and Flex locally on your Mac with Muesli 0.8.4, with support for India's 22 scheduled languages and English.",
+    "title": "Bodhan comes to Mac: Indic speech-to-text in muesli 0.8.4",
+    "description": "Use Bodhan Core and Flex locally on your Mac with muesli 0.8.4, with support for India's 22 scheduled languages and English.",
     "date": "2026-09-23",
     "category": "Model Guides",
     "tags": [
@@ -345,11 +345,11 @@ export const bodhanPosts = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "Muesli is the first macOS dictation app to publicly release support for Bodhan Core and Flex. Available in Muesli 0.8.4, the two models run locally on Apple Silicon Macs for dictation and meeting transcription. Both cover India's 22 scheduled languages. Core supports 25 languages in total, while Flex supports 27. You can download either model inside Muesli and use it on macOS 15 or later. [Muesli 0.8.4 documentation](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/README.md)"
+        "text": "muesli is the first macOS dictation app to publicly release support for Bodhan Core and Flex. Available in muesli 0.8.4, the two models run locally on Apple Silicon Macs for dictation and meeting transcription. Both cover India's 22 scheduled languages. Core supports 25 languages in total, while Flex supports 27. You can download either model inside muesli and use it on macOS 15 or later. [muesli 0.8.4 documentation](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/README.md)"
       },
       {
         "type": "paragraph",
-        "text": "A conversation can move between Hindi and English in the same sentence. A colleague might explain a problem in Tamil, then use the English name of a product or a technical term. Those are useful cases to try with Bodhan in Muesli: dictate a message, capture a discussion, or turn a spoken idea into a first draft."
+        "text": "A conversation can move between Hindi and English in the same sentence. A colleague might explain a problem in Tamil, then use the English name of a product or a technical term. Those are useful cases to try with Bodhan in muesli: dictate a message, capture a discussion, or turn a spoken idea into a first draft."
       },
       {
         "type": "heading",
@@ -357,15 +357,15 @@ export const bodhanPosts = [
       },
       {
         "type": "paragraph",
-        "text": "Update, October 20, 2026: Current Muesli builds include a Bodhan output setting for Flex, including Romanized output. Use Core for native-script transcription, or choose Flex for mixed-script or Romanized text. The release details below describe the original 0.8.4 integration. [Current Muesli Bodhan backend](https://github.com/Muesli-HQ/muesli/blob/main/native/MuesliNative/Sources/MuesliNativeApp/BodhanBackend.swift)"
+        "text": "Update, October 20, 2026: Current muesli builds include a Bodhan output setting for Flex, including Romanized output. Use Core for native-script transcription, or choose Flex for mixed-script or Romanized text. The release details below describe the original 0.8.4 integration. [Current muesli Bodhan backend](https://github.com/Muesli-HQ/muesli/blob/main/native/MuesliNative/Sources/MuesliNativeApp/BodhanBackend.swift)"
       },
       {
         "type": "paragraph",
-        "text": "Muesli offers Bodhan Core and Bodhan Flex as separate choices. Core produces native-script output. Flex uses mixed-script output, keeping Indic words in their script and English terms in Latin letters, with support for spoken-number formatting. You can compare their output using the same short recording and choose the model that fits how you write. [Muesli's Bodhan integration](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/README.md)"
+        "text": "muesli offers Bodhan Core and Bodhan Flex as separate choices. Core produces native-script output. Flex uses mixed-script output, keeping Indic words in their script and English terms in Latin letters, with support for spoken-number formatting. You can compare their output using the same short recording and choose the model that fits how you write. [muesli's Bodhan integration](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/README.md)"
       },
       {
         "type": "paragraph",
-        "text": "Both model cards offer FP16 and INT8 downloads. Select a precision and language, download the model, and let preparation finish before your first dictation. Muesli also supports automatic language detection."
+        "text": "Both model cards offer FP16 and INT8 downloads. Select a precision and language, download the model, and let preparation finish before your first dictation. muesli also supports automatic language detection."
       },
       {
         "type": "heading",
@@ -385,7 +385,7 @@ export const bodhanPosts = [
       },
       {
         "type": "paragraph",
-        "text": "We adapted Bodhan for Muesli with a CoreML encoder and a native MLX Swift decoder. The speech recognition runs on your Mac after the required model assets are downloaded. Muesli handles model selection, recording, and dictation into the app where you are writing. [Implementation in Muesli 0.8.4](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/native/MuesliNative/Sources/MuesliNativeApp/BodhanCoreML.swift)"
+        "text": "We adapted Bodhan for muesli with a CoreML encoder and a native MLX Swift decoder. The speech recognition runs on your Mac after the required model assets are downloaded. muesli handles model selection, recording, and dictation into the app where you are writing. [Implementation in muesli 0.8.4](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/native/MuesliNative/Sources/MuesliNativeApp/BodhanCoreML.swift)"
       },
       {
         "type": "paragraph",
@@ -397,7 +397,7 @@ export const bodhanPosts = [
       },
       {
         "type": "paragraph",
-        "text": "Install or update to Muesli 0.8.4, open Models, and download Bodhan Core or Flex. Choose your language, wait for the model to become ready, then place your cursor in a text field and use your dictation hotkey."
+        "text": "Install or update to muesli 0.8.4, open Models, and download Bodhan Core or Flex. Choose your language, wait for the model to become ready, then place your cursor in a text field and use your dictation hotkey."
       },
       {
         "type": "paragraph",
@@ -405,14 +405,14 @@ export const bodhanPosts = [
       },
       {
         "type": "paragraph",
-        "text": "[Download Muesli](https://muesli.works/download/) or learn how [on-device dictation](https://muesli.works/on-device-dictation/) works."
+        "text": "[Download muesli](https://muesli.works/download/) or learn how [on-device dictation](https://muesli.works/on-device-dictation/) works."
       }
     ]
   },
   {
     "path": "/blog/indian-language-dictation-mac",
     "title": "How to dictate in Hindi, Tamil, and other Indian languages on Mac",
-    "description": "Set up local Indian-language dictation on Mac with Bodhan in Muesli. Choose a language, compare Core and Flex, and check mixed-language output.",
+    "description": "Set up local Indian-language dictation on Mac with Bodhan in muesli. Choose a language, compare Core and Flex, and check mixed-language output.",
     "date": "2026-09-23",
     "category": "Model Guides",
     "tags": [
@@ -430,7 +430,7 @@ export const bodhanPosts = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "You can use Bodhan in Muesli to dictate in Hindi, Tamil, Telugu, Malayalam, Bengali, and other supported Indian languages on an Apple Silicon Mac. Install Muesli 0.8.4 or later, download a Bodhan model, and select your language. The Bodhan integration requires macOS 15 or later. [Muesli's model guide](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/README.md)"
+        "text": "You can use Bodhan in muesli to dictate in Hindi, Tamil, Telugu, Malayalam, Bengali, and other supported Indian languages on an Apple Silicon Mac. Install muesli 0.8.4 or later, download a Bodhan model, and select your language. The Bodhan integration requires macOS 15 or later. [muesli's model guide](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/README.md)"
       },
       {
         "type": "paragraph",
@@ -442,11 +442,11 @@ export const bodhanPosts = [
       },
       {
         "type": "paragraph",
-        "text": "Open Muesli's Models tab and find Bodhan Core and Bodhan Flex. Each has a precision selector for FP16 and INT8. Download your preferred variant and allow the preparation step to finish."
+        "text": "Open muesli's Models tab and find Bodhan Core and Bodhan Flex. Each has a precision selector for FP16 and INT8. Download your preferred variant and allow the preparation step to finish."
       },
       {
         "type": "paragraph",
-        "text": "The published weight sizes are approximately 2.46 GB for FP16 and 1.27 GB for INT8. Allow additional space for compilation caches. Memory usage while transcribing includes further runtime allocations, so these download figures should not be used as RAM requirements. [Muesli 0.8.4 model details](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/README.md)"
+        "text": "The published weight sizes are approximately 2.46 GB for FP16 and 1.27 GB for INT8. Allow additional space for compilation caches. Memory usage while transcribing includes further runtime allocations, so these download figures should not be used as RAM requirements. [muesli 0.8.4 model details](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/README.md)"
       },
       {
         "type": "heading",
@@ -478,7 +478,7 @@ export const bodhanPosts = [
       },
       {
         "type": "paragraph",
-        "text": "In Muesli, Core uses native-script output. Flex uses mixed-script output with English terms in Latin letters. For example, a Hindi sentence containing an English product name is a useful test of which output you prefer. This is an evaluation suggestion; the spelling and formatting of any particular phrase can vary. [Bodhan integration details](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/README.md)"
+        "text": "In muesli, Core uses native-script output. Flex uses mixed-script output with English terms in Latin letters. For example, a Hindi sentence containing an English product name is a useful test of which output you prefer. This is an evaluation suggestion; the spelling and formatting of any particular phrase can vary. [Bodhan integration details](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/README.md)"
       },
       {
         "type": "paragraph",
@@ -502,18 +502,18 @@ export const bodhanPosts = [
       },
       {
         "type": "paragraph",
-        "text": "Bodhan is also available for Muesli's meeting transcription workflow. Test a short conversation with the microphone and system-audio setup you intend to use. Check each speaker's words, particularly where people interrupt one another. Keep the original recording available while reviewing an important transcript."
+        "text": "Bodhan is also available for muesli's meeting transcription workflow. Test a short conversation with the microphone and system-audio setup you intend to use. Check each speaker's words, particularly where people interrupt one another. Keep the original recording available while reviewing an important transcript."
       },
       {
         "type": "paragraph",
-        "text": "For a first dictation, [download Muesli](https://muesli.works/download/). For conversations, see the [meeting transcription guide](https://muesli.works/meeting-notes/)."
+        "text": "For a first dictation, [download muesli](https://muesli.works/download/). For conversations, see the [meeting transcription guide](https://muesli.works/meeting-notes/)."
       }
     ]
   },
   {
     "path": "/blog/bodhan-coreml-mlx-apple-silicon",
     "title": "Running Bodhan on Apple Silicon with CoreML and MLX Swift",
-    "description": "How Muesli 0.8.4 runs Bodhan Core and Flex on Mac with a CoreML encoder, MLX Swift decoder, FP16 and INT8 weights, and local audio processing.",
+    "description": "How muesli 0.8.4 runs Bodhan Core and Flex on Mac with a CoreML encoder, MLX Swift decoder, FP16 and INT8 weights, and local audio processing.",
     "date": "2026-09-23",
     "category": "Model Guides",
     "tags": [
@@ -531,7 +531,7 @@ export const bodhanPosts = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "Muesli 0.8.4 runs Bodhan Core and Flex through a hybrid native pipeline: a CoreML encoder processes the audio representation, and an MLX Swift decoder generates the transcript. Both FP16 and INT8 variants use this arrangement in the app. The integration requires macOS 15 or later. [Versioned runtime source](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/native/MuesliNative/Sources/MuesliNativeApp/BodhanCoreML.swift)"
+        "text": "muesli 0.8.4 runs Bodhan Core and Flex through a hybrid native pipeline: a CoreML encoder processes the audio representation, and an MLX Swift decoder generates the transcript. Both FP16 and INT8 variants use this arrangement in the app. The integration requires macOS 15 or later. [Versioned runtime source](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/native/MuesliNative/Sources/MuesliNativeApp/BodhanCoreML.swift)"
       },
       {
         "type": "paragraph",
@@ -543,11 +543,11 @@ export const bodhanPosts = [
       },
       {
         "type": "paragraph",
-        "text": "Muesli's implementation separates the audio frontend, CoreML model execution, and MLX decoder into native components. The app loads the assets for the selected Bodhan variant and prepares the runtime before marking it ready. Its production path selects the MLX decoder for both model families. [Runtime source](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/native/MuesliNative/Sources/MuesliNativeApp/BodhanCoreML.swift), [MLX decoder](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/native/MuesliNative/Sources/MuesliNativeApp/BodhanMLXDecoder.swift)"
+        "text": "muesli's implementation separates the audio frontend, CoreML model execution, and MLX decoder into native components. The app loads the assets for the selected Bodhan variant and prepares the runtime before marking it ready. Its production path selects the MLX decoder for both model families. [Runtime source](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/native/MuesliNative/Sources/MuesliNativeApp/BodhanCoreML.swift), [MLX decoder](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/native/MuesliNative/Sources/MuesliNativeApp/BodhanMLXDecoder.swift)"
       },
       {
         "type": "paragraph",
-        "text": "The CoreML and MLX conversions are available on Hugging Face for [Bodhan Core](https://huggingface.co/phequals/indic-transcribe-core-coreml) and [Bodhan Flex](https://huggingface.co/phequals/indic-transcribe-flex-coreml). Muesli provides a consumer interface around that runtime, including model downloads and selection from the Models tab."
+        "text": "The CoreML and MLX conversions are available on Hugging Face for [Bodhan Core](https://huggingface.co/phequals/indic-transcribe-core-coreml) and [Bodhan Flex](https://huggingface.co/phequals/indic-transcribe-flex-coreml). muesli provides a consumer interface around that runtime, including model downloads and selection from the Models tab."
       },
       {
         "type": "heading",
@@ -571,7 +571,7 @@ export const bodhanPosts = [
       },
       {
         "type": "paragraph",
-        "text": "Muesli processes longer recordings in overlapping chunks and merges the resulting text. That makes boundaries between chunks part of the evaluation: listen for a phrase that spans a boundary and check for repeated or missing words. [Bodhan backend](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/native/MuesliNative/Sources/MuesliNativeApp/BodhanBackend.swift)"
+        "text": "muesli processes longer recordings in overlapping chunks and merges the resulting text. That makes boundaries between chunks part of the evaluation: listen for a phrase that spans a boundary and check for repeated or missing words. [Bodhan backend](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/native/MuesliNative/Sources/MuesliNativeApp/BodhanBackend.swift)"
       },
       {
         "type": "heading",
@@ -579,7 +579,7 @@ export const bodhanPosts = [
       },
       {
         "type": "paragraph",
-        "text": "Bodhan's Core model card reports a Voice of India average of 8.7, compared with 11.3 for Flex, and describes its metric as orthographically informed word error rate, or OIWER. These are Bodhan's upstream results. They do not establish the accuracy of Muesli's converted FP16 or INT8 variants on a particular Mac. [Bodhan Core evaluation](https://huggingface.co/bodhan-ai/indic-transcribe-core)"
+        "text": "Bodhan's Core model card reports a Voice of India average of 8.7, compared with 11.3 for Flex, and describes its metric as orthographically informed word error rate, or OIWER. These are Bodhan's upstream results. They do not establish the accuracy of muesli's converted FP16 or INT8 variants on a particular Mac. [Bodhan Core evaluation](https://huggingface.co/bodhan-ai/indic-transcribe-core)"
       },
       {
         "type": "paragraph",
@@ -587,7 +587,7 @@ export const bodhanPosts = [
       },
       {
         "type": "paragraph",
-        "text": "[Try Bodhan in Muesli](https://muesli.works/download/) or inspect the [0.8.4 implementation](https://github.com/Muesli-HQ/muesli/tree/v0.8.4)."
+        "text": "[Try Bodhan in muesli](https://muesli.works/download/) or inspect the [0.8.4 implementation](https://github.com/Muesli-HQ/muesli/tree/v0.8.4)."
       }
     ]
   }

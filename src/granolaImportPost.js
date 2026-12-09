@@ -1,8 +1,8 @@
 export const granolaImportPost = {
   "path": "/blog/import-granola-notes",
-  "title": "Bring your Granola notes home to Muesli",
-  "seoTitle": "Export Granola Notes to Muesli | Muesli 0.8.6",
-  "description": "Bring your Granola meeting history to your Mac. Muesli imports notes and transcripts from the official export, ready to search, edit, and keep.",
+  "title": "Bring your Granola notes home to muesli",
+  "seoTitle": "Export Granola Notes to muesli | muesli 0.8.6",
+  "description": "Bring your Granola meeting history to your Mac. muesli imports notes and transcripts from the official export, ready to search, edit, and keep.",
   "date": "2026-10-25",
   "category": "Meeting Notes",
   "tags": [
@@ -23,11 +23,11 @@ export const granolaImportPost = {
     },
     {
       "type": "paragraph",
-      "text": "We believe you should be able to keep that history on your own machine, search it, and take it wherever you work next. That is why **Muesli 0.8.6 supports Granola imports**."
+      "text": "We believe you should be able to keep that history on your own machine, search it, and take it wherever you work next. That is why **muesli 0.8.6 supports Granola imports**."
     },
     {
       "type": "paragraph",
-      "text": "Export your history from Granola, import it into Muesli, and keep your notes and transcripts in a free, open-source app on your Mac. Your imported archive will remain available without a Muesli subscription or a rolling history cutoff."
+      "text": "Export your history from Granola, import it into muesli, and keep your notes and transcripts in a free, open-source app on your Mac. Your imported archive will remain available without a muesli subscription or a rolling history cutoff."
     },
     {
       "type": "heading",
@@ -57,7 +57,7 @@ export const granolaImportPost = {
     },
     {
       "type": "paragraph",
-      "text": "These posts describe their experiences at the time. Granola now offers a [public API on paid plans](https://docs.granola.ai/introduction) and an [official export available on Basic](https://docs.granola.ai/help-center/sharing/exporting-notes). That export is the route we use to bring your history into Muesli."
+      "text": "These posts describe their experiences at the time. Granola now offers a [public API on paid plans](https://docs.granola.ai/introduction) and an [official export available on Basic](https://docs.granola.ai/help-center/sharing/exporting-notes). That export is the route we use to bring your history into muesli."
     },
     {
       "type": "paragraph",
@@ -65,28 +65,28 @@ export const granolaImportPost = {
     },
     {
       "type": "paragraph",
-      "text": "The difficulty of relying on someone else's storage has also shown up in community tools. The maintainer of [Granary](https://github.com/wassimk/granary), a Granola-to-Markdown exporter, archived the project after encrypted cache changes broke its exports. Muesli's importer uses Granola's supported export, so you can move your history without maintaining a workaround."
+      "text": "The difficulty of relying on someone else's storage has also shown up in community tools. The maintainer of [Granary](https://github.com/wassimk/granary), a Granola-to-Markdown exporter, archived the project after encrypted cache changes broke its exports. muesli's importer uses Granola's supported export, so you can move your history without maintaining a workaround."
     },
     {
       "type": "paragraph",
-      "text": "Once imported, your notes live in Muesli's local meeting library. You can search old conversations, edit notes, and export notes or transcripts as Markdown or PDF. Keep a copy in your project folder, add it to your own knowledge base, or share a document with a colleague."
+      "text": "Once imported, your notes live in muesli's local meeting library. You can search old conversations, edit notes, and export notes or transcripts as Markdown or PDF. Keep a copy in your project folder, add it to your own knowledge base, or share a document with a colleague."
     },
     {
       "type": "paragraph",
-      "text": "You should have that same freedom to leave Muesli. Exporting your work is part of the app."
+      "text": "You should have that same freedom to leave muesli. Exporting your work is part of the app."
     },
     {
       "type": "heading",
-      "text": "Make Muesli your next meeting notebook"
+      "text": "Make muesli your next meeting notebook"
     },
     {
       "type": "paragraph",
-      "text": "Muesli brings dictation and meeting transcription to Apple Silicon Macs, with speech-to-text running on your device. You can continue building your meeting history alongside the notes you bring over from Granola."
+      "text": "muesli brings dictation and meeting transcription to Apple Silicon Macs, with speech-to-text running on your device. You can continue building your meeting history alongside the notes you bring over from Granola."
     },
     {
       "type": "list",
       "items": [
-        "**Keep a local archive.** Your imported meetings are stored on your Mac. Optional iCloud sync follows your existing Muesli settings.",
+        "**Keep a local archive.** Your imported meetings are stored on your Mac. Optional iCloud sync follows your existing muesli settings.",
         "**Find older conversations.** Global meeting search reaches imported records beyond the latest 200 shown in the meeting browser.",
         "**Keep the original content.** Import preserves the summaries, manual notes, and transcripts present in your export, without rewriting them.",
         "**Use ordinary files outside the app.** Export notes and transcripts as Markdown or PDF whenever you need them."
@@ -94,7 +94,7 @@ export const granolaImportPost = {
     },
     {
       "type": "paragraph",
-      "text": "Muesli is free and open source. For new meetings, optional AI summaries use the backend you configure, which may involve a cloud provider and its own charges. Importing existing summaries does not call an AI service."
+      "text": "muesli is free and open source. For new meetings, optional AI summaries use the backend you configure, which may involve a cloud provider and its own charges. Importing existing summaries does not call an AI service."
     },
     {
       "type": "heading",
@@ -102,7 +102,7 @@ export const granolaImportPost = {
     },
     {
       "type": "paragraph",
-      "text": "Export your history from Granola, then import the ZIP or CSV into Muesli 0.8.6 or later."
+      "text": "Export your history from Granola, then import the ZIP or CSV into muesli 0.8.6 or later."
     },
     {
       "type": "image",
@@ -129,11 +129,11 @@ export const granolaImportPost = {
     },
     {
       "type": "heading",
-      "text": "Bring the export into Muesli"
+      "text": "Bring the export into muesli"
     },
     {
       "type": "paragraph",
-      "text": "In Muesli 0.8.6, open **Meetings → Import → Granola**. Select your ZIP or CSV files, check the preview, and import."
+      "text": "In muesli 0.8.6, open **Meetings → Import → Granola**. Select your ZIP or CSV files, check the preview, and import."
     },
     {
       "type": "paragraph",
@@ -141,7 +141,7 @@ export const granolaImportPost = {
     },
     {
       "type": "paragraph",
-      "text": "This is a one-time file transfer. Once the content is imported, reading it in Muesli does not require a connection to your Granola account. [Import details](https://github.com/Muesli-HQ/muesli/blob/main/docs/plans/granola-csv-import.md)."
+      "text": "This is a one-time file transfer. Once the content is imported, reading it in muesli does not require a connection to your Granola account. [Import details](https://github.com/Muesli-HQ/muesli/blob/main/docs/plans/granola-csv-import.md)."
     },
     {
       "type": "heading",
@@ -157,15 +157,15 @@ export const granolaImportPost = {
     },
     {
       "type": "paragraph",
-      "text": "Muesli can preserve only what the file contains. The October 2026 export we tested did not include audio, duration, structured participant lists, or speaker timestamps. Creation dates are labelled “Created”; missing content stays empty."
+      "text": "muesli can preserve only what the file contains. The October 2026 export we tested did not include audio, duration, structured participant lists, or speaker timestamps. Creation dates are labelled “Created”; missing content stays empty."
     },
     {
       "type": "heading",
-      "text": "Bring your next meeting to Muesli"
+      "text": "Bring your next meeting to muesli"
     },
     {
       "type": "paragraph",
-      "text": "Bring your Granola history into Muesli and keep it alongside everything you record next."
+      "text": "Bring your Granola history into muesli and keep it alongside everything you record next."
     },
     {
       "type": "paragraph",
@@ -173,7 +173,7 @@ export const granolaImportPost = {
     },
     {
       "type": "paragraph",
-      "text": "[Download Muesli for Mac](https://muesli.works/download/) · [See the 0.8.6 release](https://github.com/Muesli-HQ/muesli/releases)"
+      "text": "[Download muesli for Mac](https://muesli.works/download/) · [See the 0.8.6 release](https://github.com/Muesli-HQ/muesli/releases)"
     }
   ]
 };

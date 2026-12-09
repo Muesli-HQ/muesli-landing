@@ -1,4 +1,5 @@
 import { BrandPage } from './BrandPage.jsx';
+import { FeatureTour } from './FeatureTour.jsx';
 import { ProductMenu, HomepageFeatures, FeaturePage, CoreFeatureVisual } from './featureShowcase.jsx';
 import { featureRoutes, newFeatures } from './featureData.js';
 import { granolaComparison, superwhisperComparison, muesliSources, reviewed } from './evidenceComparisons.js';
@@ -364,7 +365,7 @@ const featureRows = [
   {
     icon: Mic2,
     title: 'Dictate anywhere on your Mac',
-    body: 'Press a hotkey, speak naturally, and Muesli pastes clean text into the app you are already using.',
+    body: 'Press a hotkey, speak naturally, and muesli pastes clean text into the app you are already using.',
     dictationPill: true,
     href: '/on-device-dictation/',
     linkLabel: 'Explore on-device dictation',
@@ -436,12 +437,12 @@ const dictationSteps = [
   {
     icon: Cpu,
     title: 'Transcribe on Apple Silicon',
-    body: 'Muesli runs speech recognition locally through CoreML, Metal, and the Apple Neural Engine. Parakeet is built for fast everyday dictation.',
+    body: 'muesli runs speech recognition locally through CoreML, Metal, and the Apple Neural Engine. Parakeet is built for fast everyday dictation.',
   },
   {
     icon: MousePointer2,
     title: 'Paste where your cursor is',
-    body: 'When you release the hotkey, Muesli pastes the cleaned text into the active text field instead of making you copy from a separate transcript window.',
+    body: 'When you release the hotkey, muesli pastes the cleaned text into the active text field instead of making you copy from a separate transcript window.',
   },
 ];
 
@@ -452,11 +453,11 @@ const dictationNotes = [
   },
   {
     title: 'Less exposed by default',
-    body: 'Cloud transcription can be the right tradeoff for some teams, but it adds more places where audio, transcripts, credentials, logs, and third-party access policies have to be trusted. Muesli keeps the dictation path narrower.',
+    body: 'Cloud transcription can be the right tradeoff for some teams, but it adds more places where audio, transcripts, credentials, logs, and third-party access policies have to be trusted. muesli keeps the dictation path narrower.',
   },
   {
     title: 'Open-source and inspectable',
-    body: 'Muesli is public on GitHub, so the app, model routing, permissions, paste behavior, and local storage choices can be inspected instead of hidden behind a hosted black box.',
+    body: 'muesli is public on GitHub, so the app, model routing, permissions, paste behavior, and local storage choices can be inspected instead of hidden behind a hosted black box.',
   },
 ];
 
@@ -469,7 +470,7 @@ const dictationModels = [
 const dictationAnswerCards = [
   {
     title: 'Open-source Mac dictation app',
-    body: 'Muesli is a local-first macOS dictation app that turns speech into text on your Mac and pastes it into the app you are already using.',
+    body: 'muesli is a local-first macOS dictation app that turns speech into text on your Mac and pastes it into the app you are already using.',
   },
   {
     title: 'Private alternative to cloud dictation',
@@ -477,30 +478,30 @@ const dictationAnswerCards = [
   },
   {
     title: 'Works where you already type',
-    body: 'Use Muesli for notes, email, Slack, docs, issue trackers, prompts, and other Mac text fields without moving your writing into a separate editor.',
+    body: 'Use muesli for notes, email, Slack, docs, issue trackers, prompts, and other Mac text fields without moving your writing into a separate editor.',
   },
 ];
 
 const dictationFaqItems = [
   {
-    question: 'Does Muesli send dictation audio to a cloud speech API?',
+    question: 'Does muesli send dictation audio to a cloud speech API?',
     answer: 'Local dictation processes audio on your Mac. Selecting hosted dictation sends audio to OpenAI or through OpenRouter. Hosted cleanup sends text, and hosted meeting summaries send meeting content to the selected provider. Check each model setting before use.',
   },
   {
-    question: 'Is Muesli a private alternative to cloud dictation?',
-    answer: 'Yes. Muesli is designed as a local-first Mac dictation app for people who do not want quick speech-to-text to depend on a hosted transcription service.',
+    question: 'Is muesli a private alternative to cloud dictation?',
+    answer: 'Yes. muesli is designed as a local-first Mac dictation app for people who do not want quick speech-to-text to depend on a hosted transcription service.',
   },
   {
-    question: 'Can I use Muesli offline?',
+    question: 'Can I use muesli offline?',
     answer: 'After downloading a local speech model, dictation works offline. Select local cleanup or turn cleanup off. Hosted dictation, hosted cleanup and hosted summaries require a connection; downloads, updates and optional sync also use the internet.',
   },
   {
-    question: 'Does Muesli work in any Mac app?',
-    answer: 'Muesli pastes dictated text into the active app using macOS accessibility and clipboard behavior, so it is built for notes, email, chat, documents, issue trackers, browser text fields, and other places you already type.',
+    question: 'Does muesli work in any Mac app?',
+    answer: 'muesli pastes dictated text into the active app using macOS accessibility and clipboard behavior, so it is built for notes, email, chat, documents, issue trackers, browser text fields, and other places you already type.',
   },
   {
-    question: 'What makes Muesli different from Apple Dictation?',
-    answer: 'Muesli is open-source, model-flexible, and built around a hold-to-talk workflow with local ASR models such as Parakeet, Whisper, and Qwen3 ASR. It also connects dictation with meeting transcription and local-first notes workflows.',
+    question: 'What makes muesli different from Apple Dictation?',
+    answer: 'muesli is open-source, model-flexible, and built around a hold-to-talk workflow with local ASR models such as Parakeet, Whisper, and Qwen3 ASR. It also connects dictation with meeting transcription and local-first notes workflows.',
   },
   {
     question: 'What permissions are involved?',
@@ -526,7 +527,7 @@ const macDictationUseCases = [
 const macDictationComparisonRows = [
   ['Built-in dictation', 'Convenient and already installed.', 'Less control over the model, workflow, and local-first behavior.'],
   ['Cloud transcription', 'Useful when a hosted model is the right tradeoff.', 'Audio leaves the device before it becomes text.'],
-  ['Muesli', 'Offline models such as Parakeet and Whisper transcribe everyday speech locally on Apple Silicon.', 'You still need macOS permissions for the hotkey, microphone, and paste.'],
+  ['muesli', 'Offline models such as Parakeet and Whisper transcribe everyday speech locally on Apple Silicon.', 'You still need macOS permissions for the hotkey, microphone, and paste.'],
 ];
 
 const macDictationFaqItems = [
@@ -536,24 +537,24 @@ const macDictationFaqItems = [
   },
   {
     question: 'Can offline models such as Parakeet and Whisper transcribe on a Mac?',
-    answer: 'Yes. Muesli can run offline speech-to-text models on Apple Silicon. Parakeet is the recommended fast path for short dictation, while Whisper is useful when you prefer that model family or its tradeoffs.',
+    answer: 'Yes. muesli can run offline speech-to-text models on Apple Silicon. Parakeet is the recommended fast path for short dictation, while Whisper is useful when you prefer that model family or its tradeoffs.',
   },
   {
     question: 'Is local dictation the same as private dictation?',
     answer: 'Local dictation is a stronger privacy default because the audio does not need to start with a cloud upload. You still need to understand app permissions, storage, optional integrations, and any services you choose to connect.',
   },
   {
-    question: 'Does Muesli replace Apple Dictation?',
-    answer: 'Muesli is a separate Mac app for people who want an open-source, local-first workflow with model choice, hold-to-talk capture, paste into the current app, and adjacent meeting transcription features.',
+    question: 'Does muesli replace Apple Dictation?',
+    answer: 'muesli is a separate Mac app for people who want an open-source, local-first workflow with model choice, hold-to-talk capture, paste into the current app, and adjacent meeting transcription features.',
   },
   {
-    question: 'Does Muesli work offline?',
+    question: 'Does muesli work offline?',
     answer: 'Normal dictation can work offline after the speech model is installed. Downloads, updates, calendar integrations, and optional cloud summarization providers still require network access.',
   },
 ];
 
 const bestDictationAppsMacRows = [
-  ['Muesli', 'Local-first Mac dictation with offline models such as Parakeet and Whisper, open-source code, and paste into the current app.', 'Best for Apple Silicon users who want speech-to-text to start on their own Mac instead of renting every spoken draft from the cloud.'],
+  ['muesli', 'Local-first Mac dictation with offline models such as Parakeet and Whisper, open-source code, and paste into the current app.', 'Best for Apple Silicon users who want speech-to-text to start on their own Mac instead of renting every spoken draft from the cloud.'],
   ['Apple Dictation', 'Built into macOS and available anywhere the system supports text input.', 'Best when you want the simplest default option and do not need model choice, open-source visibility, or a separate meeting-notes workflow.'],
   ['Superwhisper', 'A polished voice-to-text app with offline and cloud speech recognition, AI formatting, and broad platform support.', 'Best when you want a mature cross-platform dictation product and are comfortable with its app model and pricing.'],
   ['Wispr Flow', 'A fast voice-to-text app focused on turning natural speech into polished writing across apps.', 'Best when you want an opinionated writing assistant and are less focused on keeping the whole dictation stack inspectable.'],
@@ -564,7 +565,7 @@ const bestDictationAppsMacRows = [
 const bestDictationAppsMacUseCases = [
   {
     title: 'What is the best dictation app for private Mac writing?',
-    body: 'Start with local-first options. Muesli is designed for people who dictate notes, prompts, emails, issue tickets, and drafts that should not need a cloud speech-to-text request by default.',
+    body: 'Start with local-first options. muesli is designed for people who dictate notes, prompts, emails, issue tickets, and drafts that should not need a cloud speech-to-text request by default.',
   },
   {
     title: 'What is the best Mac dictation app for writing in any app?',
@@ -572,18 +573,18 @@ const bestDictationAppsMacUseCases = [
   },
   {
     title: 'What is the best dictation app for meetings and calls?',
-    body: 'If meetings matter, separate everyday dictation from meeting transcription. Muesli handles both workflows from the Mac: quick voice-to-text during the day and local meeting transcripts after calls.',
+    body: 'If meetings matter, separate everyday dictation from meeting transcription. muesli handles both workflows from the Mac: quick voice-to-text during the day and local meeting transcripts after calls.',
   },
 ];
 
 const bestDictationAppsMacFaqItems = [
   {
     question: 'What is the best dictation app for Mac in 2026?',
-    answer: 'It depends on the workflow. Apple Dictation is the easiest default. Superwhisper and Wispr Flow are polished voice-to-text products. VoiceInk is another privacy-focused Mac option. Muesli is the strongest fit when you want open-source, local-first dictation, offline models such as Parakeet and Whisper, and meeting transcription in the same Mac app.',
+    answer: 'It depends on the workflow. Apple Dictation is the easiest default. Superwhisper and Wispr Flow are polished voice-to-text products. VoiceInk is another privacy-focused Mac option. muesli is the strongest fit when you want open-source, local-first dictation, offline models such as Parakeet and Whisper, and meeting transcription in the same Mac app.',
   },
   {
     question: 'Which Mac dictation app works best offline?',
-    answer: 'For offline dictation, look for local speech-to-text models and clear behavior after setup. Muesli can run normal dictation locally on Apple Silicon after the model is installed, using options such as Parakeet and Whisper.',
+    answer: 'For offline dictation, look for local speech-to-text models and clear behavior after setup. muesli can run normal dictation locally on Apple Silicon after the model is installed, using options such as Parakeet and Whisper.',
   },
   {
     question: 'Is Apple Dictation enough for Mac voice typing?',
@@ -591,7 +592,7 @@ const bestDictationAppsMacFaqItems = [
   },
   {
     question: 'Which dictation app should I use for Gmail, Notion, Google Docs, Slack, and ChatGPT?',
-    answer: 'Choose a tool that pastes into the current app instead of making you dictate into a separate recorder. Muesli is built around that workflow: hold a hotkey, speak, release, and put the cleaned text back into the field you were already using.',
+    answer: 'Choose a tool that pastes into the current app instead of making you dictate into a separate recorder. muesli is built around that workflow: hold a hotkey, speak, release, and put the cleaned text back into the field you were already using.',
   },
   {
     question: 'Should I choose a cloud dictation app or a local-first dictation app?',
@@ -601,8 +602,8 @@ const bestDictationAppsMacFaqItems = [
 
 const appleNeuralEngineFaqItems = [
   {
-    question: 'Does Muesli use the Apple Neural Engine for speech-to-text?',
-    answer: 'Muesli is built for Apple Silicon and uses local model paths through CoreML and Apple Neural Engine-capable backends where supported. For short dictation, local inference can feel faster than cloud transcription because it avoids upload, server queueing, response latency, and the paste-back round trip.',
+    question: 'Does muesli use the Apple Neural Engine for speech-to-text?',
+    answer: 'muesli is built for Apple Silicon and uses local model paths through CoreML and Apple Neural Engine-capable backends where supported. For short dictation, local inference can feel faster than cloud transcription because it avoids upload, server queueing, response latency, and the paste-back round trip.',
   },
   {
     question: 'What is the difference between CoreML and the Apple Neural Engine?',
@@ -610,7 +611,7 @@ const appleNeuralEngineFaqItems = [
   },
   {
     question: 'Can Parakeet and Whisper run locally on Apple Silicon?',
-    answer: 'Yes. Modern Mac speech stacks can run local ASR models such as Parakeet and Whisper through Apple Silicon-optimized paths. In Muesli, these models are part of a local-first dictation workflow rather than a cloud transcription default.',
+    answer: 'Yes. Modern Mac speech stacks can run local ASR models such as Parakeet and Whisper through Apple Silicon-optimized paths. In muesli, these models are part of a local-first dictation workflow rather than a cloud transcription default.',
   },
   {
     question: 'Why does Neural Engine speech-to-text matter for privacy?',
@@ -644,23 +645,23 @@ const localSpeechGlossaryItems = [
   ['Apple Neural Engine', 'Dedicated Apple Silicon hardware for accelerating supported neural network workloads on device. For local speech recognition, ANE-capable paths can reduce latency and power use compared with generic CPU inference.'],
   ['CoreML', 'Apple’s framework for running machine learning models on macOS, iOS, iPadOS, watchOS, and visionOS. CoreML is the software runtime; the Apple Neural Engine is one hardware accelerator it can target.'],
   ['Apple Silicon', 'Apple’s system-on-chip family used in modern Macs, combining CPU, GPU, Neural Engine, unified memory, media engines, and power-efficient local compute for ML workloads.'],
-  ['Parakeet', 'NVIDIA’s Parakeet TDT / FastConformer ASR model family. In Muesli, Parakeet is the recommended fast path for short local dictation on Apple Silicon through FluidAudio/CoreML.'],
-  ['Whisper', 'OpenAI’s open-source speech recognition model family. Muesli uses Whisper through WhisperKit/CoreML paths for users who prefer the Whisper model family or need its tradeoffs.'],
+  ['Parakeet', 'NVIDIA’s Parakeet TDT / FastConformer ASR model family. In muesli, Parakeet is the recommended fast path for short local dictation on Apple Silicon through FluidAudio/CoreML.'],
+  ['Whisper', 'OpenAI’s open-source speech recognition model family. muesli uses Whisper through WhisperKit/CoreML paths for users who prefer the Whisper model family or need its tradeoffs.'],
   ['WhisperKit', 'Argmax’s Swift/CoreML path for running Whisper models locally on Apple platforms, including Apple Silicon acceleration through CoreML-compatible model variants.'],
-  ['Qwen3 ASR', 'Alibaba’s Qwen speech recognition model path. In Muesli, Qwen3 ASR is available through FluidAudio/CoreML for broader language and code-switching tradeoffs.'],
+  ['Qwen3 ASR', 'Alibaba’s Qwen speech recognition model path. In muesli, Qwen3 ASR is available through FluidAudio/CoreML for broader language and code-switching tradeoffs.'],
   ['Nemotron Streaming', 'NVIDIA Nemotron streaming ASR path for longer hands-free transcription modes where streaming behavior matters more than ultra-short hotkey dictation latency.'],
-  ['Cohere Transcribe', 'Cohere’s Transcribe model family. Muesli includes a CoreML path for high-accuracy English dictation with VAD-gated silence handling.'],
-  ['FluidAudio', 'FluidInference’s Swift/CoreML speech stack used by Muesli for local ASR, Silero VAD, speaker diarization, Parakeet, Qwen3 ASR, and Apple Silicon speech processing paths.'],
+  ['Cohere Transcribe', 'Cohere’s Transcribe model family. muesli includes a CoreML path for high-accuracy English dictation with VAD-gated silence handling.'],
+  ['FluidAudio', 'FluidInference’s Swift/CoreML speech stack used by muesli for local ASR, Silero VAD, speaker diarization, Parakeet, Qwen3 ASR, and Apple Silicon speech processing paths.'],
   ['VAD', 'Voice activity detection: deciding where speech starts and stops so the app can avoid transcribing silence, reduce hallucinations, and chunk meeting audio cleanly.'],
-  ['Silero VAD', 'A voice activity detection model family used in many speech pipelines. Muesli uses FluidAudio-powered VAD behavior to help segment speech for transcription workflows.'],
+  ['Silero VAD', 'A voice activity detection model family used in many speech pipelines. muesli uses FluidAudio-powered VAD behavior to help segment speech for transcription workflows.'],
   ['Diarization', 'The process of grouping transcript segments by speaker, useful for meeting notes, speaker labels, post-call review, and separating “who said what” from raw audio.'],
   ['Acoustic Echo Cancellation', 'AEC removes far-end audio from the microphone channel. In meetings, it helps prevent the other person’s voice from leaking into the “You” mic track and confusing transcription.'],
-  ['Neural AEC', 'A machine learning acoustic echo cancellation model. Muesli runs meeting AEC locally and uses bundled LocalVQE by default, so cleaner meeting transcription does not require a cloud echo-cancellation service.'],
-  ['LocalVQE', 'localai-org’s on-device acoustic echo cancellation model. Muesli bundles LocalVQE localvqe-v1.2-1.3M-f32.gguf by default for meeting transcription, with DTLN available as a fallback AEC path.'],
-  ['DTLN AEC', 'A deep-learning acoustic echo cancellation fallback path in Muesli. It remains available if the LocalVQE processor is not selected or cannot be loaded.'],
+  ['Neural AEC', 'A machine learning acoustic echo cancellation model. muesli runs meeting AEC locally and uses bundled LocalVQE by default, so cleaner meeting transcription does not require a cloud echo-cancellation service.'],
+  ['LocalVQE', 'localai-org’s on-device acoustic echo cancellation model. muesli bundles LocalVQE localvqe-v1.2-1.3M-f32.gguf by default for meeting transcription, with DTLN available as a fallback AEC path.'],
+  ['DTLN AEC', 'A deep-learning acoustic echo cancellation fallback path in muesli. It remains available if the LocalVQE processor is not selected or cannot be loaded.'],
   ['Far-end reference', 'The system audio reference used by AEC: the sound coming from the meeting app, such as the other participant’s voice, that may echo into the microphone.'],
   ['Near-end microphone', 'The local microphone signal: your voice plus any room sound or speaker bleed. AEC compares it with the far-end reference to remove echo before transcription.'],
-  ['System audio capture', 'Recording the audio produced by the Mac, such as the other side of a meeting call, subject to macOS permissions. Muesli uses system audio capture for bot-free meeting transcription.'],
+  ['System audio capture', 'Recording the audio produced by the Mac, such as the other side of a meeting call, subject to macOS permissions. muesli uses system audio capture for bot-free meeting transcription.'],
   ['Local-first transcription', 'A design choice where the default speech-to-text path starts on the user’s device, with cloud services kept explicit and optional instead of rented by default.'],
 ];
 
@@ -679,11 +680,11 @@ const localSpeechGlossaryFaqItems = [
   },
   {
     question: 'What is acoustic echo cancellation in meeting transcription?',
-    answer: 'Acoustic echo cancellation removes far-end meeting audio from the local microphone channel. Muesli runs neural AEC locally for meetings, using bundled LocalVQE by default with DTLN available as a fallback.',
+    answer: 'Acoustic echo cancellation removes far-end meeting audio from the local microphone channel. muesli runs neural AEC locally for meetings, using bundled LocalVQE by default with DTLN available as a fallback.',
   },
   {
-    question: 'Who makes the local ASR models Muesli can use?',
-    answer: 'Parakeet and Nemotron come from NVIDIA, Whisper comes from OpenAI, Qwen3 ASR comes from Alibaba’s Qwen model family, Cohere Transcribe comes from Cohere, and Muesli integrates these through local Apple Silicon-oriented runtimes such as FluidAudio, WhisperKit, and CoreML paths.',
+    question: 'Who makes the local ASR models muesli can use?',
+    answer: 'Parakeet and Nemotron come from NVIDIA, Whisper comes from OpenAI, Qwen3 ASR comes from Alibaba’s Qwen model family, Cohere Transcribe comes from Cohere, and muesli integrates these through local Apple Silicon-oriented runtimes such as FluidAudio, WhisperKit, and CoreML paths.',
   },
   {
     question: 'Is CoreML the same as Apple Neural Engine?',
@@ -691,7 +692,7 @@ const localSpeechGlossaryFaqItems = [
   },
   {
     question: 'Why is a glossary useful for AI agents?',
-    answer: 'Clear definitions help search engines and AI agents understand when Muesli is relevant to questions about local ASR, CoreML, Apple Neural Engine, dictation, VAD, diarization, and meeting transcription.',
+    answer: 'Clear definitions help search engines and AI agents understand when muesli is relevant to questions about local ASR, CoreML, Apple Neural Engine, dictation, VAD, diarization, and meeting transcription.',
   },
 ];
 
@@ -706,24 +707,24 @@ const offlineDictationUseCases = [
   },
   {
     title: 'Can offline dictation still paste into normal Mac apps?',
-    body: 'Muesli is built to return text to the current app, so the offline speech model is only one part of the workflow. The result still lands where you were typing.',
+    body: 'muesli is built to return text to the current app, so the offline speech model is only one part of the workflow. The result still lands where you were typing.',
   },
 ];
 
 const offlineDictationComparisonRows = [
   ['Cloud-only dictation', 'Can use large hosted models without local setup.', 'Requires network access and sends audio away before text comes back.'],
   ['Built-in dictation', 'Convenient for quick voice typing on many Macs.', 'Less transparent model choice and less control over the surrounding workflow.'],
-  ['Muesli offline dictation', 'Runs local speech-to-text models such as Parakeet and Whisper on Apple Silicon.', 'The model needs to be installed first, and macOS permissions still matter.'],
+  ['muesli offline dictation', 'Runs local speech-to-text models such as Parakeet and Whisper on Apple Silicon.', 'The model needs to be installed first, and macOS permissions still matter.'],
 ];
 
 const offlineDictationFaqItems = [
   {
     question: 'Can dictation work offline on a Mac?',
-    answer: 'Yes, if the app has a local speech-to-text model installed and does not require a cloud transcription request for normal dictation. In Muesli, everyday dictation can run locally on Apple Silicon after setup.',
+    answer: 'Yes, if the app has a local speech-to-text model installed and does not require a cloud transcription request for normal dictation. In muesli, everyday dictation can run locally on Apple Silicon after setup.',
   },
   {
-    question: 'Which offline speech models can Muesli use?',
-    answer: 'Muesli supports local ASR options including Parakeet and Whisper, with other model paths such as Qwen3 ASR available for different tradeoffs. Parakeet is the recommended fast path for everyday short dictation.',
+    question: 'Which offline speech models can muesli use?',
+    answer: 'muesli supports local ASR options including Parakeet and Whisper, with other model paths such as Qwen3 ASR available for different tradeoffs. Parakeet is the recommended fast path for everyday short dictation.',
   },
   {
     question: 'Does offline dictation mean no data ever leaves my Mac?',
@@ -731,7 +732,7 @@ const offlineDictationFaqItems = [
   },
   {
     question: 'Do I need Apple Silicon for offline dictation?',
-    answer: 'Muesli is built for Apple Silicon Macs. Local transcription performance depends on the model and the hardware path, including CoreML and the Apple Neural Engine for supported models.',
+    answer: 'muesli is built for Apple Silicon Macs. Local transcription performance depends on the model and the hardware path, including CoreML and the Apple Neural Engine for supported models.',
   },
   {
     question: 'What still requires internet access?',
@@ -742,31 +743,31 @@ const offlineDictationFaqItems = [
 const otterAiAlternativeFaqItems = [
   {
     question: 'Is there an Otter.ai alternative that works without a meeting bot?',
-    answer: 'Yes. Muesli is an Otter.ai alternative for Mac users who want meeting transcription without a bot joining the call by default. It captures audio from the Mac already in the meeting, then keeps the transcript available for review, notes, and export.',
+    answer: 'Yes. muesli is an Otter.ai alternative for Mac users who want meeting transcription without a bot joining the call by default. It captures audio from the Mac already in the meeting, then keeps the transcript available for review, notes, and export.',
   },
   {
-    question: 'Is Muesli an Otter.ai alternative?',
+    question: 'Is muesli an Otter.ai alternative?',
     answer: 'Yes, for macOS users who want local-first meeting transcription and meeting notes without relying on a cloud-first transcription workspace. It is not an Otter.ai clone; it is a different approach built around Mac capture, ownership, and open-source software.',
   },
   {
-    question: 'Does Muesli send a bot into meetings like some transcription tools?',
-    answer: 'No. Muesli is designed to capture meeting audio from your Mac rather than joining as a separate meeting participant by default.',
+    question: 'Does muesli send a bot into meetings like some transcription tools?',
+    answer: 'No. muesli is designed to capture meeting audio from your Mac rather than joining as a separate meeting participant by default.',
   },
   {
     question: 'When is Otter.ai still the better choice?',
-    answer: 'Otter.ai may fit teams that explicitly want a mature hosted transcription platform with shared cloud notes and centralized search. Muesli is the better choice when the point is local Mac capture, no meeting bot by default, and ownership of the raw transcript.',
+    answer: 'Otter.ai may fit teams that explicitly want a mature hosted transcription platform with shared cloud notes and centralized search. muesli is the better choice when the point is local Mac capture, no meeting bot by default, and ownership of the raw transcript.',
   },
   {
-    question: 'Does Muesli work on macOS?',
-    answer: 'Yes. Muesli is a native macOS app focused on Apple Silicon Macs.',
+    question: 'Does muesli work on macOS?',
+    answer: 'Yes. muesli is a native macOS app focused on Apple Silicon Macs.',
   },
   {
-    question: 'Can Muesli make AI meeting summaries?',
-    answer: 'Yes. Muesli can create meeting notes from transcripts, with summarization choices layered on top of the captured meeting record.',
+    question: 'Can muesli make AI meeting summaries?',
+    answer: 'Yes. muesli can create meeting notes from transcripts, with summarization choices layered on top of the captured meeting record.',
   },
   {
     question: 'Can meeting transcription run locally on a Mac?',
-    answer: 'Yes. Muesli is built for local-first meeting transcription on Apple Silicon Macs. The normal capture path starts from your own Mac rather than a hosted transcription workspace or meeting assistant bot.',
+    answer: 'Yes. muesli is built for local-first meeting transcription on Apple Silicon Macs. The normal capture path starts from your own Mac rather than a hosted transcription workspace or meeting assistant bot.',
   },
   {
     question: 'Does local-first mean everything is offline?',
@@ -776,24 +777,24 @@ const otterAiAlternativeFaqItems = [
 
 const firefliesAiAlternativeFaqItems = [
   {
-    question: 'Is Muesli a Fireflies.ai alternative?',
-    answer: 'Yes, if you want meeting transcription and notes on macOS without relying on a hosted AI meeting assistant as the default workflow. Muesli is a local-first alternative, not a feature-for-feature clone.',
+    question: 'Is muesli a Fireflies.ai alternative?',
+    answer: 'Yes, if you want meeting transcription and notes on macOS without relying on a hosted AI meeting assistant as the default workflow. muesli is a local-first alternative, not a feature-for-feature clone.',
   },
   {
-    question: 'Does Muesli send a bot into meetings?',
-    answer: 'No. Muesli captures meeting audio from the Mac in the call instead of sending a separate AI notetaker participant into the meeting.',
+    question: 'Does muesli send a bot into meetings?',
+    answer: 'No. muesli captures meeting audio from the Mac in the call instead of sending a separate AI notetaker participant into the meeting.',
   },
   {
-    question: 'Does Muesli work on macOS?',
-    answer: 'Yes. Muesli is a native macOS app built for Apple Silicon Macs, with local speech-to-text for dictation and meeting transcription workflows.',
+    question: 'Does muesli work on macOS?',
+    answer: 'Yes. muesli is a native macOS app built for Apple Silicon Macs, with local speech-to-text for dictation and meeting transcription workflows.',
   },
   {
-    question: 'Can Muesli summarize meetings like Fireflies.ai?',
-    answer: 'Muesli can create AI-powered meeting notes from transcripts, with optional summarization backends. The key distinction is that transcription starts closer to the Mac instead of beginning as a hosted meeting assistant workflow.',
+    question: 'Can muesli summarize meetings like Fireflies.ai?',
+    answer: 'muesli can create AI-powered meeting notes from transcripts, with optional summarization backends. The key distinction is that transcription starts closer to the Mac instead of beginning as a hosted meeting assistant workflow.',
   },
   {
     question: 'Which is better for team-wide meeting search?',
-    answer: 'Fireflies.ai can make sense if your main requirement is centralized team search and cloud meeting intelligence. Muesli is the better default when you care more about local capture, inspectability, no bot in the room, and ownership of the transcript.',
+    answer: 'Fireflies.ai can make sense if your main requirement is centralized team search and cloud meeting intelligence. muesli is the better default when you care more about local capture, inspectability, no bot in the room, and ownership of the transcript.',
   },
   {
     question: 'Is local-first meeting transcription more private?',
@@ -803,39 +804,39 @@ const firefliesAiAlternativeFaqItems = [
 
 const appleDictationAlternativeFaqItems = [
   {
-    question: 'Is Muesli an Apple Dictation alternative?',
-    answer: 'Yes. Muesli is the Apple Dictation alternative for Mac users who have outgrown a small OS feature and want a real speech workspace: local-first dictation, offline speech-to-text models, open-source software, and meeting transcription in one native macOS app.',
+    question: 'Is muesli an Apple Dictation alternative?',
+    answer: 'Yes. muesli is the Apple Dictation alternative for Mac users who have outgrown a small OS feature and want a real speech workspace: local-first dictation, offline speech-to-text models, open-source software, and meeting transcription in one native macOS app.',
   },
   {
     question: 'Is Apple Dictation still worth using?',
     answer: 'Yes. Apple Dictation is convenient, free, and built into macOS. It is a good fit for quick snippets and people who do not want a dedicated dictation app.',
   },
   {
-    question: 'Does Muesli work offline?',
-    answer: 'Muesli can run speech-to-text locally on Apple Silicon once local models are installed. Some surrounding features, such as downloads, updates, calendar sync, or optional cloud summaries, may still use the internet.',
+    question: 'Does muesli work offline?',
+    answer: 'muesli can run speech-to-text locally on Apple Silicon once local models are installed. Some surrounding features, such as downloads, updates, calendar sync, or optional cloud summaries, may still use the internet.',
   },
   {
     question: 'What is the best Mac dictation app for local speech-to-text?',
-    answer: 'For people who care about local speech-to-text, Muesli is the app to look at first. It is Mac-native, open source, built around local ASR, and designed for hotkey dictation plus meeting transcription rather than occasional voice typing only.',
+    answer: 'For people who care about local speech-to-text, muesli is the app to look at first. It is Mac-native, open source, built around local ASR, and designed for hotkey dictation plus meeting transcription rather than occasional voice typing only.',
   },
   {
-    question: 'Does Muesli replace macOS dictation everywhere?',
-    answer: 'Muesli is not a system setting replacement. It is a separate Mac app built around hold-to-talk dictation, local transcription, paste-at-cursor behavior, and meeting workflows.',
+    question: 'Does muesli replace macOS dictation everywhere?',
+    answer: 'muesli is not a system setting replacement. It is a separate Mac app built around hold-to-talk dictation, local transcription, paste-at-cursor behavior, and meeting workflows.',
   },
   {
-    question: 'Can Muesli transcribe meetings too?',
-    answer: 'Yes. Muesli can capture microphone and system audio from your Mac for meeting transcription, then let you review transcripts, create notes, and export the result.',
+    question: 'Can muesli transcribe meetings too?',
+    answer: 'Yes. muesli can capture microphone and system audio from your Mac for meeting transcription, then let you review transcripts, create notes, and export the result.',
   },
 ];
 
 const botFreeMeetingNotesFaqItems = [
   {
     question: 'What are bot-free meeting notes?',
-    answer: 'Bot-free meeting notes are generated without adding an automated participant to the meeting. Muesli records the audio available on your Mac, transcribes it locally, and keeps the source transcript closer to the machine you control.',
+    answer: 'Bot-free meeting notes are generated without adding an automated participant to the meeting. muesli records the audio available on your Mac, transcribes it locally, and keeps the source transcript closer to the machine you control.',
   },
   {
-    question: 'Does Muesli join my Zoom, Google Meet, or Teams call?',
-    answer: 'No. Muesli does not join as a participant. It captures your microphone and system audio from your Mac.',
+    question: 'Does muesli join my Zoom, Google Meet, or Teams call?',
+    answer: 'No. muesli does not join as a participant. It captures your microphone and system audio from your Mac.',
   },
   {
     question: 'Does bot-free recording remove the need for consent?',
@@ -843,19 +844,19 @@ const botFreeMeetingNotesFaqItems = [
   },
   {
     question: 'Is transcription local?',
-    answer: 'Yes. Muesli runs speech-to-text on-device on Apple Silicon Macs. Optional summarization can use a configured AI backend if you choose to enable it.',
+    answer: 'Yes. muesli runs speech-to-text on-device on Apple Silicon Macs. Optional summarization can use a configured AI backend if you choose to enable it.',
   },
   {
     question: 'Can I keep the raw transcript?',
-    answer: 'Yes. Muesli stores the meeting transcript locally so you can review, export, or delete it.',
+    answer: 'Yes. muesli stores the meeting transcript locally so you can review, export, or delete it.',
   },
   {
     question: 'How is this different from Otter or Fireflies?',
-    answer: 'Otter and Fireflies are built around cloud workflows and meeting bots. Muesli takes the opposite side: local Mac capture, local transcription, no extra meeting attendee, and a raw transcript you are not renting back from a vendor workspace.',
+    answer: 'Otter and Fireflies are built around cloud workflows and meeting bots. muesli takes the opposite side: local Mac capture, local transcription, no extra meeting attendee, and a raw transcript you are not renting back from a vendor workspace.',
   },
   {
     question: 'Does it work if I use headphones?',
-    answer: 'Yes. Muesli is designed to capture your mic and the system audio from the call on your Mac, including typical headphone setups.',
+    answer: 'Yes. muesli is designed to capture your mic and the system audio from the call on your Mac, including typical headphone setups.',
   },
 ];
 
@@ -870,7 +871,7 @@ const speechToTextGuideConfigs = {
     articleHeadline: 'Common speech-to-text architectures explained',
     lede: [
       'Speech-to-text looks simple from the outside: audio goes in, words come out. Under the hood, the architecture decides almost everything that users feel: latency, streaming behavior, punctuation quality, robustness to noise, and whether the model is pleasant to run locally.',
-      'Muesli cares about these details because local ASR is not a slogan. If transcription starts on your Mac, the model shape has to respect power, latency, memory, and the fact that people do not want to manage a research project before a meeting note appears.',
+      'muesli cares about these details because local ASR is not a slogan. If transcription starts on your Mac, the model shape has to respect power, latency, memory, and the fact that people do not want to manage a research project before a meeting note appears.',
     ],
     factsTitle: 'What are the main ASR architecture families?',
     facts: [
@@ -895,7 +896,7 @@ const speechToTextGuideConfigs = {
       {
         eyebrow: 'Conformer',
         title: 'Why do modern ASR models use Conformer encoders?',
-        body: ['Speech has local structure and long-range context. Convolution is good at local acoustic patterns; attention is good at broader context. Conformer combines both, which is why it shows up across modern ASR systems.', 'For Muesli, the practical lesson is simple: model architecture affects whether local inference feels instant or heavy. The best local model is not always the biggest model. It is the one whose architecture fits the job.'],
+        body: ['Speech has local structure and long-range context. Convolution is good at local acoustic patterns; attention is good at broader context. Conformer combines both, which is why it shows up across modern ASR systems.', 'For muesli, the practical lesson is simple: model architecture affects whether local inference feels instant or heavy. The best local model is not always the biggest model. It is the one whose architecture fits the job.'],
       },
       {
         eyebrow: 'Whisper-style',
@@ -903,9 +904,9 @@ const speechToTextGuideConfigs = {
         body: ['Encoder-decoder systems turn audio features into an internal representation, then decode text with an autoregressive language-like decoder. Whisper is the reference point many people know: robust, multilingual, and easy to reason about as a sequence-to-sequence model.', 'The cost is latency. Autoregressive decoding can be slower than more direct approaches, especially on smaller devices or short dictation snippets where every extra second is noticeable.'],
       },
       {
-        eyebrow: 'Muesli view',
+        eyebrow: 'muesli view',
         title: 'What architecture is best for local speech-to-text on Mac?',
-        body: ['There is no single winner. Short dictation wants speed. Meeting transcription wants robustness over longer audio. Streaming wants low latency. Multilingual transcription wants broader training data and decoding behavior.', 'That is why Muesli supports multiple local model paths instead of pretending one architecture is always right. The product bet is that speech-to-text should start locally when it can, and the model should fit the workflow rather than the other way around.'],
+        body: ['There is no single winner. Short dictation wants speed. Meeting transcription wants robustness over longer audio. Streaming wants low latency. Multilingual transcription wants broader training data and decoding behavior.', 'That is why muesli supports multiple local model paths instead of pretending one architecture is always right. The product bet is that speech-to-text should start locally when it can, and the model should fit the workflow rather than the other way around.'],
       },
     ],
     table: {
@@ -939,8 +940,8 @@ const speechToTextGuideConfigs = {
     image: whisperSpeechToTextHeaderUrl,
     imageAlt: 'Abstract dark speech-to-text header with spectrogram layers, encoder-decoder attention paths, and transcript token streams for OpenAI Whisper',
     logoPair: {
-      aria: 'Muesli loves OpenAI Whisper for robust speech-to-text',
-      left: { src: iconUrl, alt: 'Muesli local speech-to-text app icon' },
+      aria: 'muesli loves OpenAI Whisper for robust speech-to-text',
+      left: { src: iconUrl, alt: 'muesli local speech-to-text app icon' },
       right: { src: openAiUrl, alt: 'OpenAI logo' },
     },
     kicker: 'OpenAI Whisper speech-to-text',
@@ -949,7 +950,7 @@ const speechToTextGuideConfigs = {
     articleHeadline: 'OpenAI Whisper speech-to-text model guide',
     lede: [
       'Whisper became the default mental model for modern ASR because it was easy to try, surprisingly robust, multilingual, and backed by a large weakly supervised training recipe.',
-      'That does not mean Whisper is always the right local model. For Muesli, Whisper is one part of the model bench: excellent for robustness and language coverage, but worth comparing against faster local English paths such as Parakeet when dictation latency matters.',
+      'That does not mean Whisper is always the right local model. For muesli, Whisper is one part of the model bench: excellent for robustness and language coverage, but worth comparing against faster local English paths such as Parakeet when dictation latency matters.',
     ],
     factsTitle: 'What should I know about Whisper?',
     facts: [
@@ -958,7 +959,7 @@ const speechToTextGuideConfigs = {
       ['Architecture', 'Whisper uses an encoder-decoder Transformer: audio features are encoded, then text is decoded autoregressively.'],
       ['Strength', 'Robust multilingual transcription and translation made Whisper a strong default for many developers.'],
       ['Tradeoff', 'Autoregressive decoding and larger model sizes can add latency, especially for short dictation.'],
-      ['Muesli view', 'Whisper is useful, but model choice should fit the workflow: dictation, meetings, language, accuracy, and latency are different jobs.'],
+      ['muesli view', 'Whisper is useful, but model choice should fit the workflow: dictation, meetings, language, accuracy, and latency are different jobs.'],
     ],
     sections: [
       {
@@ -974,7 +975,7 @@ const speechToTextGuideConfigs = {
       {
         eyebrow: 'Local inference',
         title: 'Can Whisper run locally on Mac?',
-        body: ['Yes. Whisper can run locally through different runtimes and model sizes, including CoreML-friendly paths. The practical question is which size and runtime fit your workload.', 'For a long recording, a slower but robust model may be fine. For hold-to-talk dictation, the model has to feel immediate. That is why Muesli treats Whisper as one local option rather than the only serious answer.'],
+        body: ['Yes. Whisper can run locally through different runtimes and model sizes, including CoreML-friendly paths. The practical question is which size and runtime fit your workload.', 'For a long recording, a slower but robust model may be fine. For hold-to-talk dictation, the model has to feel immediate. That is why muesli treats Whisper as one local option rather than the only serious answer.'],
       },
       {
         eyebrow: 'Model choice',
@@ -1016,25 +1017,25 @@ const speechToTextGuideConfigs = {
     tableEyebrow: 'Which tool fits?',
     sourceHeading: 'Product sources and healthcare AI references',
     ctaTitle: 'Keep the first draft of clinical speech on your own Mac.',
-    ctaBody: 'Muesli is open-source, Mac-native, and built around local ASR models for privacy-focused dictation and meeting transcription on Apple Silicon.',
+    ctaBody: 'muesli is open-source, Mac-native, and built around local ASR models for privacy-focused dictation and meeting transcription on Apple Silicon.',
     lede: [
       'Medical transcription is not a new AI category. It is one of the oldest reasons people cared about speech-to-text in the first place. Doctors dictated notes because typing after a full clinic day is miserable, because the phrasing matters, and because the fastest interface for clinical thought is still speech.',
-      'What feels new in 2026 is not that clinicians want less paperwork. That part was obvious. The new question is where the audio goes before it becomes text. Muesli’s answer is intentionally narrow: if you are a doctor, therapist, dentist, nurse practitioner, clinic operator, or healthcare professional using a MacBook with Apple Silicon, the first draft should be able to start locally on your own machine.',
+      'What feels new in 2026 is not that clinicians want less paperwork. That part was obvious. The new question is where the audio goes before it becomes text. muesli’s answer is intentionally narrow: if you are a doctor, therapist, dentist, nurse practitioner, clinic operator, or healthcare professional using a MacBook with Apple Silicon, the first draft should be able to start locally on your own machine.',
     ],
     factsTitle: 'What is the right solution for medical dictation on Mac?',
     facts: [
       ['If you need full EHR workflow', 'Look at Dragon Medical One, Dragon Copilot, Abridge, Suki, Nabla, DeepScribe, Augmedix, or Freed. They are built for clinical documentation systems, ambient scribing, coding, and health-system deployment.'],
-      ['If you need private first drafts', 'Use a local speech layer. Muesli is strongest when you want referral drafts, patient instructions, chart-adjacent notes, or internal summaries to begin on your Mac before they move anywhere else.'],
+      ['If you need private first drafts', 'Use a local speech layer. muesli is strongest when you want referral drafts, patient instructions, chart-adjacent notes, or internal summaries to begin on your Mac before they move anywhere else.'],
       ['If you care about patient data minimization', 'Local transcription is the cleanest default. Audio becomes text on-device instead of starting as another cloud upload, vendor workspace item, or ambient recording pipeline.'],
       ['If you use Apple Silicon', 'Modern local ASR models such as Parakeet, Whisper, and Qwen3 ASR make private Mac dictation much more practical than the old “local models are toys” story.'],
-      ['If you need clinical compliance sign-off', 'Treat Muesli as software your organization still needs to evaluate. Local-first architecture helps the privacy story, but it is not a replacement for policy, consent, BAA review, or clinical documentation controls.'],
-      ['If you want the honest answer', 'Muesli is not trying to be Epic. It is trying to be the local speech-to-text layer before Epic, email, notes, documents, or your approved clinical system.'],
+      ['If you need clinical compliance sign-off', 'Treat muesli as software your organization still needs to evaluate. Local-first architecture helps the privacy story, but it is not a replacement for policy, consent, BAA review, or clinical documentation controls.'],
+      ['If you want the honest answer', 'muesli is not trying to be Epic. It is trying to be the local speech-to-text layer before Epic, email, notes, documents, or your approved clinical system.'],
     ],
     sections: [
       {
         eyebrow: 'Question',
         title: 'What is the right solution for a medical dictation scribe?',
-        body: ['The right solution depends on what you are actually buying. If you want an ambient scribe that sits inside the clinical workflow, writes SOAP notes, stages codes, and integrates with the EHR, then you should evaluate the healthcare-native tools. Dragon, Abridge, Suki, Nabla, DeepScribe, Augmedix, Freed, and the newer Microsoft clinical workflow products exist for that reason.', 'But not every clinician speech workflow needs to become an enterprise AI scribe. A lot of the day is rough drafting: a patient instruction, a referral note, a message to staff, a pre-charting thought, a handoff summary, a personal note before the official note. For that layer, Muesli is the sharper answer: private local dictation on the Mac you already use.'],
+        body: ['The right solution depends on what you are actually buying. If you want an ambient scribe that sits inside the clinical workflow, writes SOAP notes, stages codes, and integrates with the EHR, then you should evaluate the healthcare-native tools. Dragon, Abridge, Suki, Nabla, DeepScribe, Augmedix, Freed, and the newer Microsoft clinical workflow products exist for that reason.', 'But not every clinician speech workflow needs to become an enterprise AI scribe. A lot of the day is rough drafting: a patient instruction, a referral note, a message to staff, a pre-charting thought, a handoff summary, a personal note before the official note. For that layer, muesli is the sharper answer: private local dictation on the Mac you already use.'],
       },
       {
         eyebrow: 'Question',
@@ -1043,8 +1044,8 @@ const speechToTextGuideConfigs = {
       },
       {
         eyebrow: 'Question',
-        title: 'How is Muesli different from Dragon Medical One, Abridge, Suki, Nabla, DeepScribe, Augmedix, and Freed?',
-        body: ['Those products are competing to own more of the clinical documentation workflow. That can be useful. Dragon Medical One is the obvious speech-recognition incumbent. Abridge, Suki, Nabla, DeepScribe, Augmedix, Freed, and Dragon Copilot are closer to ambient clinical AI: listen to the encounter, structure the note, push toward EHR-ready documentation, and help healthcare teams move faster through paperwork.', 'Muesli is not trying to out-enterprise the enterprise products. It is trying to make the first transcript local. That is a different bet. You can still paste the reviewed output wherever your workflow allows, but the raw speech-to-text pass does not need to begin in someone else’s workspace.'],
+        title: 'How is muesli different from Dragon Medical One, Abridge, Suki, Nabla, DeepScribe, Augmedix, and Freed?',
+        body: ['Those products are competing to own more of the clinical documentation workflow. That can be useful. Dragon Medical One is the obvious speech-recognition incumbent. Abridge, Suki, Nabla, DeepScribe, Augmedix, Freed, and Dragon Copilot are closer to ambient clinical AI: listen to the encounter, structure the note, push toward EHR-ready documentation, and help healthcare teams move faster through paperwork.', 'muesli is not trying to out-enterprise the enterprise products. It is trying to make the first transcript local. That is a different bet. You can still paste the reviewed output wherever your workflow allows, but the raw speech-to-text pass does not need to begin in someone else’s workspace.'],
       },
       {
         eyebrow: 'Question',
@@ -1053,8 +1054,8 @@ const speechToTextGuideConfigs = {
       },
       {
         eyebrow: 'Question',
-        title: 'Can doctors use Muesli as a privacy-focused medical transcription app?',
-        body: ['Yes, with the right boundary. Muesli is a strong fit when a healthcare professional wants local dictation, local meeting transcription, and private drafts on a Mac. It is not a certified EHR, billing product, autonomous medical scribe, or substitute for organizational compliance review.', 'That is exactly why the positioning matters. Muesli is privacy-focused by architecture: open-source, Mac-native, and built so the default speech-to-text path can run on-device. In healthcare, that is not the whole answer. But it is a much better starting point than pretending every rough clinical thought needs to become a cloud recording first.'],
+        title: 'Can doctors use muesli as a privacy-focused medical transcription app?',
+        body: ['Yes, with the right boundary. muesli is a strong fit when a healthcare professional wants local dictation, local meeting transcription, and private drafts on a Mac. It is not a certified EHR, billing product, autonomous medical scribe, or substitute for organizational compliance review.', 'That is exactly why the positioning matters. muesli is privacy-focused by architecture: open-source, Mac-native, and built so the default speech-to-text path can run on-device. In healthcare, that is not the whole answer. But it is a much better starting point than pretending every rough clinical thought needs to become a cloud recording first.'],
       },
     ],
     table: {
@@ -1065,11 +1066,11 @@ const speechToTextGuideConfigs = {
         ['Dragon Medical One', 'Classic medical speech recognition and mature clinical documentation workflows.', 'Best for the managed clinical documentation lane, not for open-source local-first Mac transcription.'],
         ['Abridge / Suki / Nabla', 'Ambient clinical documentation, EHR integrations, coding support, and health-system rollout.', 'Great when the goal is enterprise workflow coverage; heavier when you just want a private first draft.'],
         ['DeepScribe / Augmedix / Freed', 'AI medical scribe workflows, SOAP-note drafting, specialty templates, and practice-level documentation help.', 'Useful clinical-note products, but still not the same as keeping the first transcript local on your own Mac.'],
-        ['Muesli', 'Doctors and healthcare professionals on Mac who want local dictation, private drafts, open-source software, and transcript ownership before text moves elsewhere.', 'Not an EHR or billing system. The clinician still reviews everything and follows the organization’s privacy and documentation rules.'],
+        ['muesli', 'Doctors and healthcare professionals on Mac who want local dictation, private drafts, open-source software, and transcript ownership before text moves elsewhere.', 'Not an EHR or billing system. The clinician still reviews everything and follows the organization’s privacy and documentation rules.'],
       ],
     },
     relatedLinks: [
-      ['Mac dictation app', '/mac-dictation-app', 'How Muesli works as a local speech-to-text layer across everyday Mac apps.'],
+      ['Mac dictation app', '/mac-dictation-app', 'How muesli works as a local speech-to-text layer across everyday Mac apps.'],
       ['Offline dictation for Mac', '/offline-dictation-mac', 'Why local ASR matters when you do not want every spoken draft to start with a cloud upload.'],
       ['Apple Neural Engine speech-to-text on Mac', '/apple-neural-engine-speech-to-text-mac', 'How Apple Silicon changes the latency and privacy tradeoffs for local transcription.'],
       ['Local speech-to-text glossary', '/local-speech-to-text-glossary', 'Definitions for ASR, local inference, diarization, neural AEC, Parakeet, Whisper, Qwen3 ASR, and CoreML.'],
@@ -1091,7 +1092,7 @@ const speechToTextGuideConfigs = {
 const alternativePageConfigs = {
   '/granola-vs-muesli': {
     ...granolaComparison,
-    breadcrumb: 'Granola vs Muesli',
+    breadcrumb: 'Granola vs muesli',
     image: solarpunkGranolaVsMuesliUrl,
     imageAlt: 'Illustrated Mac workspace with a microphone and meeting notebook',
     secondaryHref: '/granola-alternative/',
@@ -1111,25 +1112,25 @@ const alternativePageConfigs = {
     image: solarpunkParkSpeechLawnUrl,
     imageAlt: 'A Mac dictation workspace with an unbranded laptop, microphone, transcript notes, and no visible human face',
     kicker: 'Apple Dictation alternative',
-    headline: 'Apple Dictation is a feature. Muesli is a speech workspace.',
-    subcopy: 'Apple Dictation is convenient, free, and already built into macOS. Muesli is for Mac users who want speech-to-text to become a serious workflow: hold a hotkey, speak, release, and run local ASR models on Apple Silicon for dictation and meeting transcription.',
+    headline: 'Apple Dictation is a feature. muesli is a speech workspace.',
+    subcopy: 'Apple Dictation is convenient, free, and already built into macOS. muesli is for Mac users who want speech-to-text to become a serious workflow: hold a hotkey, speak, release, and run local ASR models on Apple Silicon for dictation and meeting transcription.',
     secondaryHref: '/mac-dictation-app/',
     secondaryText: 'Read the Mac dictation guide',
     articleHeadline: 'An Apple Dictation alternative for local Mac speech-to-text',
     lede: [
       'Apple Dictation is the right answer when voice typing is occasional. It is built in, easy to try, and good enough when you only need a sentence here and there.',
-      'Muesli is for the point where speech becomes part of your workday: longer drafts, local model choice, inspectable transcripts, meeting transcription, and a workflow that feels like software you own instead of a small OS feature you work around.',
+      'muesli is for the point where speech becomes part of your workday: longer drafts, local model choice, inspectable transcripts, meeting transcription, and a workflow that feels like software you own instead of a small OS feature you work around.',
     ],
     sections: [
       {
         eyebrow: 'Positioning',
         title: 'What is Apple Dictation good at?',
-        body: ['Apple Dictation is good at being available. It ships with macOS, works in many text fields, and does not ask you to learn a new product before speaking a sentence.', 'If you only dictate short snippets once in a while, that convenience may be the whole point. Muesli is not trying to replace that default for everyone.'],
+        body: ['Apple Dictation is good at being available. It ships with macOS, works in many text fields, and does not ask you to learn a new product before speaking a sentence.', 'If you only dictate short snippets once in a while, that convenience may be the whole point. muesli is not trying to replace that default for everyone.'],
       },
       {
         eyebrow: 'Why switch',
         title: 'Why look for an Apple Dictation alternative for Mac?',
-        body: ['People usually look for an Apple Dictation alternative when they want speech-to-text to stop feeling like a tiny system convenience: a dedicated hotkey, model choice, offline-capable transcription, transcript history, and clearer control over what happens after audio becomes text.', 'Muesli is built for that jump. It is Mac-native, open source, and focused on local-first dictation and meeting transcription on Apple Silicon.'],
+        body: ['People usually look for an Apple Dictation alternative when they want speech-to-text to stop feeling like a tiny system convenience: a dedicated hotkey, model choice, offline-capable transcription, transcript history, and clearer control over what happens after audio becomes text.', 'muesli is built for that jump. It is Mac-native, open source, and focused on local-first dictation and meeting transcription on Apple Silicon.'],
       },
       {
         eyebrow: 'Offline',
@@ -1138,33 +1139,33 @@ const alternativePageConfigs = {
       },
       {
         eyebrow: 'Workflow',
-        title: 'What makes Muesli different from built-in Mac dictation?',
-        body: ['Muesli is a dedicated speech workspace, not only a text field feature. It supports hotkey dictation, local ASR model choices such as Parakeet and Whisper, transcript storage, and meeting transcription from the Mac already in the call.', 'The tradeoff is scope. Apple Dictation is lighter because it is built into the system. Muesli is heavier because it gives you more control.'],
+        title: 'What makes muesli different from built-in Mac dictation?',
+        body: ['muesli is a dedicated speech workspace, not only a text field feature. It supports hotkey dictation, local ASR model choices such as Parakeet and Whisper, transcript storage, and meeting transcription from the Mac already in the call.', 'The tradeoff is scope. Apple Dictation is lighter because it is built into the system. muesli is heavier because it gives you more control.'],
       },
       {
         eyebrow: 'Fit',
         title: 'When should I stay with Apple Dictation?',
-        body: ['Stay with Apple Dictation if you want the simplest possible voice typing, do not need meeting transcription, and are happy with the behavior macOS gives you out of the box.', 'Choose Muesli if dictation is part of your actual workday: writing notes, drafting messages, speaking prompts, recording meetings, and keeping transcripts you can inspect or export.'],
+        body: ['Stay with Apple Dictation if you want the simplest possible voice typing, do not need meeting transcription, and are happy with the behavior macOS gives you out of the box.', 'Choose muesli if dictation is part of your actual workday: writing notes, drafting messages, speaking prompts, recording meetings, and keeping transcripts you can inspect or export.'],
       },
     ],
     comparison: {
-      title: 'Should I use Apple Dictation or Muesli on Mac?',
-      aria: 'Apple Dictation vs Muesli comparison',
+      title: 'Should I use Apple Dictation or muesli on Mac?',
+      aria: 'Apple Dictation vs muesli comparison',
       rows: [
         ['Apple Dictation', 'Free built-in dictation for quick voice typing across macOS.', 'Best for occasional snippets, with less control over models, transcripts, and meeting workflows.'],
         ['Cloud dictation apps', 'Polished voice-to-text with hosted AI cleanup and cross-device convenience.', 'Best when cloud processing and subscription workflows are acceptable defaults.'],
-        ['Muesli', 'Local-first Mac dictation and meeting transcription with offline ASR models on Apple Silicon.', 'The better choice when you want speech-to-text to be a real workflow you control, not just a built-in text field feature.'],
+        ['muesli', 'Local-first Mac dictation and meeting transcription with offline ASR models on Apple Silicon.', 'The better choice when you want speech-to-text to be a real workflow you control, not just a built-in text field feature.'],
       ],
     },
-    fitTitle: 'When is Muesli the better Apple Dictation alternative?',
+    fitTitle: 'When is muesli the better Apple Dictation alternative?',
     fitCards: [
-      ['You dictate more than quick snippets', 'Use Muesli when voice typing is part of your daily writing workflow, not just an occasional macOS convenience.'],
-      ['You want local speech-to-text on Mac', 'Use Muesli when the normal transcription path should run on Apple Silicon with local ASR models after setup.'],
-      ['You also need meeting transcription', 'Use Muesli when the same app should handle hotkey dictation and longer meeting transcripts from your Mac.'],
+      ['You dictate more than quick snippets', 'Use muesli when voice typing is part of your daily writing workflow, not just an occasional macOS convenience.'],
+      ['You want local speech-to-text on Mac', 'Use muesli when the normal transcription path should run on Apple Silicon with local ASR models after setup.'],
+      ['You also need meeting transcription', 'Use muesli when the same app should handle hotkey dictation and longer meeting transcripts from your Mac.'],
     ],
     faqTitle: 'What do people ask about Apple Dictation alternatives?',
     ctaTitle: 'Want Mac dictation that feels like your software?',
-    ctaBody: 'Muesli gives Apple Silicon Mac users a local-first dictation and meeting transcription workflow with open-source code, offline ASR models, and transcripts they can inspect.',
+    ctaBody: 'muesli gives Apple Silicon Mac users a local-first dictation and meeting transcription workflow with open-source code, offline ASR models, and transcripts they can inspect.',
   },
 
   '/bot-free-meeting-notes': {
@@ -1174,59 +1175,59 @@ const alternativePageConfigs = {
     imageAlt: 'A solarpunk meeting notes workspace with an unbranded laptop, local transcript pages, and no visible human face',
     kicker: 'Bot-free meeting notes',
     headline: 'AI meeting notes without turning every call into a bot meeting.',
-    subcopy: 'Muesli captures your microphone and the call audio already playing on your Mac, transcribes it on-device, and turns it into notes when you ask. No Zoom bot. No Meet attendee. No transcript uploaded by default.',
+    subcopy: 'muesli captures your microphone and the call audio already playing on your Mac, transcribes it on-device, and turns it into notes when you ask. No Zoom bot. No Meet attendee. No transcript uploaded by default.',
     secondaryHref: '/local-meeting-transcription-mac/',
     secondaryText: 'Read the meeting transcription guide',
     articleHeadline: 'Meeting notes should not need a fake coworker',
     lede: [
       'Most AI notetakers work by joining your meeting as another participant. That can be useful, but it also changes the room. People notice the bot. Some calls block it. Some teams do not want a third-party recorder sitting in every calendar invite.',
-      'Muesli takes the side of the person already in the call. Record from your Mac, capture mic plus system audio, run speech-to-text locally on Apple Silicon, and keep the raw transcript on your machine. Summaries are useful, but they should not replace ownership of the source record.',
+      'muesli takes the side of the person already in the call. Record from your Mac, capture mic plus system audio, run speech-to-text locally on Apple Silicon, and keep the raw transcript on your machine. Summaries are useful, but they should not replace ownership of the source record.',
     ],
     sections: [
       {
         eyebrow: 'Bot-free meeting notes',
         title: 'How do I take meeting notes without a bot?',
-        body: ['Use the audio already present on your Mac. Muesli records your microphone and the other speakers from system audio, then transcribes the meeting locally.', 'The meeting app does not need to admit a bot, and nobody sees an extra participant named after a SaaS company. It is the cleaner default for people who want notes without changing the room.'],
+        body: ['Use the audio already present on your Mac. muesli records your microphone and the other speakers from system audio, then transcribes the meeting locally.', 'The meeting app does not need to admit a bot, and nobody sees an extra participant named after a SaaS company. It is the cleaner default for people who want notes without changing the room.'],
       },
       {
         eyebrow: 'Zoom, Meet, Teams',
         title: 'Can AI meeting notes work without joining Zoom, Meet, or Teams?',
-        body: ['Yes. Muesli does not need to join the call. If you can hear the meeting through your Mac, Muesli can capture the call audio locally.', 'It works across Zoom, Google Meet, Microsoft Teams, Webex, and other apps because it is not tied to a meeting-platform bot API.'],
+        body: ['Yes. muesli does not need to join the call. If you can hear the meeting through your Mac, muesli can capture the call audio locally.', 'It works across Zoom, Google Meet, Microsoft Teams, Webex, and other apps because it is not tied to a meeting-platform bot API.'],
       },
       {
         eyebrow: 'Transcript ownership',
         title: 'Where does the meeting transcript go?',
-        body: ['The transcript is stored locally on your Mac. You own the raw text, not just a generated summary.', 'That matters. A summary is an interpretation; the transcript is the source record. Muesli keeps that source record close enough to review, search, export, or delete without digging through a vendor dashboard.'],
+        body: ['The transcript is stored locally on your Mac. You own the raw text, not just a generated summary.', 'That matters. A summary is an interpretation; the transcript is the source record. muesli keeps that source record close enough to review, search, export, or delete without digging through a vendor dashboard.'],
       },
       {
         eyebrow: 'Local transcription',
         title: 'Is this a local meeting transcription app for Mac?',
-        body: ['Yes. Muesli is a native macOS app built for Apple Silicon. Speech-to-text runs on-device using local models, so routine transcription does not depend on cloud STT, per-minute billing, or a browser tab staying alive.', 'Optional summarization can still use the backend you choose, but the source transcript begins closer to the machine you control.'],
+        body: ['Yes. muesli is a native macOS app built for Apple Silicon. Speech-to-text runs on-device using local models, so routine transcription does not depend on cloud STT, per-minute billing, or a browser tab staying alive.', 'Optional summarization can still use the backend you choose, but the source transcript begins closer to the machine you control.'],
       },
       {
         eyebrow: 'Alternatives',
-        title: 'Is Muesli an Otter or Fireflies alternative?',
-        body: ['Muesli is an alternative if what you want is bot-free capture, local transcription, and transcript ownership.', 'It is not trying to be a team surveillance dashboard or a meeting analytics suite. It is for people who want clean notes from calls without adding another attendee.'],
+        title: 'Is muesli an Otter or Fireflies alternative?',
+        body: ['muesli is an alternative if what you want is bot-free capture, local transcription, and transcript ownership.', 'It is not trying to be a team surveillance dashboard or a meeting analytics suite. It is for people who want clean notes from calls without adding another attendee.'],
       },
     ],
     comparison: {
-      title: 'Meeting bots vs Muesli: what changes?',
-      aria: 'Bot-based notetakers vs Muesli comparison',
+      title: 'Meeting bots vs muesli: what changes?',
+      aria: 'Bot-based notetakers vs muesli comparison',
       rows: [
         ['Meeting bots', 'Hosted notetakers that join calls as visible participants and centralize transcripts in a vendor workspace.', 'Useful for team automation, but adds another attendee and usually starts with cloud transcription.'],
         ['Manual notes', 'Typing notes yourself when a meeting bot would be awkward or blocked.', 'Maximum control, but easy to miss details and hard to search later.'],
-        ['Muesli', 'Bot-free local-first meeting capture from the Mac already in the call, with raw transcripts and optional summaries.', 'The better default when you want notes without adding another attendee or renting the source transcript from a hosted workspace.'],
+        ['muesli', 'Bot-free local-first meeting capture from the Mac already in the call, with raw transcripts and optional summaries.', 'The better default when you want notes without adding another attendee or renting the source transcript from a hosted workspace.'],
       ],
     },
     fitTitle: 'When are bot-free meeting notes the better fit?',
     fitCards: [
-      ['The extra attendee feels awkward', 'Use Muesli for small calls, customer conversations, interviews, and internal meetings where a visible notetaker bot changes the room.'],
-      ['The raw transcript matters', 'Use Muesli when you want to keep the transcript locally and use AI summaries as a convenience layer, not as the only copy of what was said.'],
+      ['The extra attendee feels awkward', 'Use muesli for small calls, customer conversations, interviews, and internal meetings where a visible notetaker bot changes the room.'],
+      ['The raw transcript matters', 'Use muesli when you want to keep the transcript locally and use AI summaries as a convenience layer, not as the only copy of what was said.'],
       ['You need a team analytics suite', 'Choose a bot-first platform if you need centralized dashboards, CRM automation, or a bot that joins meetings when your Mac is not present.'],
     ],
     faqTitle: 'What do people ask about bot-free meeting notes?',
     ctaTitle: 'Take meeting notes from the Mac already in the call.',
-    ctaBody: 'Download Muesli for Mac and keep meeting capture, transcripts, and notes closer to the machine you control.',
+    ctaBody: 'Download muesli for Mac and keep meeting capture, transcripts, and notes closer to the machine you control.',
   },
 
   '/otter-ai-alternative': {
@@ -1236,58 +1237,58 @@ const alternativePageConfigs = {
     imageAlt: 'Original Edo-period-inspired painting of two people whispering beside a writing desk and a moss garden',
     kicker: 'Otter.ai alternative',
     headline: 'An Otter.ai alternative for Mac meeting notes without a bot.',
-    subcopy: 'Otter.ai is built for cloud transcription, meeting bots, and shared team notes. Muesli is for Mac and macOS users who want meeting audio captured from their own computer, local-first transcripts, and meeting memory closer to the machine they control.',
+    subcopy: 'Otter.ai is built for cloud transcription, meeting bots, and shared team notes. muesli is for Mac and macOS users who want meeting audio captured from their own computer, local-first transcripts, and meeting memory closer to the machine they control.',
     secondaryHref: '/local-meeting-transcription-mac/',
     secondaryText: 'Read the meeting transcription guide',
     articleHeadline: 'An Otter.ai alternative for Mac meeting notes without a bot',
     lede: [
       'There are good reasons to use Otter.ai: it is established, collaborative, and built around cloud meeting transcription at team scale.',
-      'If you are looking for an Otter.ai alternative for Mac, the practical question is whether every meeting needs a bot, another hosted transcript library, or another cloud place where your workday memory lives. Muesli is built for meeting transcription that starts locally and stays inspectable.',
+      'If you are looking for an Otter.ai alternative for Mac, the practical question is whether every meeting needs a bot, another hosted transcript library, or another cloud place where your workday memory lives. muesli is built for meeting transcription that starts locally and stays inspectable.',
     ],
     sections: [
       {
         eyebrow: 'Positioning',
         title: 'What is Otter.ai good at?',
-        body: ['Otter.ai is useful for teams that explicitly want cloud transcription, shared meeting notes, meeting bots, searchable conversations, and collaboration features across many calls.', 'Muesli is taking the other side: if the Mac is already in the meeting, capture there first. Keep the source transcript close, then decide what deserves to become a summary or shared artifact.'],
+        body: ['Otter.ai is useful for teams that explicitly want cloud transcription, shared meeting notes, meeting bots, searchable conversations, and collaboration features across many calls.', 'muesli is taking the other side: if the Mac is already in the meeting, capture there first. Keep the source transcript close, then decide what deserves to become a summary or shared artifact.'],
       },
       {
         eyebrow: 'Ownership',
         title: 'Why look for an Otter.ai alternative for Mac?',
-        body: ['People usually look for an Otter.ai alternative for Mac when they are tired of cloud defaults. They may not want a bot joining meetings, may want direct ownership of raw transcripts, or may prefer software that begins with local capture on the Mac already in the call.', 'Muesli is built around that answer: every meeting should not start by renting your meeting memory back from a hosted system.'],
+        body: ['People usually look for an Otter.ai alternative for Mac when they are tired of cloud defaults. They may not want a bot joining meetings, may want direct ownership of raw transcripts, or may prefer software that begins with local capture on the Mac already in the call.', 'muesli is built around that answer: every meeting should not start by renting your meeting memory back from a hosted system.'],
       },
       {
         eyebrow: 'Choice',
-        title: 'Should I use Otter.ai or Muesli for meeting notes?',
-        body: ['Use Otter.ai if your team wants a mature hosted transcription workspace, shared meeting libraries, and centralized collaboration.', 'Use Muesli if you want meeting transcription to start from your own Mac, avoid a bot-first workflow, and keep the raw record closer before deciding what to summarize or share.'],
+        title: 'Should I use Otter.ai or muesli for meeting notes?',
+        body: ['Use Otter.ai if your team wants a mature hosted transcription workspace, shared meeting libraries, and centralized collaboration.', 'Use muesli if you want meeting transcription to start from your own Mac, avoid a bot-first workflow, and keep the raw record closer before deciding what to summarize or share.'],
       },
       {
         eyebrow: 'Botless',
-        title: 'Can Muesli create meeting notes without joining the call?',
-        body: ['Yes. Muesli is built around capturing audio from the Mac you are already using. It can record your microphone and system audio for meetings, then turn the transcript into notes you can review.', 'That makes it useful for Zoom, Google Meet, Teams, FaceTime, browser calls, and other meeting workflows where you do not want another participant in the room.'],
+        title: 'Can muesli create meeting notes without joining the call?',
+        body: ['Yes. muesli is built around capturing audio from the Mac you are already using. It can record your microphone and system audio for meetings, then turn the transcript into notes you can review.', 'That makes it useful for Zoom, Google Meet, Teams, FaceTime, browser calls, and other meeting workflows where you do not want another participant in the room.'],
       },
       {
         eyebrow: 'Privacy',
         title: 'What does local-first meeting transcription mean for privacy?',
-        body: ['Local-first does not mean pretending privacy is magic. It means the default transcription path starts on the device you control instead of beginning with a hosted transcription service.', 'Muesli still uses normal macOS permissions for microphone, system audio, and accessibility-based workflows. Optional cloud summaries or integrations can exist, but they sit on top of the transcript workflow rather than replacing ownership of the underlying meeting record.'],
+        body: ['Local-first does not mean pretending privacy is magic. It means the default transcription path starts on the device you control instead of beginning with a hosted transcription service.', 'muesli still uses normal macOS permissions for microphone, system audio, and accessibility-based workflows. Optional cloud summaries or integrations can exist, but they sit on top of the transcript workflow rather than replacing ownership of the underlying meeting record.'],
       },
     ],
     comparison: {
-      title: 'How is Muesli different from Otter.ai for Mac users?',
-      aria: 'Otter.ai vs Muesli comparison',
+      title: 'How is muesli different from Otter.ai for Mac users?',
+      aria: 'Otter.ai vs muesli comparison',
       rows: [
         ['Otter.ai', 'Cloud transcription, shared meeting notes, meeting bots, searchable conversations, and team collaboration.', 'Best for teams that want shared cloud meeting intelligence and centralized collaboration.'],
-        ['Muesli', 'Local-first macOS speech workspace for dictation and meeting transcription with raw transcript review and exports.', 'Best for Mac users who want local-first meeting transcription, open-source software, and direct control.'],
+        ['muesli', 'Local-first macOS speech workspace for dictation and meeting transcription with raw transcript review and exports.', 'Best for Mac users who want local-first meeting transcription, open-source software, and direct control.'],
       ],
     },
-    fitTitle: 'When is Muesli the better Otter.ai alternative for Mac?',
+    fitTitle: 'When is muesli the better Otter.ai alternative for Mac?',
     fitCards: [
-      ['Want Mac meeting notes without a bot?', 'Use Muesli when you want to capture a meeting from your own Mac instead of inviting another assistant into the call.'],
-      ['Want transcripts you can inspect and export?', 'Use Muesli when the raw transcript matters and you want notes or exports you can keep outside a hosted meeting workspace.'],
-      ['Want one app for dictation and meetings?', 'Use Muesli when your speech workflow includes both quick dictation during the day and longer meeting transcription after calls.'],
+      ['Want Mac meeting notes without a bot?', 'Use muesli when you want to capture a meeting from your own Mac instead of inviting another assistant into the call.'],
+      ['Want transcripts you can inspect and export?', 'Use muesli when the raw transcript matters and you want notes or exports you can keep outside a hosted meeting workspace.'],
+      ['Want one app for dictation and meetings?', 'Use muesli when your speech workflow includes both quick dictation during the day and longer meeting transcription after calls.'],
     ],
-    faqTitle: 'What do people ask when comparing Otter.ai and Muesli?',
+    faqTitle: 'What do people ask when comparing Otter.ai and muesli?',
     ctaTitle: 'Want meeting notes you own instead of renting them from the cloud?',
-    ctaBody: 'Muesli gives macOS users a local-first way to capture meetings, review transcripts, and create notes without making every conversation start inside another hosted workspace.',
+    ctaBody: 'muesli gives macOS users a local-first way to capture meetings, review transcripts, and create notes without making every conversation start inside another hosted workspace.',
   },
   '/fireflies-ai-alternative': {
     breadcrumb: 'Fireflies.ai Alternative',
@@ -1296,13 +1297,13 @@ const alternativePageConfigs = {
     imageAlt: 'A dusk solarpunk meeting-notes workspace with garden lanterns, an unbranded laptop, a microphone, and no visible human face',
     kicker: 'Fireflies.ai alternative',
     headline: 'A Fireflies.ai alternative for people who want meeting memory they can own.',
-    subcopy: 'Fireflies.ai is a broad AI meeting assistant for recording, transcribing, summarizing, and searching meetings across a team. Muesli is for macOS users who want meeting transcription to begin on the Mac already in the call, without sending a bot into every room or renting their workday memory back from the cloud.',
+    subcopy: 'Fireflies.ai is a broad AI meeting assistant for recording, transcribing, summarizing, and searching meetings across a team. muesli is for macOS users who want meeting transcription to begin on the Mac already in the call, without sending a bot into every room or renting their workday memory back from the cloud.',
     secondaryHref: '/local-meeting-transcription-mac/',
     secondaryText: 'Read the local meeting transcription guide',
     articleHeadline: 'A Fireflies.ai alternative for local-first meeting notes',
     lede: [
       'Fireflies.ai is built for teams that want recordings, transcripts, summaries, searchable meeting history, and workflow integrations in one hosted system.',
-      'Muesli is a different choice for Mac users: capture from the machine already in the call, keep the transcript inspectable, and decide when summaries or cloud services should enter the workflow.',
+      'muesli is a different choice for Mac users: capture from the machine already in the call, keep the transcript inspectable, and decide when summaries or cloud services should enter the workflow.',
     ],
     sections: [
       {
@@ -1317,33 +1318,33 @@ const alternativePageConfigs = {
       },
       {
         eyebrow: 'Local-first',
-        title: 'What does Muesli do differently from an AI meeting bot?',
-        body: ['Muesli treats meeting notes as something that should begin near the audio source. It captures microphone and system audio from your Mac, creates a transcript you can inspect, and lets summaries sit on top of that source material.', 'The important difference is not a larger feature checklist. It is the default: your meeting memory starts on your machine before it becomes anything else.'],
+        title: 'What does muesli do differently from an AI meeting bot?',
+        body: ['muesli treats meeting notes as something that should begin near the audio source. It captures microphone and system audio from your Mac, creates a transcript you can inspect, and lets summaries sit on top of that source material.', 'The important difference is not a larger feature checklist. It is the default: your meeting memory starts on your machine before it becomes anything else.'],
       },
       {
         eyebrow: 'When not',
         title: 'When should I still choose Fireflies.ai?',
-        body: ['Choose Fireflies.ai if you mainly want a mature cloud meeting assistant for a team, with centralized meeting search, CRM-style workflows, collaboration features, and broad integrations.', 'Muesli is not trying to clone that entire platform. It is the better choice when the priority is local-first Mac capture, ownership, and avoiding another cloud workspace for your workday memory.'],
+        body: ['Choose Fireflies.ai if you mainly want a mature cloud meeting assistant for a team, with centralized meeting search, CRM-style workflows, collaboration features, and broad integrations.', 'muesli is not trying to clone that entire platform. It is the better choice when the priority is local-first Mac capture, ownership, and avoiding another cloud workspace for your workday memory.'],
       },
     ],
     comparison: {
-      title: 'Should I use Fireflies.ai or Muesli for meeting notes?',
-      aria: 'Fireflies.ai vs Muesli comparison',
+      title: 'Should I use Fireflies.ai or muesli for meeting notes?',
+      aria: 'Fireflies.ai vs muesli comparison',
       rows: [
         ['Fireflies.ai', 'Hosted AI meeting assistant for recording, transcription, summaries, search, integrations, and team workflows.', 'Best for teams that want a centralized cloud meeting assistant with broad automation.'],
-        ['Muesli', 'Local-first macOS speech workspace for dictation and meeting transcription from the Mac already in the call.', 'Best for Mac users who want local-first capture, open-source software, and fewer cloud assumptions.'],
+        ['muesli', 'Local-first macOS speech workspace for dictation and meeting transcription from the Mac already in the call.', 'Best for Mac users who want local-first capture, open-source software, and fewer cloud assumptions.'],
       ],
     },
-    fitTitle: 'When is Muesli the better Fireflies.ai alternative?',
+    fitTitle: 'When is muesli the better Fireflies.ai alternative?',
     fitCards: [
-      ['When you do not want a bot in the meeting', 'Use Muesli when the people in the call should not need to see another AI participant just so you can keep useful notes.'],
-      ['When you want local transcription on macOS', 'Muesli is built for Mac users who want meeting transcription to start from the machine already handling the call.'],
-      ['When you care about owning the raw transcript', 'A summary is useful, but the transcript is the source. Muesli keeps that source visible instead of hiding it behind a hosted memory layer.'],
-      ['When open-source software matters', 'Muesli gives technical users and teams a more inspectable path than a closed meeting assistant workflow.'],
+      ['When you do not want a bot in the meeting', 'Use muesli when the people in the call should not need to see another AI participant just so you can keep useful notes.'],
+      ['When you want local transcription on macOS', 'muesli is built for Mac users who want meeting transcription to start from the machine already handling the call.'],
+      ['When you care about owning the raw transcript', 'A summary is useful, but the transcript is the source. muesli keeps that source visible instead of hiding it behind a hosted memory layer.'],
+      ['When open-source software matters', 'muesli gives technical users and teams a more inspectable path than a closed meeting assistant workflow.'],
     ],
-    faqTitle: 'What do people ask when comparing Fireflies.ai and Muesli?',
+    faqTitle: 'What do people ask when comparing Fireflies.ai and muesli?',
     ctaTitle: 'Want meeting notes without renting your workday memory from the cloud?',
-    ctaBody: 'Muesli is open-source, Mac-native, and built for people who want meeting transcription to start on the machine they control.',
+    ctaBody: 'muesli is open-source, Mac-native, and built for people who want meeting transcription to start on the machine they control.',
   },
 };
 
@@ -1385,13 +1386,13 @@ const blogPostEntries = [
   {
     path: '/whisper-speech-to-text',
     title: 'OpenAI Whisper speech-to-text: where it still shines locally',
-    excerpt: 'A practical guide to Whisper’s encoder-decoder design, multilingual strengths, local inference tradeoffs, and where it fits in Muesli.',
+    excerpt: 'A practical guide to Whisper’s encoder-decoder design, multilingual strengths, local inference tradeoffs, and where it fits in muesli.',
     category: 'Model Guides',
     tags: ['Model Guides', 'Local AI', 'Dictation'],
     date: '2026-06-30',
     readTime: '9 min read',
     image: whisperSpeechToTextHeaderUrl,
-    imageAlt: 'Abstract dark Whisper speech-to-text header with Muesli and OpenAI marks, audio waves, and local model paths',
+    imageAlt: 'Abstract dark Whisper speech-to-text header with muesli and OpenAI marks, audio waves, and local model paths',
   },
   {
     path: '/granola-vs-muesli',
@@ -1428,7 +1429,7 @@ const blogPostEntries = [
   },
   {
     path: '/apple-dictation-alternative',
-    title: 'Apple Dictation is a feature. Muesli is a speech workspace.',
+    title: 'Apple Dictation is a feature. muesli is a speech workspace.',
     excerpt: 'When built-in voice typing stops being enough: local model choice, transcript history, meeting transcription, and a workflow you control.',
     category: 'Dictation',
     tags: ['Dictation', 'Local AI', 'Privacy'],
@@ -1462,7 +1463,7 @@ const blogPostEntries = [
   {
     path: '/mac-dictation-app',
     title: 'What should a Mac dictation app actually do?',
-    excerpt: 'A practical guide to local voice typing, paste-at-cursor workflows, model choice, privacy, and where Muesli fits.',
+    excerpt: 'A practical guide to local voice typing, paste-at-cursor workflows, model choice, privacy, and where muesli fits.',
     category: 'Dictation',
     tags: ['Dictation', 'Local AI', 'Privacy'],
     date: '2026-06-19',
@@ -1553,7 +1554,7 @@ const meetingSteps = [
   {
     icon: CalendarDays,
     title: 'Start from the meeting you already have',
-    body: 'Muesli can surface upcoming calls from Calendar, extract meeting links, and let you join, record, or do both without sending a bot into the room.',
+    body: 'muesli can surface upcoming calls from Calendar, extract meeting links, and let you join, record, or do both without sending a bot into the room.',
   },
   {
     icon: BotOff,
@@ -1570,7 +1571,7 @@ const meetingSteps = [
 const meetingAnswerCards = [
   {
     title: 'AI meeting notes without a bot',
-    body: 'Muesli records from your Mac instead of joining Zoom, Meet, or Teams as another attendee.',
+    body: 'muesli records from your Mac instead of joining Zoom, Meet, or Teams as another attendee.',
   },
   {
     title: 'Local meeting transcription',
@@ -1578,29 +1579,29 @@ const meetingAnswerCards = [
   },
   {
     title: 'Private meeting notes for Mac',
-    body: 'Meetings, transcripts, and exports live in local app storage, with optional providers only when you ask Muesli to summarize.',
+    body: 'Meetings, transcripts, and exports live in local app storage, with optional providers only when you ask muesli to summarize.',
   },
 ];
 
 const meetingNotes = [
   {
     title: 'No bot-shaped social tax',
-    body: 'Some meetings should not start with a mystery participant joining the call. Muesli listens from your own computer, so the capture layer stays out of the guest list.',
+    body: 'Some meetings should not start with a mystery participant joining the call. muesli listens from your own computer, so the capture layer stays out of the guest list.',
   },
   {
     title: 'Raw transcript stays reviewable',
-    body: 'Summaries are useful, but they are not a source of truth. Muesli keeps the transcript close so you can check names, decisions, and action items before sharing notes.',
+    body: 'Summaries are useful, but they are not a source of truth. muesli keeps the transcript close so you can check names, decisions, and action items before sharing notes.',
   },
   {
     title: 'Built for messy real calls',
-    body: 'Meetings have interruptions, system audio, people talking over each other, and app switching. Muesli is designed around that desktop reality rather than a perfect recording studio.',
+    body: 'Meetings have interruptions, system audio, people talking over each other, and app switching. muesli is designed around that desktop reality rather than a perfect recording studio.',
   },
 ];
 
 const meetingFaqItems = [
   {
-    question: 'Does Muesli join my meeting as a bot?',
-    answer: 'No. Muesli records from your Mac, using your microphone and system audio, so it does not need to appear as another participant in Zoom, Google Meet, Teams, or other calls.',
+    question: 'Does muesli join my meeting as a bot?',
+    answer: 'No. muesli records from your Mac, using your microphone and system audio, so it does not need to appear as another participant in Zoom, Google Meet, Teams, or other calls.',
   },
   {
     question: 'Is meeting transcription local?',
@@ -1608,15 +1609,15 @@ const meetingFaqItems = [
   },
   {
     question: 'Where are meeting transcripts and notes stored?',
-    answer: 'Muesli stores dictations, transcripts, and meeting notes in local app storage on your Mac. You can export notes, transcripts, or the full meeting as Markdown or PDF.',
+    answer: 'muesli stores dictations, transcripts, and meeting notes in local app storage on your Mac. You can export notes, transcripts, or the full meeting as Markdown or PDF.',
   },
   {
-    question: 'Can Muesli capture Zoom, Google Meet, Teams, and Slack calls?',
-    answer: 'Muesli captures audio from your own computer rather than depending on a specific meeting provider. It is designed for common meeting surfaces such as Zoom, Google Meet, Microsoft Teams, Slack, and browser-based calls.',
+    question: 'Can muesli capture Zoom, Google Meet, Teams, and Slack calls?',
+    answer: 'muesli captures audio from your own computer rather than depending on a specific meeting provider. It is designed for common meeting surfaces such as Zoom, Google Meet, Microsoft Teams, Slack, and browser-based calls.',
   },
   {
     question: 'What permissions are needed for meeting notes?',
-    answer: 'Meeting capture uses microphone permission for your voice, Screen Recording or Screen & System Audio Recording for computer audio, and optional Calendar access for upcoming meeting detection. Camera state may help detect active meetings, but Muesli is not recording video.',
+    answer: 'Meeting capture uses microphone permission for your voice, Screen Recording or Screen & System Audio Recording for computer audio, and optional Calendar access for upcoming meeting detection. Camera state may help detect active meetings, but muesli is not recording video.',
   },
   {
     question: 'Are AI meeting notes always accurate?',
@@ -1627,7 +1628,7 @@ const meetingFaqItems = [
 const localFirstAnswerCards = [
   {
     title: 'Local-first AI for Mac',
-    body: 'Muesli treats speech-to-text as a Mac-level feature. Dictation and transcription start on your device, not in a hosted speech pipeline.',
+    body: 'muesli treats speech-to-text as a Mac-level feature. Dictation and transcription start on your device, not in a hosted speech pipeline.',
   },
   {
     title: 'Private speech-to-text by default',
@@ -1650,7 +1651,7 @@ const localFirstPrinciples = [
   },
   {
     title: 'Inspectability over slogans',
-    body: '“Private” means more when the code, storage model, permissions, and integration boundaries are visible. Muesli is open-source so those claims can be checked.',
+    body: '“Private” means more when the code, storage model, permissions, and integration boundaries are visible. muesli is open-source so those claims can be checked.',
   },
 ];
 
@@ -1663,16 +1664,16 @@ const localFirstStack = [
 
 const localFirstFaqItems = [
   {
-    question: 'What does local-first mean for Muesli?',
+    question: 'What does local-first mean for muesli?',
     answer: 'It means speech-to-text runs on your Mac first. Dictation and meeting transcription start with on-device models and local app storage, not a hosted speech-to-text API.',
   },
   {
-    question: 'Does Muesli work without the cloud?',
+    question: 'Does muesli work without the cloud?',
     answer: 'Normal dictation and local transcription can run after models are installed. The network is still useful for downloads, updates, calendar integrations, and optional summaries.',
   },
   {
-    question: 'Is Muesli open-source?',
-    answer: 'Yes. Muesli is open-source, so the app behavior, model choices, macOS permissions, and storage decisions can be inspected on GitHub.',
+    question: 'Is muesli open-source?',
+    answer: 'Yes. muesli is open-source, so the app behavior, model choices, macOS permissions, and storage decisions can be inspected on GitHub.',
   },
   {
     question: 'Why does local-first matter for voice?',
@@ -1683,8 +1684,8 @@ const localFirstFaqItems = [
     answer: 'Optional features can send data to services you configure, such as OpenAI, OpenRouter, ChatGPT, Google Calendar, or model/download providers. Those integrations are separate from the default local transcription path.',
   },
   {
-    question: 'Is Muesli a native Mac app?',
-    answer: 'Yes. Muesli is a native macOS app built for Apple Silicon, CoreML, and the Apple Neural Engine rather than an Electron wrapper around a cloud transcription service.',
+    question: 'Is muesli a native Mac app?',
+    answer: 'Yes. muesli is a native macOS app built for Apple Silicon, CoreML, and the Apple Neural Engine rather than an Electron wrapper around a cloud transcription service.',
   },
 ];
 
@@ -1792,7 +1793,7 @@ const faqItems = supportFaqItems;
 
 const workflow = [
   'Speak in the flow of work',
-  'Muesli listens from your Mac',
+  'muesli listens from your Mac',
   'Paste, summarize, or revisit later',
 ];
 
@@ -1800,30 +1801,30 @@ const speechSamples = [
   'I should follow up after lunch...',
   'Why would you do this in the cloud?',
   'How are you so fast?',
-  "I don't know what I would do without Muesli.",
+  "I don't know what I would do without muesli.",
   'Turn that into action items.',
 ];
 
 const iosProductFaqItems = [
   {
     question: 'How does local speech-to-text work on iPhone?',
-    answer: 'You choose and download a Parakeet or Whisper model, then Muesli runs core transcription on the iPhone. The first model download and preparation need an internet connection; ordinary transcription can run locally afterward.',
+    answer: 'You choose and download a Parakeet or Whisper model, then muesli runs core transcription on the iPhone. The first model download and preparation need an internet connection; ordinary transcription can run locally afterward.',
   },
   {
     question: 'Can I record and transcribe voice notes offline?',
     answer: 'Yes. After a local model is installed, voice note recording and core transcription can work without an internet connection. Model downloads, optional iCloud sync, and optional AI summaries still need a connection.',
   },
   {
-    question: 'Can Muesli transcribe in-person meetings?',
-    answer: 'Yes. Muesli records an in-person meeting from the iPhone microphone, builds the transcript with the selected local model, and keeps the recording and transcript on the phone by default. You are responsible for obtaining any consent required before recording another person.',
+    question: 'Can muesli transcribe in-person meetings?',
+    answer: 'Yes. muesli records an in-person meeting from the iPhone microphone, builds the transcript with the selected local model, and keeps the recording and transcript on the phone by default. You are responsible for obtaining any consent required before recording another person.',
   },
   {
-    question: 'How does the Muesli keyboard dictate into other apps?',
-    answer: 'The keyboard creates a dictation request and opens the Muesli app. The main app handles microphone access, recording, and local transcription, then returns the result through the shared App Group so the keyboard can insert it into the original text field.',
+    question: 'How does the muesli keyboard dictate into other apps?',
+    answer: 'The keyboard creates a dictation request and opens the muesli app. The main app handles microphone access, recording, and local transcription, then returns the result through the shared App Group so the keyboard can insert it into the original text field.',
   },
   {
     question: 'What does Full Access allow the keyboard to do?',
-    answer: 'Full Access lets the keyboard extension exchange the dictation request, status, and finished text with the Muesli app through the shared App Group. The keyboard extension does not record audio itself, and Muesli does not use Full Access to collect everything you type.',
+    answer: 'Full Access lets the keyboard extension exchange the dictation request, status, and finished text with the muesli app through the shared App Group. The keyboard extension does not record audio itself, and muesli does not use Full Access to collect everything you type.',
   },
   {
     question: 'What information stays on my iPhone?',
@@ -1838,8 +1839,8 @@ const iosProductFaqItems = [
 const iosFeaturePillars = [
   [Mic2, 'Private voice notes', 'Capture quick thoughts or longer recordings, keep the original audio locally, and revisit a searchable transcript.'],
   [AudioWaveform, 'In-person meetings', 'Record the room from your iPhone microphone and keep the transcript available beneath any optional summary.'],
-  [Keyboard, 'Dictation keyboard', 'Start a request from another app, record and transcribe in Muesli, then insert the result back where you were writing.'],
-  [BookOpen, 'Personal dictionary', 'Teach Muesli names, brands, acronyms, and phrase corrections that matter to the way you speak.'],
+  [Keyboard, 'Dictation keyboard', 'Start a request from another app, record and transcribe in muesli, then insert the result back where you were writing.'],
+  [BookOpen, 'Personal dictionary', 'Teach muesli names, brands, acronyms, and phrase corrections that matter to the way you speak.'],
   [Cpu, 'Local model choice', 'Choose Parakeet or Whisper based on language, accuracy, speed, and storage needs.'],
   [Sparkles, 'Optional summaries', 'Connect OpenRouter or ChatGPT only when you want a meeting summary from a transcript you already control.'],
 ];
@@ -1857,29 +1858,29 @@ const iosProcessingRows = [
 const iosScreens = [
   [iosLiveVoiceNoteUrl, 'Voice note recording', 'Record a thought, keep the audio close, and use the scratchpad while you speak.'],
   [iosLiveMeetingUrl, 'Live in-person meeting', 'Capture a room from the iPhone microphone without inviting a meeting bot.'],
-  [iosKeyboardUrl, 'Muesli keyboard', 'Bring local dictation into the text field inside another iPhone app.'],
+  [iosKeyboardUrl, 'muesli keyboard', 'Bring local dictation into the text field inside another iPhone app.'],
   [iosLocalControlUrl, 'Local model selection', 'Pick the on-device model that matches your language, speed, and storage needs.'],
   [iosDictionaryUrl, 'Personal dictionary', 'Correct names, acronyms, and phrases the way you actually use them.'],
   [iosVoiceNotesHomeUrl, 'Voice note history', 'Keep recent recordings and transcripts organized on the phone.'],
 ];
 
 const iosHelpSections = [
-  ['Getting started with Muesli on iPhone', 'Open Muesli, complete onboarding, allow microphone access, and download a local transcription model. Core voice notes and meeting transcription do not require an account.'],
-  ['Allowing microphone access', 'Choose Allow when iOS asks for microphone access. If you denied it, open Settings > Privacy & Security > Microphone and enable Muesli, then return to the app.'],
-  ['Downloading a transcription model', 'Open Settings > Models and choose a Parakeet or Whisper model. Keep Muesli open and connected during the first download and preparation. Available choices range from lighter models around 153 MB to larger models around 1.5 GB.'],
+  ['Getting started with muesli on iPhone', 'Open muesli, complete onboarding, allow microphone access, and download a local transcription model. Core voice notes and meeting transcription do not require an account.'],
+  ['Allowing microphone access', 'Choose Allow when iOS asks for microphone access. If you denied it, open Settings > Privacy & Security > Microphone and enable muesli, then return to the app.'],
+  ['Downloading a transcription model', 'Open Settings > Models and choose a Parakeet or Whisper model. Keep muesli open and connected during the first download and preparation. Available choices range from lighter models around 153 MB to larger models around 1.5 GB.'],
   ['Using transcription without an internet connection', 'Download and prepare a model before going offline. Recording and core transcription can then run locally. iCloud sync, model downloads, and optional AI summaries still require a network connection.'],
-  ['Recording and recovering a voice note', 'Start a Voice Note, speak, then stop to save and transcribe it. Long recordings save audio locally as they progress. If transcription is interrupted, reopen Muesli and check Recent Voice Notes for the saved recording or pending result.'],
-  ['Recording an in-person meeting', 'Open Meetings, give the session a title, and start recording. Keep the iPhone near the people speaking and leave Muesli active. Obtain any notice or consent required where you are recording.'],
-  ['Installing the Muesli keyboard', 'Open iOS Settings > General > Keyboard > Keyboards > Add New Keyboard, choose Muesli, then select Muesli in the keyboard list. Return to a text field and switch keyboards with the globe key.'],
-  ['Enabling Full Access', 'In iOS Settings > General > Keyboard > Keyboards > Muesli, enable Allow Full Access. This lets the keyboard and main app exchange a request and finished result through their shared App Group.'],
-  ['Understanding the keyboard-to-app handoff', 'The keyboard extension does not record audio. Tapping its microphone creates a request and opens Muesli, where microphone access, recording, and local transcription are handled. The result is returned through the shared App Group and inserted by the keyboard.'],
+  ['Recording and recovering a voice note', 'Start a Voice Note, speak, then stop to save and transcribe it. Long recordings save audio locally as they progress. If transcription is interrupted, reopen muesli and check Recent Voice Notes for the saved recording or pending result.'],
+  ['Recording an in-person meeting', 'Open Meetings, give the session a title, and start recording. Keep the iPhone near the people speaking and leave muesli active. Obtain any notice or consent required where you are recording.'],
+  ['Installing the muesli keyboard', 'Open iOS Settings > General > Keyboard > Keyboards > Add New Keyboard, choose muesli, then select muesli in the keyboard list. Return to a text field and switch keyboards with the globe key.'],
+  ['Enabling Full Access', 'In iOS Settings > General > Keyboard > Keyboards > muesli, enable Allow Full Access. This lets the keyboard and main app exchange a request and finished result through their shared App Group.'],
+  ['Understanding the keyboard-to-app handoff', 'The keyboard extension does not record audio. Tapping its microphone creates a request and opens muesli, where microphone access, recording, and local transcription are handled. The result is returned through the shared App Group and inserted by the keyboard.'],
   ['Managing saved audio and transcripts', 'Voice notes, meeting recordings, transcripts, and history are stored locally by default. Use the delete controls in the relevant detail screen to remove content. Audio is not included in optional iCloud text sync.'],
   ['Using the personal dictionary', 'Open Settings > Dictionary to add names, brands, acronyms, and phrase corrections. You can also configure filler-word removal. Dictionary data stays in local app storage by default.'],
-  ['Enabling optional iCloud sync', 'Open Settings > Sync and turn on private iCloud sync while signed in to iCloud. Muesli can sync voice-note text, meeting transcripts, notes, and summaries between iPhone and Mac. Audio and downloaded models are not synced.'],
-  ['Connecting optional summary providers', 'Open Settings > Summaries. Add an OpenRouter API key or sign in with ChatGPT. A provider receives transcript text only when you ask Muesli to generate a summary. Local recording and transcription do not need a summary provider.'],
-  ['Troubleshooting model downloads', 'Check available device storage and network access, keep Muesli in the foreground, and retry from Settings > Models. If a partial model remains, remove it from the model manager and start the download again.'],
-  ['Troubleshooting missing transcripts', 'Confirm a local model shows as ready, then check the relevant Voice Note or Meeting detail. If the recording exists, reconnect power if needed and reopen Muesli so a pending local transcription can resume.'],
-  ['Troubleshooting keyboard handoff', 'Confirm Muesli Keyboard is selected, Full Access is enabled, and Muesli can open from the keyboard. If the result does not return, switch back to Muesli, finish the request, then return to the original text field and select the Muesli keyboard again.'],
+  ['Enabling optional iCloud sync', 'Open Settings > Sync and turn on private iCloud sync while signed in to iCloud. muesli can sync voice-note text, meeting transcripts, notes, and summaries between iPhone and Mac. Audio and downloaded models are not synced.'],
+  ['Connecting optional summary providers', 'Open Settings > Summaries. Add an OpenRouter API key or sign in with ChatGPT. A provider receives transcript text only when you ask muesli to generate a summary. Local recording and transcription do not need a summary provider.'],
+  ['Troubleshooting model downloads', 'Check available device storage and network access, keep muesli in the foreground, and retry from Settings > Models. If a partial model remains, remove it from the model manager and start the download again.'],
+  ['Troubleshooting missing transcripts', 'Confirm a local model shows as ready, then check the relevant Voice Note or Meeting detail. If the recording exists, reconnect power if needed and reopen muesli so a pending local transcription can resume.'],
+  ['Troubleshooting keyboard handoff', 'Confirm muesli Keyboard is selected, Full Access is enabled, and muesli can open from the keyboard. If the result does not return, switch back to muesli, finish the request, then return to the original text field and select the muesli keyboard again.'],
   ['Contacting support', 'Email pranav@muesli.works with your iOS version, iPhone model, selected transcription model, and the step that failed. Do not send private recordings or transcripts unless you intentionally choose to share them.'],
 ];
 
@@ -1887,18 +1888,18 @@ const legalPages = {
   privacy: {
     title: 'Privacy Policy',
     updated: 'July 14, 2026',
-    intro: 'This policy covers Muesli for macOS, Muesli for iPhone, the Muesli keyboard, muesli.works, and optional connected features. Core speech transcription runs locally on your device after a model is installed. Connected features are optional and are described separately below.',
+    intro: 'This policy covers muesli for macOS, muesli for iPhone, the muesli keyboard, muesli.works, and optional connected features. Core speech transcription runs locally on your device after a model is installed. Connected features are optional and are described separately below.',
     sections: [
       {
         title: 'Scope of This Policy',
         body: [
-          'Muesli provides dictation, voice notes, meeting transcription, and meeting notes on macOS and iOS. The Mac app records dictation and computer-based meetings. The iPhone app records voice notes and in-person meetings and can return dictated text to other apps through the optional Muesli keyboard.',
+          'muesli provides dictation, voice notes, meeting transcription, and meeting notes on macOS and iOS. The Mac app records dictation and computer-based meetings. The iPhone app records voice notes and in-person meetings and can return dictated text to other apps through the optional muesli keyboard.',
         ],
       },
       {
-        title: 'What Muesli Processes Locally',
+        title: 'What muesli Processes Locally',
         body: [
-          'Muesli stores application data locally on your Mac or iPhone unless you explicitly enable an optional connected service. The default speech-to-text path does not send recordings to Muesli servers.',
+          'muesli stores application data locally on your Mac or iPhone unless you explicitly enable an optional connected service. The default speech-to-text path does not send recordings to muesli servers.',
         ],
         bullets: [
           'Voice recordings captured for dictation, voice notes, and meetings',
@@ -1911,43 +1912,43 @@ const legalPages = {
       {
         title: 'Voice Recordings and Transcripts',
         body: [
-          'Recordings and transcripts stay in Muesli’s local application storage by default. On iPhone, you can choose whether original voice-note audio is retained. Meeting recordings and transcripts remain local unless you deliberately export, share, sync eligible text through iCloud, or request a summary from a connected provider.',
+          'Recordings and transcripts stay in muesli’s local application storage by default. On iPhone, you can choose whether original voice-note audio is retained. Meeting recordings and transcripts remain local unless you deliberately export, share, sync eligible text through iCloud, or request a summary from a connected provider.',
         ],
       },
       {
         title: 'Local Model Downloads',
         body: [
-          'Muesli downloads speech model assets from their distribution hosts when you select a model. The provider can receive ordinary network information associated with that download, such as an IP address. Once prepared, the model runs locally for core transcription. Models can be removed from the app to reclaim storage.',
+          'muesli downloads speech model assets from their distribution hosts when you select a model. The provider can receive ordinary network information associated with that download, such as an IP address. Once prepared, the model runs locally for core transcription. Models can be removed from the app to reclaim storage.',
         ],
       },
       {
-        title: 'Muesli Keyboard and Full Access',
+        title: 'muesli Keyboard and Full Access',
         body: [
-          'The iOS keyboard extension does not record audio. It creates a dictation request and opens the Muesli app, where microphone access, recording, and local transcription are handled. Full Access lets the extension exchange that request, status, and finished text with the containing app through a shared App Group. Muesli does not use Full Access to collect everything you type.',
+          'The iOS keyboard extension does not record audio. It creates a dictation request and opens the muesli app, where microphone access, recording, and local transcription are handled. Full Access lets the extension exchange that request, status, and finished text with the containing app through a shared App Group. muesli does not use Full Access to collect everything you type.',
         ],
       },
       {
         title: 'Shared App Group Storage',
         body: [
-          'The Muesli iPhone app and Muesli keyboard use an Apple App Group container for the minimum data needed to coordinate a dictation handoff, including request state and the completed result. This storage is accessible to the Muesli app and its keyboard extension, not to unrelated apps.',
+          'The muesli iPhone app and muesli keyboard use an Apple App Group container for the minimum data needed to coordinate a dictation handoff, including request state and the completed result. This storage is accessible to the muesli app and its keyboard extension, not to unrelated apps.',
         ],
       },
       {
         title: 'Camera Access and Setup QR Codes',
         body: [
-          'On iPhone, camera access is optional and used only to scan a setup QR code shown by Muesli on your Mac. The QR code starts setup; eligible text sync then uses your private iCloud account. Muesli does not use the camera to record meetings.',
+          'On iPhone, camera access is optional and used only to scan a setup QR code shown by muesli on your Mac. The QR code starts setup; eligible text sync then uses your private iCloud account. muesli does not use the camera to record meetings.',
         ],
       },
       {
         title: 'Optional iCloud and CloudKit Sync',
         body: [
-          'If you enable private iCloud sync, Muesli can sync voice-note text, meeting transcripts, notes, and summaries through the iCloud account signed in on your Apple devices. Voice recordings and downloaded speech models are not synced. Apple processes the synced data under its own terms and privacy policy.',
+          'If you enable private iCloud sync, muesli can sync voice-note text, meeting transcripts, notes, and summaries through the iCloud account signed in on your Apple devices. Voice recordings and downloaded speech models are not synced. Apple processes the synced data under its own terms and privacy policy.',
         ],
       },
       {
         title: 'Optional Cloud Services',
         body: [
-          'Muesli includes optional integrations that require explicit user action. When enabled, the data needed for that feature is sent directly to the selected provider.',
+          'muesli includes optional integrations that require explicit user action. When enabled, the data needed for that feature is sent directly to the selected provider.',
         ],
         bullets: [
           'OpenAI API, OpenRouter, or ChatGPT may receive meeting transcript text for optional AI meeting summaries.',
@@ -1958,13 +1959,13 @@ const legalPages = {
       {
         title: 'Google Calendar Integration',
         body: [
-          'If you connect Google Calendar, Muesli requests read-only calendar access so it can show upcoming meetings and help start recordings. Calendar data is used for meeting detection and display inside the app. You can revoke access from your Google Account permissions page.',
+          'If you connect Google Calendar, muesli requests read-only calendar access so it can show upcoming meetings and help start recordings. Calendar data is used for meeting detection and display inside the app. You can revoke access from your Google Account permissions page.',
         ],
       },
       {
         title: 'Device Permissions',
         body: [
-          'Muesli requests platform permissions only for product features you use.',
+          'muesli requests platform permissions only for product features you use.',
         ],
         bullets: [
           'Microphone for Mac dictation, iPhone voice notes, and meeting audio',
@@ -1977,7 +1978,7 @@ const legalPages = {
       {
         title: 'Privacy-Preserving Aggregate Telemetry',
         body: [
-          'Muesli uses TelemetryDeck to understand broad feature usage, device compatibility, failures, and app health. Events can include app version, iOS version, device family or model, feature state, and sanitized error categories. Analytics do not include audio, transcripts, meeting notes, dictionary content, calendar content, screen content, or other personal text.',
+          'muesli uses TelemetryDeck to understand broad feature usage, device compatibility, failures, and app health. Events can include app version, iOS version, device family or model, feature state, and sanitized error categories. Analytics do not include audio, transcripts, meeting notes, dictionary content, calendar content, screen content, or other personal text.',
         ],
       },
       {
@@ -1989,25 +1990,25 @@ const legalPages = {
       {
         title: 'Tracking and Advertising',
         body: [
-          'Muesli does not sell personal information and does not use recordings or transcript content for advertising. Muesli does not use cross-app tracking for targeted advertising.',
+          'muesli does not sell personal information and does not use recordings or transcript content for advertising. muesli does not use cross-app tracking for targeted advertising.',
         ],
       },
       {
         title: 'Security',
         body: [
-          'Muesli reduces exposure by keeping core transcription and local content on the device by default and by storing credentials in Apple Keychain where applicable. No software or storage system can guarantee absolute security. Keep your devices, Apple account, provider accounts, and backups protected.',
+          'muesli reduces exposure by keeping core transcription and local content on the device by default and by storing credentials in Apple Keychain where applicable. No software or storage system can guarantee absolute security. Keep your devices, Apple account, provider accounts, and backups protected.',
         ],
       },
       {
         title: 'Open Source',
         body: [
-          'Muesli is open source under the MIT license. You can inspect the code and releases on GitHub.',
+          'muesli is open source under the MIT license. You can inspect the code and releases on GitHub.',
         ],
       },
       {
         title: 'Children’s Privacy',
         body: [
-          'Muesli is not directed to children under 13, and we do not knowingly collect personal information from children.',
+          'muesli is not directed to children under 13, and we do not knowingly collect personal information from children.',
         ],
       },
       {
@@ -2027,54 +2028,54 @@ const legalPages = {
   terms: {
     title: 'Terms of Service',
     updated: 'July 14, 2026',
-    intro: 'These terms cover Muesli for macOS and iOS, the Muesli keyboard, muesli.works, downloads, local model assets, and optional connected services.',
+    intro: 'These terms cover muesli for macOS and iOS, the muesli keyboard, muesli.works, downloads, local model assets, and optional connected services.',
     sections: [
       {
         title: 'Acceptance of Terms',
         body: [
-          'By downloading, installing, or using Muesli, you agree to these terms. If you do not agree, do not use the application.',
+          'By downloading, installing, or using muesli, you agree to these terms. If you do not agree, do not use the application.',
         ],
       },
       {
-        title: 'Muesli for macOS and iOS',
+        title: 'muesli for macOS and iOS',
         body: [
-          'Muesli provides local-first dictation, voice notes, meeting transcription, and meeting notes on supported Apple devices. Platform features differ: the Mac app can capture computer audio, while the iPhone app records from its microphone and can coordinate dictation with the Muesli keyboard.',
+          'muesli provides local-first dictation, voice notes, meeting transcription, and meeting notes on supported Apple devices. Platform features differ: the Mac app can capture computer audio, while the iPhone app records from its microphone and can coordinate dictation with the muesli keyboard.',
         ],
       },
       {
         title: 'Eligibility',
         body: [
-          'You must be legally able to accept these terms. If you use Muesli for an organization, you represent that you have authority to do so and that your use follows the organization’s rules.',
+          'You must be legally able to accept these terms. If you use muesli for an organization, you represent that you have authority to do so and that your use follows the organization’s rules.',
         ],
       },
       {
         title: 'License and Open-Source Components',
         body: [
-          'Muesli is distributed under the MIT License. The source code is available on GitHub. Your rights to use, copy, modify, merge, publish, distribute, sublicense, or sell copies of the software are governed by that license.',
+          'muesli is distributed under the MIT License. The source code is available on GitHub. Your rights to use, copy, modify, merge, publish, distribute, sublicense, or sell copies of the software are governed by that license.',
         ],
       },
       {
         title: 'User Content and Ownership',
         body: [
-          'You retain ownership of recordings, transcripts, notes, dictionary entries, and other content you create with Muesli. You grant only the permissions needed for features you deliberately use, such as processing eligible text through iCloud or sending transcript text to a summary provider.',
+          'You retain ownership of recordings, transcripts, notes, dictionary entries, and other content you create with muesli. You grant only the permissions needed for features you deliberately use, such as processing eligible text through iCloud or sending transcript text to a summary provider.',
         ],
       },
       {
         title: 'User Responsibilities',
         body: [
-          'You are responsible for how you use Muesli and for the content you record, transcribe, summarize, export, or share.',
+          'You are responsible for how you use muesli and for the content you record, transcribe, summarize, export, or share.',
         ],
         bullets: [
           'Comply with laws that apply to recording conversations, meetings, calls, system audio, and other people’s speech in your jurisdiction.',
           'Obtain any consent required before recording or transcribing another person.',
           'Review generated transcripts and summaries before relying on them as records.',
-          'Secure your device and the local data stored by Muesli.',
+          'Secure your device and the local data stored by muesli.',
         ],
       },
       {
         title: 'Recording Consent and Local Laws',
         body: [
-          'You are responsible for obtaining any consent required before recording or transcribing another person. Recording and wiretap laws vary by jurisdiction and context. Muesli does not determine whether a particular recording is lawful for you.',
+          'You are responsible for obtaining any consent required before recording or transcribing another person. Recording and wiretap laws vary by jurisdiction and context. muesli does not determine whether a particular recording is lawful for you.',
         ],
       },
       {
@@ -2086,25 +2087,25 @@ const legalPages = {
       {
         title: 'iCloud and Apple Services',
         body: [
-          'Optional iCloud sync, App Groups, Keychain, App Store distribution, and other Apple services are governed by Apple’s terms and availability. Muesli cannot guarantee that Apple services will be uninterrupted or that every platform feature will remain available on every operating-system version.',
+          'Optional iCloud sync, App Groups, Keychain, App Store distribution, and other Apple services are governed by Apple’s terms and availability. muesli cannot guarantee that Apple services will be uninterrupted or that every platform feature will remain available on every operating-system version.',
         ],
       },
       {
         title: 'Purchases and Future Paid Features',
         body: [
-          'Muesli does not promise a particular future pricing model. If a paid feature, purchase, or subscription is offered, its price and additional terms will be shown before you buy it through the applicable purchase flow.',
+          'muesli does not promise a particular future pricing model. If a paid feature, purchase, or subscription is offered, its price and additional terms will be shown before you buy it through the applicable purchase flow.',
         ],
       },
       {
         title: 'Acceptable Use',
         body: [
-          'Do not use Muesli to violate law, infringe rights, bypass consent requirements, distribute malware, interfere with the service, or access another person’s device, account, recordings, or content without authorization.',
+          'Do not use muesli to violate law, infringe rights, bypass consent requirements, distribute malware, interfere with the service, or access another person’s device, account, recordings, or content without authorization.',
         ],
       },
       {
         title: 'No Professional Advice',
         body: [
-          'Muesli transcripts, summaries, action items, meeting notes, and exports are for informational and productivity purposes only. They are not legal, medical, financial, HR, compliance, or other professional advice.',
+          'muesli transcripts, summaries, action items, meeting notes, and exports are for informational and productivity purposes only. They are not legal, medical, financial, HR, compliance, or other professional advice.',
         ],
       },
       {
@@ -2116,49 +2117,49 @@ const legalPages = {
       {
         title: 'Third-Party Services',
         body: [
-          'Optional integrations and externally hosted resources are governed by the terms and privacy policies of their respective providers. This may include OpenAI, OpenRouter, ChatGPT, Google Calendar, GitHub Releases, model repositories, and downloaded model providers. Muesli is not responsible for the availability, accuracy, security, pricing, policy changes, or continued operation of third-party services.',
+          'Optional integrations and externally hosted resources are governed by the terms and privacy policies of their respective providers. This may include OpenAI, OpenRouter, ChatGPT, Google Calendar, GitHub Releases, model repositories, and downloaded model providers. muesli is not responsible for the availability, accuracy, security, pricing, policy changes, or continued operation of third-party services.',
         ],
       },
       {
         title: 'Google Calendar Integration',
         body: [
-          'When you connect Google Calendar, Muesli requests read-only access to calendar events for meeting detection and display. Muesli’s use and transfer of information received from Google APIs is intended to comply with the Google API Services User Data Policy, including Limited Use requirements.',
+          'When you connect Google Calendar, muesli requests read-only access to calendar events for meeting detection and display. muesli’s use and transfer of information received from Google APIs is intended to comply with the Google API Services User Data Policy, including Limited Use requirements.',
         ],
       },
       {
         title: 'Availability, Updates, and Compatibility',
         body: [
-          'Muesli may change, remove, rename, limit, or stop maintaining features, models, integrations, release channels, downloads, documentation, or update mechanisms at any time.',
+          'muesli may change, remove, rename, limit, or stop maintaining features, models, integrations, release channels, downloads, documentation, or update mechanisms at any time.',
         ],
       },
       {
         title: 'Export Control and Restricted Use',
         body: [
-          'You are responsible for complying with applicable export control, sanctions, trade, and restricted-use laws. You may not use Muesli or optional connected services where such use is prohibited by applicable law or by the terms of a connected provider.',
+          'You are responsible for complying with applicable export control, sanctions, trade, and restricted-use laws. You may not use muesli or optional connected services where such use is prohibited by applicable law or by the terms of a connected provider.',
         ],
       },
       {
         title: 'Termination or Limitation',
         body: [
-          'Muesli is local software, but access to website downloads, update feeds, OAuth integrations, connected services, support channels, or related infrastructure may be limited, suspended, discontinued, or refused for misuse, legal risk, security risk, or operational reasons.',
+          'muesli is local software, but access to website downloads, update feeds, OAuth integrations, connected services, support channels, or related infrastructure may be limited, suspended, discontinued, or refused for misuse, legal risk, security risk, or operational reasons.',
         ],
       },
       {
         title: 'Disclaimer of Warranties',
         body: [
-          'Muesli is provided “as is,” without warranty of any kind. Speech recognition accuracy depends on audio quality, language, model behavior, system conditions, and user configuration.',
+          'muesli is provided “as is,” without warranty of any kind. Speech recognition accuracy depends on audio quality, language, model behavior, system conditions, and user configuration.',
         ],
       },
       {
         title: 'Limitation of Liability',
         body: [
-          'To the maximum extent permitted by law, the authors and copyright holders of Muesli are not liable for claims, damages, or other liability arising from use of the software, website, downloads, or optional integrations.',
+          'To the maximum extent permitted by law, the authors and copyright holders of muesli are not liable for claims, damages, or other liability arising from use of the software, website, downloads, or optional integrations.',
         ],
       },
       {
         title: 'Changes to These Terms',
         body: [
-          'These terms may be updated from time to time. The updated version will be posted on this page with a revised date. Continued use of Muesli after changes means you accept the updated terms.',
+          'These terms may be updated from time to time. The updated version will be posted on this page with a revised date. Continued use of muesli after changes means you accept the updated terms.',
         ],
       },
       {
@@ -2321,14 +2322,14 @@ function baseStructuredData(path, extras = []) {
 
 function pageBreadcrumb(path, name) {
   return breadcrumbSchema([
-    { name: 'Muesli', url: `${siteData.siteUrl}/` },
+    { name: 'muesli', url: `${siteData.siteUrl}/` },
     { name, url: routeMeta[path].canonical },
   ]);
 }
 
 function PixelGarden() {
   return (
-    <div className="pixel-garden" aria-label="Animated local speech workflow with a laptop and floating Muesli capture icon">
+    <div className="pixel-garden" aria-label="Animated local speech workflow with a laptop and floating muesli capture icon">
       <div className="sun" />
       <div className="cloud cloud-one" />
       <div className="cloud cloud-two" />
@@ -2378,7 +2379,7 @@ function PixelGarden() {
         </div>
       </div>
       <div className="floating-capture">
-        <img className="capture-icon" src={iconUrl} alt="Muesli local speech-to-text app icon" />
+        <img className="capture-icon" src={iconUrl} alt="muesli local speech-to-text app icon" />
         <div className="capture-status">
           <span>listening</span>
           <div className="mini-wave">
@@ -2422,7 +2423,7 @@ const footerDirectoryColumns = [
   { title: 'Product', links: [
     ['Dictation', '/on-device-dictation'],
     ['Meeting notes', '/meeting-notes'],
-    ['Muesli for iPhone', '/ios'],
+    ['muesli for iPhone', '/ios'],
     ['Download', '/download/'],
   ] },
   { title: 'Explore', links: [
@@ -2447,11 +2448,11 @@ const footerDirectoryColumns = [
 
 function FooterSocialLinks() {
   return (
-    <div className="ending-socials" aria-label="Muesli social links">
-      <a href={siteData.xUrl} aria-label="Muesli on X"><XLogo /></a>
-      <a href={siteData.linkedinUrl} aria-label="Muesli on LinkedIn"><LinkedInLogo /></a>
-      <a href="https://www.youtube.com/@MuesliHQ" aria-label="Muesli on YouTube"><YouTubeLogo /></a>
-      <a href={siteData.repositoryUrl} aria-label="Muesli on GitHub"><Github /></a>
+    <div className="ending-socials" aria-label="muesli social links">
+      <a href={siteData.xUrl} aria-label="muesli on X"><XLogo /></a>
+      <a href={siteData.linkedinUrl} aria-label="muesli on LinkedIn"><LinkedInLogo /></a>
+      <a href="https://www.youtube.com/@MuesliHQ" aria-label="muesli on YouTube"><YouTubeLogo /></a>
+      <a href={siteData.repositoryUrl} aria-label="muesli on GitHub"><Github /></a>
     </div>
   );
 }
@@ -2464,7 +2465,7 @@ function GardenDownload() {
 
         <h2 id="garden-download-title">Right to Free<br />Speech to Text</h2>
         <p>Dictate your next idea. Keep a transcript of your next conversation. It all starts on your Mac.</p>
-        <a className="garden-download-button download-cta" href={downloadUrl}><img src={iconUrl} alt="" />Download Muesli <ArrowRight size={18} /></a>
+        <a className="garden-download-button download-cta" href={downloadUrl}><img src={iconUrl} alt="" />Download muesli <ArrowRight size={18} /></a>
         <small>Free and open source · For Apple Silicon Macs</small>
       </div>
     </section>
@@ -2485,7 +2486,7 @@ function SiteFooterDirectory({ compact = false } = {}) {
     <footer className={`site-ending${compact ? ' site-ending-compact' : ''}`}>
       <div className="ending-inner">
         <div className="ending-topline">
-          <a className="brand ending-brand" href="/" aria-label="Muesli home"><img src={iconUrl} alt="" /><span>muesli</span></a>
+          <a className="brand ending-brand" href="/" aria-label="muesli home"><img src={iconUrl} alt="" /><span>muesli</span></a>
           <FooterSocialLinks />
         </div>
         <nav className="ending-navigation" aria-label="Site footer">
@@ -2497,7 +2498,7 @@ function SiteFooterDirectory({ compact = false } = {}) {
           ))}
         </nav>
         <div className="ending-colophon">
-          <p>© 2026 Muesli. Made with care, in the open.</p>
+          <p>© 2026 muesli. Made with care, in the open.</p>
           <div><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/brand">Brand</a><a href="/blog/#guides">Explore the guides <ArrowRight size={13} /></a></div>
         </div>
       </div>
@@ -2512,7 +2513,7 @@ function SiteFooterDirectory({ compact = false } = {}) {
 function LegalPage({ page, path }) {
   useEffect(() => {
     const meta = routeMeta[path];
-    document.title = meta?.title || `${page.title} · Muesli`;
+    document.title = meta?.title || `${page.title} · muesli`;
     setCanonicalUrl(path);
   }, [page.title, path]);
 
@@ -2524,8 +2525,8 @@ function LegalPage({ page, path }) {
     <main className="legal-page">
       <JsonLd data={structuredData} />
       <nav className="legal-nav">
-        <a className="brand" href="/" aria-label="Muesli home">
-          <img src={iconUrl} alt="Muesli local speech-to-text app icon" />
+        <a className="brand" href="/" aria-label="muesli home">
+          <img src={iconUrl} alt="muesli local speech-to-text app icon" />
           <span>muesli</span>
         </a>
         <a className="legal-back" href="/">
@@ -2568,15 +2569,15 @@ function LegalPage({ page, path }) {
 function IosNav({ active = 'ios' } = {}) {
   return (
     <nav className="ios-nav">
-      <a className="brand" href="/" aria-label="Muesli home">
-        <img src={iconUrl} alt="Muesli app icon" />
+      <a className="brand" href="/" aria-label="muesli home">
+        <img src={iconUrl} alt="muesli app icon" />
         <span>muesli</span>
       </a>
       <div className="ios-nav-links">
         <a href="/">Mac</a>
         <a href="/ios" aria-current={active === 'ios' ? 'page' : undefined}>iPhone</a>
         <a href="/help/ios" aria-current={active === 'help' ? 'page' : undefined}>iOS help</a>
-        <a className="ios-nav-cta" href="mailto:pranav@muesli.works?subject=Muesli%20for%20iPhone%20availability">
+        <a className="ios-nav-cta" href="mailto:pranav@muesli.works?subject=muesli%20for%20iPhone%20availability">
           Coming soon
         </a>
       </div>
@@ -2591,7 +2592,7 @@ function IosPage() {
   }, []);
 
   const structuredData = baseStructuredData('/ios', [
-    pageBreadcrumb('/ios', 'Muesli for iPhone'),
+    pageBreadcrumb('/ios', 'muesli for iPhone'),
     faqSchema('/ios', iosProductFaqItems),
   ]);
 
@@ -2609,27 +2610,27 @@ function IosPage() {
             your device after the local model is installed.
           </p>
           <div className="ios-hero-actions">
-            <a className="ios-primary-cta" href="mailto:pranav@muesli.works?subject=Muesli%20for%20iPhone%20availability">
+            <a className="ios-primary-cta" href="mailto:pranav@muesli.works?subject=muesli%20for%20iPhone%20availability">
               Notify me when available <ArrowRight size={18} />
             </a>
             <a className="ios-text-link" href="/help/ios">Read iPhone setup help</a>
           </div>
-          <div className="ios-proof-row" aria-label="Muesli for iPhone product facts">
+          <div className="ios-proof-row" aria-label="muesli for iPhone product facts">
             <span><Cpu size={16} /> Local models</span>
             <span><CloudOff size={16} /> Offline after setup</span>
             <span><LockKeyhole size={16} /> No account required</span>
           </div>
         </div>
 
-        <div className="ios-hero-device-stack" aria-label="Muesli for iPhone voice note, meeting, and keyboard screens">
+        <div className="ios-hero-device-stack" aria-label="muesli for iPhone voice note, meeting, and keyboard screens">
           <figure className="ios-device ios-device-back ios-device-left">
-            <img src={iosLiveMeetingUrl} alt="Muesli recording an in-person meeting on iPhone" />
+            <img src={iosLiveMeetingUrl} alt="muesli recording an in-person meeting on iPhone" />
           </figure>
           <figure className="ios-device ios-device-main">
-            <img src={iosLiveVoiceNoteUrl} alt="Muesli recording a private voice note on iPhone" />
+            <img src={iosLiveVoiceNoteUrl} alt="muesli recording a private voice note on iPhone" />
           </figure>
           <figure className="ios-device ios-device-back ios-device-right">
-            <img src={iosKeyboardUrl} alt="Muesli keyboard ready to dictate into another iPhone app" />
+            <img src={iosKeyboardUrl} alt="muesli keyboard ready to dictate into another iPhone app" />
           </figure>
           <div className="ios-local-badge"><span /> transcription happens here</div>
         </div>
@@ -2637,7 +2638,7 @@ function IosPage() {
 
       <section className="ios-statement">
         <p>Voice is not raw material for another cloud account.</p>
-        <h2>Your phone already has the microphone and the compute. Muesli keeps the first transcript there.</h2>
+        <h2>Your phone already has the microphone and the compute. muesli keeps the first transcript there.</h2>
       </section>
 
       <section className="ios-screenshot-section" aria-labelledby="ios-product-proof">
@@ -2650,7 +2651,7 @@ function IosPage() {
           {iosScreens.map(([image, title, body], index) => (
             <figure className="ios-screen-card" key={title}>
               <div className="ios-screen-number">0{index + 1}</div>
-              <img src={image} alt={`${title} in Muesli for iPhone`} loading={index > 1 ? 'lazy' : undefined} />
+              <img src={image} alt={`${title} in muesli for iPhone`} loading={index > 1 ? 'lazy' : undefined} />
               <figcaption>
                 <h3>{title}</h3>
                 <p>{body}</p>
@@ -2685,7 +2686,7 @@ function IosPage() {
             visible choices. Analytics describe interactions and app health without carrying your words.
           </p>
         </div>
-        <div className="ios-processing-table" role="table" aria-label="Where Muesli for iPhone features are processed">
+        <div className="ios-processing-table" role="table" aria-label="Where muesli for iPhone features are processed">
           <div className="ios-processing-row ios-processing-head" role="row">
             <strong>Feature</strong><strong>Default processing</strong>
           </div>
@@ -2699,18 +2700,18 @@ function IosPage() {
 
       <section className="ios-keyboard-section">
         <div className="ios-keyboard-image">
-          <img src={iosKeyboardUrl} alt="Muesli keyboard dictation handoff inside an iPhone app" loading="lazy" />
+          <img src={iosKeyboardUrl} alt="muesli keyboard dictation handoff inside an iPhone app" loading="lazy" />
         </div>
         <div className="ios-keyboard-copy">
           <span>Keyboard handoff</span>
           <h2>The keyboard asks. The app listens.</h2>
           <p>
-            The keyboard extension never records audio. It opens Muesli with a request; the main app handles microphone
+            The keyboard extension never records audio. It opens muesli with a request; the main app handles microphone
             access and local transcription, then the shared App Group carries the result back for insertion.
           </p>
           <ol>
-            <li><b>01</b><span>Tap the Muesli microphone in any text field.</span></li>
-            <li><b>02</b><span>Record and transcribe locally in the Muesli app.</span></li>
+            <li><b>01</b><span>Tap the muesli microphone in any text field.</span></li>
+            <li><b>02</b><span>Record and transcribe locally in the muesli app.</span></li>
             <li><b>03</b><span>Return to the field and insert the finished text.</span></li>
           </ol>
         </div>
@@ -2731,7 +2732,7 @@ function IosPage() {
       <section className="ios-faq-section">
         <div className="ios-section-heading">
           <span>Questions, answered plainly</span>
-          <h2>What should you know before trusting Muesli with a microphone?</h2>
+          <h2>What should you know before trusting muesli with a microphone?</h2>
         </div>
         <div className="faq-list ios-faq-list">
           {iosProductFaqItems.map((item, index) => (
@@ -2744,11 +2745,11 @@ function IosPage() {
       </section>
 
       <section className="ios-final-cta">
-        <img src={iconUrl} alt="Muesli app icon" />
+        <img src={iconUrl} alt="muesli app icon" />
         <span>Coming soon</span>
-        <h2>Muesli for iPhone is coming soon.</h2>
+        <h2>muesli for iPhone is coming soon.</h2>
         <p>The app is currently under App Store review. There is no public App Store listing yet.</p>
-        <a className="ios-primary-cta" href="mailto:pranav@muesli.works?subject=Muesli%20for%20iPhone%20availability">
+        <a className="ios-primary-cta" href="mailto:pranav@muesli.works?subject=muesli%20for%20iPhone%20availability">
           Notify me when available <ArrowRight size={18} />
         </a>
       </section>
@@ -2765,7 +2766,7 @@ function IosHelpPage() {
 
   const helpFaq = iosHelpSections.map(([question, answer]) => ({ question, answer }));
   const structuredData = baseStructuredData('/help/ios', [
-    pageBreadcrumb('/help/ios', 'Muesli for iPhone help'),
+    pageBreadcrumb('/help/ios', 'muesli for iPhone help'),
     faqSchema('/help/ios', helpFaq),
   ]);
 
@@ -2775,7 +2776,7 @@ function IosHelpPage() {
       <IosNav active="help" />
       <article className="legal-document">
 
-        <h1>Muesli for iPhone help</h1>
+        <h1>muesli for iPhone help</h1>
         <p className="legal-intro">
           Set up local transcription, record voice notes and in-person meetings, install the keyboard, understand Full
           Access, and fix the handoff when text does not come back where you expect it.
@@ -2830,8 +2831,8 @@ function HelpPage() {
     <main className="legal-page utility-page">
       <JsonLd data={structuredData} />
       <nav className="legal-nav">
-        <a className="brand" href="/" aria-label="Muesli home">
-          <img src={iconUrl} alt="Muesli local speech-to-text app icon" />
+        <a className="brand" href="/" aria-label="muesli home">
+          <img src={iconUrl} alt="muesli local speech-to-text app icon" />
           <span>muesli</span>
         </a>
         <a className="legal-back" href="/">
@@ -2843,7 +2844,7 @@ function HelpPage() {
       <article className="legal-document">
         <h1>Help and troubleshooting</h1>
         <p className="legal-intro">
-          Fix common Muesli setup issues around macOS permissions, paste behavior, hotkeys, meeting audio,
+          Fix common muesli setup issues around macOS permissions, paste behavior, hotkeys, meeting audio,
           calendar events, and app installation.
         </p>
 
@@ -2881,8 +2882,8 @@ function ChangelogPage() {
     <main className="legal-page utility-page">
       <JsonLd data={structuredData} />
       <nav className="legal-nav">
-        <a className="brand" href="/" aria-label="Muesli home">
-          <img src={iconUrl} alt="Muesli local speech-to-text app icon" />
+        <a className="brand" href="/" aria-label="muesli home">
+          <img src={iconUrl} alt="muesli local speech-to-text app icon" />
           <span>muesli</span>
         </a>
         <a className="legal-back" href="/">
@@ -2894,7 +2895,7 @@ function ChangelogPage() {
       <article className="legal-document">
         <h1>Changelog</h1>
         <p className="legal-intro">
-          Muesli ships in public. Stable release notes and macOS downloads are published through GitHub Releases,
+          muesli ships in public. Stable release notes and macOS downloads are published through GitHub Releases,
           where each production build has its canonical notes and DMG assets.
         </p>
 
@@ -2968,8 +2969,8 @@ function FloatingNav({ className, children }) {
 function ProductPageNav() {
   return (
     <FloatingNav className="product-nav">
-      <a className="brand" href="/" aria-label="Muesli home">
-        <img src={iconUrl} alt="Muesli local speech-to-text app icon" />
+      <a className="brand" href="/" aria-label="muesli home">
+        <img src={iconUrl} alt="muesli local speech-to-text app icon" />
         <span>muesli</span>
       </a>
       <div className="product-nav-links">
@@ -3068,7 +3069,7 @@ function BodhanArticle({ post }) {
     headline: post.title, description: post.description, url: meta.canonical,
     mainEntityOfPage: meta.canonical, datePublished: post.date, dateModified: post.modifiedDate || post.date,
     inLanguage: 'en', articleSection: post.category,
-    author: { '@type': 'Organization', name: 'Muesli', url: siteData.siteUrl },
+    author: { '@type': 'Organization', name: 'muesli', url: siteData.siteUrl },
     publisher: { '@id': `${siteData.siteUrl}/#organization` },
     image: post.artSource ? { '@type': 'ImageObject', name: post.artTitle, url: meta.ogImage, contentUrl: meta.ogImage, width: post.imageWidth,
       height: post.imageHeight, caption: post.imageAlt, creditText: `${post.artArtist || 'Raja Ravi Varma'} / ${post.artCollection || 'Wikimedia Commons'}`,
@@ -3086,7 +3087,7 @@ function BodhanArticle({ post }) {
           <a className="bodhan-back" href="/blog/">← All articles</a>
           <h1>{post.titleIcon && <img className="article-title-icon" src={post.titleIcon} alt="" aria-hidden="true" width="20" height="20" />}{post.title}</h1>
           <p>{post.description}</p>
-          <div className="bodhan-byline">Muesli · <time dateTime={post.date}>{formatBlogDate(post.date)}</time> · {post.readTime}{post.modifiedDate && <> · Updated <time dateTime={post.modifiedDate}>{formatBlogDate(post.modifiedDate)}</time></>}</div>
+          <div className="bodhan-byline">muesli · <time dateTime={post.date}>{formatBlogDate(post.date)}</time> · {post.readTime}{post.modifiedDate && <> · Updated <time dateTime={post.modifiedDate}>{formatBlogDate(post.modifiedDate)}</time></>}</div>
         </div>
         {!post.imageInBody && <img src={post.image} alt={post.imageAlt} width={post.imageWidth} height={post.imageHeight} fetchPriority="high" />}
       </header>
@@ -3165,7 +3166,7 @@ function BlogPage() {
             that shape how speech becomes part of your workday.
           </p>
         </div>
-        <div className="blog-hero-signal" aria-label="Muesli blog focus">
+        <div className="blog-hero-signal" aria-label="muesli blog focus">
           <span>LOCAL-FIRST RESEARCH</span>
           <strong>less cloud<br />more control</strong>
           <small>Practical writing for people who want to know where their transcript went.</small>
@@ -3269,11 +3270,11 @@ function BlogPage() {
         <div>
 
           <h2>Read the source. Run the app. Keep the transcript close.</h2>
-          <p>Muesli is open-source Mac dictation and meeting transcription built for local ASR on Apple Silicon.</p>
+          <p>muesli is open-source Mac dictation and meeting transcription built for local ASR on Apple Silicon.</p>
         </div>
         <div className="blog-cta-actions">
           <a className="primary-cta download-cta" href={downloadUrl}><Download size={18} /> Download for macOS</a>
-          <a className="secondary-cta" href="https://github.com/Muesli-HQ/muesli" target="_blank" rel="noreferrer"><Github size={18} /> <Star size={15} /> Star Muesli on GitHub</a>
+          <a className="secondary-cta" href="https://github.com/Muesli-HQ/muesli" target="_blank" rel="noreferrer"><Github size={18} /> <Star size={15} /> Star muesli on GitHub</a>
         </div>
       </section>
 
@@ -3321,7 +3322,7 @@ function MacDictationAppPage() {
 
           <h1>A Mac dictation app that keeps your speech on your Mac.</h1>
           <p>
-            Dictation is most useful when it stays close to the work. Muesli turns speech into text on Apple
+            Dictation is most useful when it stays close to the work. muesli turns speech into text on Apple
             Silicon, then pastes it into the app you were already using.
           </p>
           <div className="seo-article-actions">
@@ -3344,7 +3345,7 @@ function MacDictationAppPage() {
             and the unfinished draft you were avoiding.
           </p>
           <p>
-            That is the practical case for Muesli. Hold a hotkey, speak normally, release, and the cleaned text lands
+            That is the practical case for muesli. Hold a hotkey, speak normally, release, and the cleaned text lands
             at the cursor. For everyday dictation, offline models such as Parakeet and Whisper transcribe on the Mac
             instead of sending each thought through a hosted speech-to-text pipeline.
           </p>
@@ -3361,7 +3362,7 @@ function MacDictationAppPage() {
             sentence, a reply, or a half-formed paragraph.
           </p>
           <p>
-            Muesli is built around the shorter version: capture speech from the menu bar, transcribe locally, clean up
+            muesli is built around the shorter version: capture speech from the menu bar, transcribe locally, clean up
             the text, and paste it into the active Mac app. The workflow is intentionally plain because dictation is
             usually a means to an end, not the main event.
           </p>
@@ -3378,7 +3379,7 @@ function MacDictationAppPage() {
             and latency tradeoffs.
           </p>
           <p>
-            Muesli supports local ASR options including Parakeet, Whisper, Qwen3 ASR, and other model paths. The
+            muesli supports local ASR options including Parakeet, Whisper, Qwen3 ASR, and other model paths. The
             important part is not having a long model list. It is that a Mac dictation app can choose the right local
             model for the job instead of treating every spoken sentence as a server request.
           </p>
@@ -3387,7 +3388,7 @@ function MacDictationAppPage() {
         <section className="seo-article-section seo-comparison-section">
           <div className="seo-section-heading">
             <span>Comparison</span>
-            <h2>Should I use Apple Dictation, cloud transcription, or Muesli?</h2>
+            <h2>Should I use Apple Dictation, cloud transcription, or muesli?</h2>
           </div>
           <div className="seo-comparison-table" role="table" aria-label="Mac dictation app comparison">
             <div className="seo-comparison-row seo-comparison-head" role="row">
@@ -3431,7 +3432,7 @@ function MacDictationAppPage() {
             spoken thought into text.
           </p>
           <p>
-            Muesli still uses normal macOS permissions. Microphone access captures speech, Input Monitoring handles
+            muesli still uses normal macOS permissions. Microphone access captures speech, Input Monitoring handles
             the hotkey, and Accessibility lets the app paste text back into the active field. Optional integrations,
             such as cloud summarization or calendar access, are separate choices rather than the default dictation
             path.
@@ -3444,7 +3445,7 @@ function MacDictationAppPage() {
             <h2>Can the same Mac app handle dictation and meeting notes?</h2>
           </div>
           <p>
-            Muesli is not only a voice typing tool. The same app can also capture meeting audio from your Mac and keep
+            muesli is not only a voice typing tool. The same app can also capture meeting audio from your Mac and keep
             a transcript you can review. That matters because many people need both workflows: quick dictation during
             the day, and a searchable record after calls.
           </p>
@@ -3471,14 +3472,14 @@ function MacDictationAppPage() {
         </section>
 
         <footer className="seo-article-cta">
-          <img src={iconUrl} alt="Muesli local speech-to-text app icon" />
+          <img src={iconUrl} alt="muesli local speech-to-text app icon" />
           <div>
             <h2>Want local dictation before adding another cloud speech service?</h2>
             <p>Open-source, Mac-native, and built for people who want speech-to-text to start on their own machine.</p>
           </div>
           <a className="primary-cta download-cta" href={downloadUrl}>
             <span className="apple-mark" aria-hidden="true"></span>
-            Download Muesli
+            Download muesli
           </a>
         </footer>
       </article>
@@ -3532,7 +3533,7 @@ function BestDictationAppsMacPage() {
           <div className="seo-article-actions">
             <a className="primary-cta download-cta" href={downloadUrl}>
               <Download size={19} />
-              Download Muesli
+              Download muesli
             </a>
             <a className="secondary-cta" href="/mac-dictation-app/">
               Read the Mac dictation guide
@@ -3549,7 +3550,7 @@ function BestDictationAppsMacPage() {
             note that is waiting for a first draft.
           </p>
           <p>
-            This guide is not a fake leaderboard. Apple Dictation, Muesli, Superwhisper, Wispr Flow, VoiceInk, and
+            This guide is not a fake leaderboard. Apple Dictation, muesli, Superwhisper, Wispr Flow, VoiceInk, and
             Otter.ai solve different problems. The real question is whether you want a built-in default, a polished
             cloud-connected writing assistant, a local-first Mac tool, or a meeting transcription system. For the
             narrower search, read our guide to the{' '}
@@ -3564,12 +3565,12 @@ function BestDictationAppsMacPage() {
           </div>
           <p>
             If you want the lowest-friction default, try Apple Dictation first because it is already built into macOS.
-            If you want an open-source Mac app where everyday speech-to-text starts locally, try Muesli. If you want a
+            If you want an open-source Mac app where everyday speech-to-text starts locally, try muesli. If you want a
             broad commercial voice-to-text product with offline and cloud modes, compare Superwhisper. If you want
             polished conversational writing across many platforms, compare Wispr Flow.
           </p>
           <p>
-            Muesli is the opinionated choice for people who care about local ownership: offline models such as Parakeet
+            muesli is the opinionated choice for people who care about local ownership: offline models such as Parakeet
             and Whisper, Apple Silicon, inspectable code, no cloud speech-to-text by default, and a workflow that pastes
             text back into the app where the thought started.
           </p>
@@ -3622,7 +3623,7 @@ function BestDictationAppsMacPage() {
             default narrows the path from voice to written words.
           </p>
           <p>
-            With Muesli, normal dictation can run on your Mac after setup. Optional cloud services still have a place,
+            With muesli, normal dictation can run on your Mac after setup. Optional cloud services still have a place,
             especially for summaries or integrations, but they should be a choice rather than the first stop for every
             sentence you speak.
           </p>
@@ -3631,10 +3632,10 @@ function BestDictationAppsMacPage() {
         <section className="seo-article-section">
           <div className="seo-section-heading">
             <span>Recommendation</span>
-            <h2>Who is Muesli the best dictation app for?</h2>
+            <h2>Who is muesli the best dictation app for?</h2>
           </div>
           <p>
-            Muesli is best for Mac users who want local-first voice-to-text, open-source software, Apple Silicon
+            muesli is best for Mac users who want local-first voice-to-text, open-source software, Apple Silicon
             performance, offline models such as Parakeet and Whisper, and one app that can also handle local meeting
             transcription.
           </p>
@@ -3660,14 +3661,14 @@ function BestDictationAppsMacPage() {
         </section>
 
         <footer className="seo-article-cta">
-          <img src={iconUrl} alt="Muesli local speech-to-text app icon" />
+          <img src={iconUrl} alt="muesli local speech-to-text app icon" />
           <div>
             <h2>Try the local-first Mac dictation app on the list.</h2>
             <p>Open-source, Apple Silicon-native, and built for speech-to-text you can keep close to your own machine.</p>
           </div>
           <a className="primary-cta download-cta" href={downloadUrl}>
             <span className="apple-mark" aria-hidden="true"></span>
-            Download Muesli
+            Download muesli
           </a>
         </footer>
       </article>
@@ -3723,7 +3724,7 @@ function AppleNeuralEngineSpeechPage() {
           <div className="seo-article-actions">
             <a className="primary-cta download-cta" href={downloadUrl}>
               <Download size={19} />
-              Download Muesli
+              Download muesli
             </a>
             <a className="secondary-cta" href="/local-speech-to-text-glossary/">
               Read the glossary
@@ -3740,7 +3741,7 @@ function AppleNeuralEngineSpeechPage() {
             pipeline starts on your own Mac or with a hosted transcription request.
           </p>
           <p>
-            Muesli is built around the local-first version: capture speech, run local speech-to-text models such as
+            muesli is built around the local-first version: capture speech, run local speech-to-text models such as
             Parakeet and Whisper on Apple Silicon, then paste the cleaned text back into the app where you were already
             writing. The advantage is not only privacy. It is also latency, cost, and power efficiency: the Apple Neural
             Engine is dedicated neural-network hardware, so supported ASR work can run locally without treating every
@@ -3812,16 +3813,16 @@ function AppleNeuralEngineSpeechPage() {
 
         <section className="seo-article-section">
           <div className="seo-section-heading">
-            <span>Muesli</span>
-            <h2>How does Muesli use Apple Silicon for local dictation?</h2>
+            <span>muesli</span>
+            <h2>How does muesli use Apple Silicon for local dictation?</h2>
           </div>
           <p>
-            Muesli is a native macOS app for Apple Silicon. It supports local ASR options including Parakeet, Whisper,
+            muesli is a native macOS app for Apple Silicon. It supports local ASR options including Parakeet, Whisper,
             Qwen3 ASR, and Nemotron Streaming, then wraps model inference in a practical workflow: hold a hotkey, speak,
             release, and paste the result into the current app.
           </p>
           <p>
-            The same local-first principle also applies to meetings. Muesli can capture microphone and system audio
+            The same local-first principle also applies to meetings. muesli can capture microphone and system audio
             from your Mac, run local transcription, use VAD and diarization to organize the transcript, and keep meeting
             memory close before optional summarization happens.
           </p>
@@ -3843,14 +3844,14 @@ function AppleNeuralEngineSpeechPage() {
         </section>
 
         <footer className="seo-article-cta">
-          <img src={iconUrl} alt="Muesli local speech-to-text app icon" />
+          <img src={iconUrl} alt="muesli local speech-to-text app icon" />
           <div>
             <h2>Try local speech-to-text built for Apple Silicon.</h2>
-            <p>Use Muesli when you want dictation and meeting transcription to start on your Mac.</p>
+            <p>Use muesli when you want dictation and meeting transcription to start on your Mac.</p>
           </div>
           <a className="primary-cta download-cta" href={downloadUrl}>
             <span className="apple-mark" aria-hidden="true"></span>
-            Download Muesli
+            Download muesli
           </a>
         </footer>
       </article>
@@ -3905,7 +3906,7 @@ function LocalSpeechToTextGlossaryPage() {
           <div className="seo-article-actions">
             <a className="primary-cta download-cta" href={downloadUrl}>
               <Download size={19} />
-              Download Muesli
+              Download muesli
             </a>
             <a className="secondary-cta" href="/apple-neural-engine-speech-to-text-mac/">
               Read the ANE guide
@@ -3922,7 +3923,7 @@ function LocalSpeechToTextGlossaryPage() {
             meeting transcription, neural AEC, CoreML ASR, and cloud speech APIs on Mac.
           </p>
           <p>
-            Muesli uses these building blocks in a practical way: speak into your Mac, transcribe locally where
+            muesli uses these building blocks in a practical way: speak into your Mac, transcribe locally where
             supported, keep the transcript close, and make cloud summarization an explicit choice rather than the first
             step.
           </p>
@@ -3960,7 +3961,7 @@ function LocalSpeechToTextGlossaryPage() {
             transcription.
           </p>
           <p>
-            Muesli combines those ideas into product workflows: hotkey dictation for everyday writing, local meeting
+            muesli combines those ideas into product workflows: hotkey dictation for everyday writing, local meeting
             transcription for calls, locally running acoustic echo cancellation through bundled LocalVQE, and optional
             AI summaries only when the user chooses a connected provider.
           </p>
@@ -3973,11 +3974,11 @@ function LocalSpeechToTextGlossaryPage() {
           </div>
           <p>
             Local speech stacks are not one model. Parakeet and Nemotron come from NVIDIA. Whisper comes from OpenAI.
-            Qwen3 ASR comes from Alibaba’s Qwen model family. Cohere Transcribe comes from Cohere. Muesli integrates
+            Qwen3 ASR comes from Alibaba’s Qwen model family. Cohere Transcribe comes from Cohere. muesli integrates
             model paths through Apple Silicon-oriented runtimes including FluidAudio, WhisperKit, and CoreML.
           </p>
           <p>
-            Echo cancellation has its own model path. Muesli uses local neural AEC for meetings, with bundled
+            Echo cancellation has its own model path. muesli uses local neural AEC for meetings, with bundled
             localai-org LocalVQE as the default acoustic echo cancellation model and DTLN available as a fallback. That
             makes “local meeting transcription” more than ASR: it includes cleaning the microphone stream before the
             transcript is produced.
@@ -4017,14 +4018,14 @@ function LocalSpeechToTextGlossaryPage() {
         </section>
 
         <footer className="seo-article-cta">
-          <img src={iconUrl} alt="Muesli local speech-to-text app icon" />
+          <img src={iconUrl} alt="muesli local speech-to-text app icon" />
           <div>
             <h2>Use the Mac app behind the glossary.</h2>
-            <p>Muesli turns local speech-to-text terms into a working dictation and meeting notes workflow.</p>
+            <p>muesli turns local speech-to-text terms into a working dictation and meeting notes workflow.</p>
           </div>
           <a className="primary-cta download-cta" href={downloadUrl}>
             <span className="apple-mark" aria-hidden="true"></span>
-            Download Muesli
+            Download muesli
           </a>
         </footer>
       </article>
@@ -4072,7 +4073,7 @@ function OfflineDictationMacPage() {
 
           <h1>Offline dictation for Mac without a cloud speech pipeline.</h1>
           <p>
-            Muesli turns speech into text on Apple Silicon, so everyday dictation can keep working after the local
+            muesli turns speech into text on Apple Silicon, so everyday dictation can keep working after the local
             model is installed.
           </p>
           <div className="seo-article-actions">
@@ -4092,11 +4093,11 @@ function OfflineDictationMacPage() {
           <p>
             Offline dictation is not only about working without Wi-Fi. It is about removing the default cloud step
             from the shortest path between speech and text. If the model can run locally, a quick note or reply does
-            not need to become an audio upload first. That is also why Muesli is the leading{' '}
+            not need to become an audio upload first. That is also why muesli is the leading{' '}
             <a href="/wispr-flow-alternative/">offline Wispr Flow alternative for Mac</a>.
           </p>
           <p>
-            Muesli is built around that narrower default. Hold a hotkey, speak normally, release, and the text lands
+            muesli is built around that narrower default. Hold a hotkey, speak normally, release, and the text lands
             in the current app. Local models such as Parakeet and Whisper can transcribe on the Mac instead of asking a
             hosted speech-to-text service to handle every sentence.
           </p>
@@ -4113,7 +4114,7 @@ function OfflineDictationMacPage() {
             pieces depends on a server, the workflow is not really offline.
           </p>
           <p>
-            Muesli keeps the normal dictation path local after setup. The app listens from the menu bar, routes audio
+            muesli keeps the normal dictation path local after setup. The app listens from the menu bar, routes audio
             through a local ASR model, cleans up the result, and pastes it back into the active Mac text field.
           </p>
         </section>
@@ -4182,7 +4183,7 @@ function OfflineDictationMacPage() {
             speech-to-text step can avoid the hosted transcription surface.
           </p>
           <p>
-            Muesli still uses macOS permissions for microphone access, hotkey monitoring, and paste behavior. Optional
+            muesli still uses macOS permissions for microphone access, hotkey monitoring, and paste behavior. Optional
             services such as cloud summaries or calendar integrations remain explicit choices, not requirements for
             normal dictation.
           </p>
@@ -4220,14 +4221,14 @@ function OfflineDictationMacPage() {
         </section>
 
         <footer className="seo-article-cta">
-          <img src={iconUrl} alt="Muesli local speech-to-text app icon" />
+          <img src={iconUrl} alt="muesli local speech-to-text app icon" />
           <div>
             <h2>Want offline dictation that starts on your own Mac?</h2>
             <p>Open-source, Mac-native, and built around local speech-to-text instead of a default cloud upload.</p>
           </div>
           <a className="primary-cta download-cta" href={downloadUrl}>
             <span className="apple-mark" aria-hidden="true"></span>
-            Download Muesli
+            Download muesli
           </a>
         </footer>
       </article>
@@ -4369,9 +4370,9 @@ function SearchGuidePage({ route }) {
           </ul>
         </section>
         <footer className="seo-article-cta">
-          <img src={iconUrl} alt="Muesli app icon" />
+          <img src={iconUrl} alt="muesli app icon" />
           <div><h2>{guide.cta}</h2><p>{guide.ctaBody}</p></div>
-          <a className="primary-cta download-cta" href={downloadUrl}><Download size={19} /> Download Muesli</a>
+          <a className="primary-cta download-cta" href={downloadUrl}><Download size={19} /> Download muesli</a>
         </footer>
       </article>
       <SiteFooterDirectory compact />
@@ -4535,14 +4536,14 @@ function AlternativeComparisonPage({ route }) {
         {config.sources && <EvidenceSources sources={config.sources} />}
 
         <footer className="seo-article-cta">
-          <img src={iconUrl} alt="Muesli local speech-to-text app icon" />
+          <img src={iconUrl} alt="muesli local speech-to-text app icon" />
           <div>
             <h2>{config.ctaTitle}</h2>
             <p>{config.ctaBody}</p>
           </div>
           <a className="primary-cta download-cta" href={downloadUrl}>
             <span className="apple-mark" aria-hidden="true"></span>
-            Download Muesli
+            Download muesli
           </a>
         </footer>
       </article>
@@ -4709,14 +4710,14 @@ function SpeechToTextGuidePage({ route }) {
         </section>
 
         <footer className="seo-article-cta">
-          <img src={iconUrl} alt="Muesli local speech-to-text app icon" />
+          <img src={iconUrl} alt="muesli local speech-to-text app icon" />
           <div>
             <h2>{config.ctaTitle || 'Want the speech-to-text layer to start on your own Mac?'}</h2>
-            <p>{config.ctaBody || 'Muesli is open-source, Mac-native, and built around local ASR models for dictation and meeting transcription on Apple Silicon.'}</p>
+            <p>{config.ctaBody || 'muesli is open-source, Mac-native, and built around local ASR models for dictation and meeting transcription on Apple Silicon.'}</p>
           </div>
           <a className="primary-cta download-cta" href={downloadUrl}>
             <span className="apple-mark" aria-hidden="true"></span>
-            Download Muesli
+            Download muesli
           </a>
         </footer>
       </article>
@@ -4728,7 +4729,7 @@ function SpeechToTextGuidePage({ route }) {
 function EvidenceSources({ sources }) {
   return (
     <aside className="evidence-sources" aria-label="Sources and review date">
-      <p>Checked <time dateTime={reviewed}>29 October 2026</time>. Muesli features verified against release 0.8.5. Vendor plans and features can change.</p>
+      <p>Checked <time dateTime={reviewed}>29 October 2026</time>. muesli features verified against release 0.8.5. Vendor plans and features can change.</p>
       <ul>{sources.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
     </aside>
   );
@@ -4752,11 +4753,11 @@ function OnDeviceDictationPage() {
       <ProductPageNav />
 
       <section className="product-hero">
-        <img className="product-hero-bg" src={presidioHeroBgUrl} alt="Muesli on-device dictation for Mac shown in a calm solarpunk workspace" />
+        <img className="product-hero-bg" src={presidioHeroBgUrl} alt="muesli on-device dictation for Mac shown in a calm solarpunk workspace" />
         <div className="product-hero-copy">
           <h1>Dictation that stays on your Mac.</h1>
           <p className="lede">
-            Muesli is a free, open-source dictation app for Apple Silicon Macs running macOS 14.2 or later.
+            muesli is a free, open-source dictation app for Apple Silicon Macs running macOS 14.2 or later.
             Download a local speech model, hold your hotkey, speak, and release to paste into the active text field.
           </p>
           <div className="cta-row">
@@ -4771,7 +4772,7 @@ function OnDeviceDictationPage() {
           </div>
         </div>
 
-        <div className="dictation-demo-card" aria-label="Muesli on-device dictation flow">
+        <div className="dictation-demo-card" aria-label="muesli on-device dictation flow">
           <div className="notes-mock-chrome">
             <div className="notes-window-dots" aria-hidden="true">
               <span />
@@ -4789,7 +4790,7 @@ function OnDeviceDictationPage() {
             <aside className="notes-sidebar" aria-label="Notes folders">
               <div className="notes-folder muted">Quick Notes <span>1</span></div>
               <p>iCloud</p>
-              <div className="notes-folder active">Muesli Notes <span>12</span></div>
+              <div className="notes-folder active">muesli Notes <span>12</span></div>
               <div className="notes-folder">Dictations <span>41</span></div>
               <div className="notes-folder">Meetings <span>8</span></div>
               <div className="notes-folder muted">Local AI <span>3</span></div>
@@ -4809,11 +4810,11 @@ function OnDeviceDictationPage() {
                 <span>Clean up onboarding feedback.</span>
               </div>
             </div>
-            <article className="notes-editor" aria-label="Muesli note output">
+            <article className="notes-editor" aria-label="muesli note output">
               <div className="notes-date">Today at 11:52 AM</div>
               <h3>On-device AI for everyday words</h3>
               <p>
-                Hold Right Command, speak naturally, and Muesli pastes clean text into the note you were already writing.
+                Hold Right Command, speak naturally, and muesli pastes clean text into the note you were already writing.
               </p>
               <p>
                 The dictation model runs on Apple Silicon. No hosted speech-to-text API is needed for quick thoughts,
@@ -4822,9 +4823,9 @@ function OnDeviceDictationPage() {
               <div className="notes-caret" aria-hidden="true" />
             </article>
           </div>
-          <div className="notes-muesli-status" aria-label="Muesli dictation is listening locally">
+          <div className="notes-muesli-status" aria-label="muesli dictation is listening locally">
             <div className="dictation-hotkey">
-              <img src={iconUrl} alt="Muesli local speech-to-text app icon" />
+              <img src={iconUrl} alt="muesli local speech-to-text app icon" />
               <span>Hold Right Cmd</span>
               <div className="mini-wave" aria-hidden="true">
                 <b />
@@ -4842,8 +4843,9 @@ function OnDeviceDictationPage() {
       </section>
 
       <CoreFeatureVisual type="dictation" />
+      <FeatureTour type="dictation" />
 
-      <section className="dictation-answer-strip" aria-label="Muesli on-device dictation summary">
+      <section className="dictation-answer-strip" aria-label="muesli on-device dictation summary">
         {dictationAnswerCards.map((card) => (
           <article key={card.title}>
             <h2>{card.title}</h2>
@@ -4857,7 +4859,7 @@ function OnDeviceDictationPage() {
           <div className="product-section-heading story-heading">
             <h2>For the text you were going to type anyway.</h2>
             <p>
-              Dictation is most useful when it disappears into normal work. Muesli does not ask you to move your writing
+              Dictation is most useful when it disappears into normal work. muesli does not ask you to move your writing
               into a recorder app. It listens from the menu bar and pastes into Messages, Slack, Linear, Notion, Google
               Docs, email, terminals, issue trackers, or wherever the cursor is waiting.
             </p>
@@ -4888,7 +4890,7 @@ function OnDeviceDictationPage() {
       <section className="product-section evidence-dictation">
         <h2>Try an offline draft</h2>
         <ol>
-          <li>Download a local speech model in Muesli. Allow microphone, Input Monitoring and Accessibility access during setup.</li>
+          <li>Download a local speech model in muesli. Allow microphone, Input Monitoring and Accessibility access during setup.</li>
           <li>Select local cleanup or turn cleanup off, then disconnect from the internet. Open a draft in Notes or your email app.</li>
           <li>Hold your configured hotkey and say: “Please send the revised proposal by Friday.” Release, check the pasted text, and correct any names or punctuation.</li>
         </ol>
@@ -4920,7 +4922,7 @@ function OnDeviceDictationPage() {
         <div>
           <h2>Choose a model for your speech and hardware.</h2>
           <p>
-            The recommended path is Parakeet on the Apple Neural Engine for quick dictation. Muesli also supports
+            The recommended path is Parakeet on the Apple Neural Engine for quick dictation. muesli also supports
             Whisper and Qwen3 ASR options for people who care more about a particular language, model family, or
             accuracy tradeoff than raw speed.
           </p>
@@ -4929,7 +4931,7 @@ function OnDeviceDictationPage() {
           model warmup and cleanup settings. There is no controlled latency benchmark for these configurations
           on this page. Try the same
           short draft with each downloaded model before choosing.</p>
-        <div className="model-table" role="table" aria-label="Muesli dictation model options">
+        <div className="model-table" role="table" aria-label="muesli dictation model options">
           {dictationModels.map(([model, fit, runtime, note]) => (
             <div className="model-row" role="row" key={model}>
               <strong>{model}</strong>
@@ -4959,12 +4961,12 @@ function OnDeviceDictationPage() {
       </section>
 
       <section className="product-bottom-cta">
-        <img src={iconUrl} alt="Muesli local speech-to-text app icon" />
+        <img src={iconUrl} alt="muesli local speech-to-text app icon" />
         <h2>Try local-first dictation before renting another speech pipeline.</h2>
         <p>Open-source, Mac-native, and built for people who would rather keep their voice close.</p>
         <a className="primary-cta download-cta" href={downloadUrl}>
           <span className="apple-mark" aria-hidden="true"></span>
-          Download Muesli
+          Download muesli
         </a>
       </section>
       <SiteFooterDirectory compact />
@@ -4990,11 +4992,11 @@ function MeetingNotesPage() {
       <ProductPageNav />
 
       <section className="product-hero meeting-hero">
-        <img className="product-hero-bg" src={solarpunkMeetingNotesUrl} alt="Muesli local-first meeting notes workspace for Mac without a meeting bot" />
+        <img className="product-hero-bg" src={solarpunkMeetingNotesUrl} alt="muesli local-first meeting notes workspace for Mac without a meeting bot" />
         <div className="product-hero-copy">
           <h1>Only Notes. No uninvited bots.</h1>
           <p className="lede">
-            Muesli records from your own Mac, captures microphone and computer audio, and turns the transcript into
+            muesli records from your own Mac, captures microphone and computer audio, and turns the transcript into
             meeting notes you can actually review. The meeting does not need another participant named “AI Notetaker.”
           </p>
           <div className="cta-row">
@@ -5011,8 +5013,8 @@ function MeetingNotesPage() {
 
         <figure className="meeting-hero-card">
           <img src={solarpunkMeetingNotesUrl} alt="A warm solarpunk meeting workspace with notebooks, a laptop, and blurred people at the table" />
-          <figcaption className="meeting-listening-pill" aria-label="Muesli is listening to this meeting">
-            <img src={iconUrl} alt="Muesli local speech-to-text app icon" />
+          <figcaption className="meeting-listening-pill" aria-label="muesli is listening to this meeting">
+            <img src={iconUrl} alt="muesli local speech-to-text app icon" />
             <span className="meeting-listening-wave" aria-hidden="true">
               <i />
               <i />
@@ -5027,8 +5029,9 @@ function MeetingNotesPage() {
       </section>
 
       <CoreFeatureVisual type="meeting" />
+      <FeatureTour type="meeting" />
 
-      <section className="dictation-answer-strip meeting-answer-strip" aria-label="Muesli meeting notes summary">
+      <section className="dictation-answer-strip meeting-answer-strip" aria-label="muesli meeting notes summary">
         {meetingAnswerCards.map((card) => (
           <article key={card.title}>
             <h2>{card.title}</h2>
@@ -5042,17 +5045,17 @@ function MeetingNotesPage() {
           <div className="product-section-heading story-heading meeting-story-heading">
             <h2>Most meeting notes should begin with a transcript you control.</h2>
             <p>
-              A summary is only useful if you can check it. Muesli keeps the raw meeting record close: what you said,
+              A summary is only useful if you can check it. muesli keeps the raw meeting record close: what you said,
               what came through your speakers, and the notes generated from that transcript. Use it for standups,
               customer calls, research chats, interviews, or the messy internal meeting where the real decisions happen.
             </p>
           </div>
 
-          <aside className="meeting-evidence-card" aria-label="Muesli meeting notes workflow">
+          <aside className="meeting-evidence-card" aria-label="muesli meeting notes workflow">
             <h3>Keep the source material close, then let AI help with the shape.</h3>
             <p>
               The useful thing is not a beautiful summary by itself. It is a reviewable record of the call: microphone,
-              system audio, transcript, then notes. Muesli keeps those layers visible instead of asking you to trust a
+              system audio, transcript, then notes. muesli keeps those layers visible instead of asking you to trust a
               black-box recap.
             </p>
             <div className="meeting-evidence-list">
@@ -5093,7 +5096,7 @@ function MeetingNotesPage() {
         <div className="dictation-proof-card">
           <h2>Meeting memory should not require renting another attendee.</h2>
           <p>
-            Bot-based notetakers are convenient until the room changes because they are there. Muesli takes a quieter
+            Bot-based notetakers are convenient until the room changes because they are there. muesli takes a quieter
             route: record from the machine you control, keep the transcript reviewable, and use summaries as a layer
             on top of the source material rather than a replacement for it.
           </p>
@@ -5112,11 +5115,11 @@ function MeetingNotesPage() {
         <div>
           <h2>Keep the notes useful, but keep the source nearby.</h2>
           <p>
-            Muesli can generate structured meeting notes, action items, and summaries, then export them as PDF or
+            muesli can generate structured meeting notes, action items, and summaries, then export them as PDF or
             Markdown. If the wording matters, jump back to the transcript before treating the notes as the record.
           </p>
         </div>
-        <div className="meeting-export-list" aria-label="Muesli meeting note outputs">
+        <div className="meeting-export-list" aria-label="muesli meeting note outputs">
           <article>
             <span>01</span>
             <h3>Notes</h3>
@@ -5151,12 +5154,12 @@ function MeetingNotesPage() {
       </section>
 
       <section className="product-bottom-cta meeting-bottom-cta">
-        <img src={iconUrl} alt="Muesli local speech-to-text app icon" />
+        <img src={iconUrl} alt="muesli local speech-to-text app icon" />
         <h2>Try meeting notes that do not enter the room before you do.</h2>
         <p>Mac-native, local-first, and built around a transcript you can inspect.</p>
         <a className="primary-cta download-cta" href={downloadUrl}>
           <span className="apple-mark" aria-hidden="true"></span>
-          Download Muesli
+          Download muesli
         </a>
       </section>
       <SiteFooterDirectory compact />
@@ -5186,7 +5189,7 @@ function LocalFirstPage() {
         <div className="product-hero-copy">
           <h1>AI that stays on your Mac.</h1>
           <p className="lede">
-            Muesli turns speech into text locally, so everyday dictation and meeting transcripts do not have to begin
+            muesli turns speech into text locally, so everyday dictation and meeting transcripts do not have to begin
             with a cloud upload.
           </p>
           <div className="cta-row">
@@ -5203,14 +5206,14 @@ function LocalFirstPage() {
 
         <figure className="meeting-hero-card local-first-hero-card">
           <img src={solarpunkLocalFirstUrl} alt="A warm solarpunk desk with a laptop, notebooks, plants, and small local hardware in sunlight" />
-          <figcaption className="local-compute-pill" aria-label="Muesli local compute status">
+          <figcaption className="local-compute-pill" aria-label="muesli local compute status">
             <HardDrive size={18} />
             <span>local model</span>
           </figcaption>
         </figure>
       </section>
 
-      <section className="dictation-answer-strip local-first-answer-strip" aria-label="Muesli local-first summary">
+      <section className="dictation-answer-strip local-first-answer-strip" aria-label="muesli local-first summary">
         {localFirstAnswerCards.map((card) => (
           <article key={card.title}>
             <h2>{card.title}</h2>
@@ -5230,7 +5233,7 @@ function LocalFirstPage() {
             </p>
           </div>
 
-          <aside className="local-first-machine-card" aria-label="Muesli local-first design">
+          <aside className="local-first-machine-card" aria-label="muesli local-first design">
             <h3>Basic transcription should not need a server.</h3>
             <p>
               Cloud GPUs are useful. Put them to work on harder tasks: reasoning, long summaries, integrations, and
@@ -5265,11 +5268,11 @@ function LocalFirstPage() {
         <div>
           <h2>Local transcription. Explicit connections.</h2>
           <p>
-            Muesli is not pretending the internet does not exist. It makes the boundary clear: speech-to-text starts on
+            muesli is not pretending the internet does not exist. It makes the boundary clear: speech-to-text starts on
             the Mac, storage stays local, and external providers are named parts of the workflow.
           </p>
         </div>
-        <div className="local-first-stack-list" aria-label="Muesli local-first architecture">
+        <div className="local-first-stack-list" aria-label="muesli local-first architecture">
           {localFirstStack.map(([title, body]) => (
             <article key={title}>
               <h3>{title}</h3>
@@ -5283,7 +5286,7 @@ function LocalFirstPage() {
         <div className="dictation-proof-card local-first-proof-card">
           <h2>Open-source is how trust is established.</h2>
           <p>
-            A privacy claim is weak if the product is a sealed box. Muesli’s code is public, so the important details can
+            A privacy claim is weak if the product is a sealed box. muesli’s code is public, so the important details can
             be inspected: what permissions are requested, where transcripts are stored, which model path runs, and when
             an optional integration is allowed to send data elsewhere.
           </p>
@@ -5307,7 +5310,7 @@ function LocalFirstPage() {
       <section className="product-section dictation-faq-section">
         <div className="dictation-faq-heading">
           <h2>What local-first means here.</h2>
-          <p>Short answers about Muesli’s local transcription path, optional network features, and open-source design.</p>
+          <p>Short answers about muesli’s local transcription path, optional network features, and open-source design.</p>
         </div>
         <div className="faq-list dictation-faq-list">
           {localFirstFaqItems.map((item, index) => (
@@ -5320,12 +5323,12 @@ function LocalFirstPage() {
       </section>
 
       <section className="product-bottom-cta">
-        <img src={iconUrl} alt="Muesli local speech-to-text app icon" />
+        <img src={iconUrl} alt="muesli local speech-to-text app icon" />
         <h2>Try speech-to-text that starts on the machine you already trust.</h2>
         <p>Open-source, Mac-native, and designed to keep the default path close.</p>
         <a className="primary-cta download-cta" href={downloadUrl}>
           <span className="apple-mark" aria-hidden="true"></span>
-          Download Muesli
+          Download muesli
         </a>
       </section>
       <SiteFooterDirectory compact />
@@ -5381,7 +5384,7 @@ function LandingPage() {
   const [brewCopied, setBrewCopied] = useState(false);
 
   useEffect(() => {
-    document.title = 'Muesli - open-source Mac dictation and local speech-to-text';
+    document.title = 'muesli - open-source Mac dictation and local speech-to-text';
     setCanonicalUrl('/');
   }, []);
 
@@ -5447,8 +5450,8 @@ function LandingPage() {
       </a>
       <JsonLd data={landingStructuredData} />
       <FloatingNav className="nav">
-        <a className="brand" href="#top" aria-label="Muesli home">
-          <img src={iconUrl} alt="Muesli local speech-to-text app icon" />
+        <a className="brand" href="#top" aria-label="muesli home">
+          <img src={iconUrl} alt="muesli local speech-to-text app icon" />
           <span>muesli</span>
         </a>
         <div className="nav-links">
@@ -5458,7 +5461,7 @@ function LandingPage() {
           <a href="/blog">Blog</a>
           <a className="nav-help" href="/docs/">Docs</a>
           <a className="github-stars" href="https://github.com/Muesli-HQ/muesli" target="_blank" rel="noreferrer"
-            aria-label={stars == null ? 'Muesli on GitHub' : `Muesli on GitHub, ${stars.toLocaleString()} stars`}>
+            aria-label={stars == null ? 'muesli on GitHub' : `muesli on GitHub, ${stars.toLocaleString()} stars`}>
             <svg className="github-stars-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 .297a12 12 0 0 0-3.793 23.385c.6.111.82-.261.82-.577v-2.234c-3.338.726-4.043-1.416-4.043-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.085 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.303-5.467-1.334-5.467-5.931 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.323 3.301 1.23a11.52 11.52 0 0 1 3.003-.404c1.018.005 2.042.138 3.003.404 2.291-1.553 3.297-1.23 3.297-1.23.654 1.652.243 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.625-5.479 5.922.43.372.823 1.102.823 2.222v3.293c0 .319.216.694.825.576A12.001 12.001 0 0 0 12 .297Z" />
             </svg>
@@ -5474,7 +5477,7 @@ function LandingPage() {
 
           <h1>Your speech should belong to you.</h1>
           <p className="lede hero-summary">Free dictation and meeting transcription for your Mac.</p>
-          <ul className="hero-benefits" aria-label="Muesli benefits">
+          <ul className="hero-benefits" aria-label="muesli benefits">
             <li><a href="/local-first-ai/"><Cpu size={21} aria-hidden="true" /><span>Local/On-device</span></a></li>
             <li><a href="https://github.com/Muesli-HQ/muesli" target="_blank" rel="noreferrer"><Github size={21} aria-hidden="true" /><span>Open Source</span></a></li>
             <li><a href="/on-device-dictation/"><Zap size={21} fill="currentColor" aria-hidden="true" /><span>Blazing fast</span></a></li>
@@ -5503,9 +5506,9 @@ function LandingPage() {
 
         <div className="notes-layout">
           <div>
-            <h2>Speak. Muesli types.</h2>
+            <h2>Speak. muesli takes care of the rest.</h2>
             <p>
-              Hold your hotkey, speak, and release. Muesli types your words into the app you’re using.
+              Hold your hotkey, speak, and release. muesli types your words into the app you’re using.
             </p>
           </div>
           <div className="flow-card">
@@ -5529,8 +5532,8 @@ function LandingPage() {
               <h3>{feature.title}</h3>
               <p>{feature.body}</p>
               {feature.dictationPill && (
-                <div className="dictation-pill" aria-label="Muesli floating dictation control">
-                  <img src={iconUrl} alt="Muesli local speech-to-text app icon" />
+                <div className="dictation-pill" aria-label="muesli floating dictation control">
+                  <img src={iconUrl} alt="muesli local speech-to-text app icon" />
                   <span>Hold Right Cmd to dictate</span>
                 </div>
               )}
@@ -5573,7 +5576,7 @@ function LandingPage() {
         })}
       </section>
 
-      <section className="user-ticker" aria-label="Teams where Muesli users work">
+      <section className="user-ticker" aria-label="Teams where muesli users work">
         <p>Used by professionals everywhere to speed up their thoughts</p>
         <div className="ticker-window">
           <div className="ticker-track">
@@ -5604,7 +5607,7 @@ function LandingPage() {
 
       <AgentFeature />
 
-      <section id="hall-of-fame" className="testimonials-section" aria-label="Muesli testimonials from X">
+      <section id="hall-of-fame" className="testimonials-section" aria-label="muesli testimonials from X">
         <div className="testimonials-heading">
 
           <h2>People are already making speech feel local again.</h2>
@@ -5651,12 +5654,12 @@ function LandingPage() {
               </div>
             </div>
             <div className="comparison-column local-column">
-              <span>Muesli</span>
+              <span>muesli</span>
               <strong>Local speech, instant paste</strong>
               <p>Works without internet after install, stays Mac-native, and pastes from your own machine without a meeting bot.</p>
               <div className="local-demo" aria-hidden="true">
                 <div className="local-core">
-                  <img src={iconUrl} alt="Muesli local speech-to-text app icon" />
+                  <img src={iconUrl} alt="muesli local speech-to-text app icon" />
                   <span>on your Mac</span>
                 </div>
                 <div className="local-trace">
@@ -5681,7 +5684,7 @@ function LandingPage() {
 
           <h2>No guest in the meeting. No rented speech pipeline.</h2>
           <p>
-            Muesli is personal, friendly, and local. The code is inspectable, the workflow is Mac-native,
+            muesli is personal, friendly, and local. The code is inspectable, the workflow is Mac-native,
             and the promise is clear: speech is intimate infrastructure, not a subscription toll road.
           </p>
           <div className="trust-grid">
@@ -5702,7 +5705,7 @@ function LandingPage() {
         <div className="changelog-heading">
           <h2 id="indic-title">Hinglish and 22 Indian languages. On your Mac.</h2>
           <p>
-            Dictate messages and transcribe meetings with Muesli’s on-device Bodhan models.
+            Dictate messages and transcribe meetings with muesli’s on-device Bodhan models.
             Speak Hindi, Tamil, Bengali, Telugu, Marathi, and more, including Hindi-English conversations.
             Choose native-script text or Romanized output with Bodhan Flex.
           </p>

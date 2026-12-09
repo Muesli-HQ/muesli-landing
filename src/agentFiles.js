@@ -78,7 +78,7 @@ ${lines(siteData.keyFacts)}
 ## Technical Facts
 ${lines(siteData.technicalFacts || [])}
 
-## Muesli for iPhone
+## muesli for iPhone
 - Product page: ${siteData.iosUrl}
 - Support page: ${siteData.iosSupportUrl}
 ${lines(siteData.iosProduct.keyFacts)}
@@ -110,7 +110,7 @@ ${lines(siteData.keyFacts)}
 ## Technical Facts
 ${lines(siteData.technicalFacts || [])}
 
-## Muesli for iPhone
+## muesli for iPhone
 - Requires ${siteData.iosProduct.operatingSystem}.
 ${lines(siteData.iosProduct.keyFacts)}
 

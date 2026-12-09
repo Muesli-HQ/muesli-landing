@@ -21,7 +21,7 @@ export function getMeta(pathname = '/') {
     ogUrl: meta.ogUrl || meta.canonical,
     ogImage: meta.ogImage || (isHome ? siteData.ogImageUrl : siteData.homebrewOgImageUrl),
     ogImageAlt: meta.ogImageAlt || (isHome
-      ? 'Muesli: Speech that is free. Speech that is yours.'
-      : 'Muesli Homebrew install command over a watercolor Golden Gate Bridge scene.'),
+      ? 'muesli: Speech that is free. Speech that is yours.'
+      : 'muesli Homebrew install command over a watercolor Golden Gate Bridge scene.'),
   };
 }
