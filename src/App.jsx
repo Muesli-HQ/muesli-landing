@@ -1,3 +1,4 @@
+import { coastLocalComparison } from './coastLocalComparison.js';
 import { screenpipeComparison } from './screenpipeComparison.js';
 import { BrandPage } from './BrandPage.jsx';
 import { FeatureTour } from './FeatureTour.jsx';
@@ -1091,6 +1092,7 @@ const speechToTextGuideConfigs = {
 };
 
 const alternativePageConfigs = {
+  '/coast-local-alternative': coastLocalComparison,
   '/screenpipe-alternative': screenpipeComparison,
   '/granola-vs-muesli': {
     ...granolaComparison,
@@ -1351,6 +1353,11 @@ const alternativePageConfigs = {
 };
 
 const blogPostEntries = [
+  {
+    path: '/coast-local-alternative/', title: coastLocalComparison.headline, excerpt: coastLocalComparison.description,
+    category: 'Comparisons', tags: ['Comparisons', 'Privacy', 'Agent Guides'], date: coastLocalComparison.reviewed,
+    readTime: '2 min read', image: coastLocalComparison.image, imageAlt: coastLocalComparison.imageAlt,
+  },
   {
     path: '/screenpipe-alternative/', title: screenpipeComparison.headline, excerpt: screenpipeComparison.description,
     category: 'Comparisons', tags: ['Comparisons', 'Privacy', 'Agent Guides'], date: screenpipeComparison.reviewed,
@@ -2185,7 +2192,7 @@ const legalPages = {
   },
 };
 
-export const prerenderRoutes = [...featureRoutes, ...articlePosts.map(post => post.path), ...docsRoutes, '/', '/brand', '/ios', '/help/ios', '/privacy', '/terms', '/blog', '/on-device-dictation', '/mac-dictation-app', '/best-dictation-apps-mac', '/best-offline-dictation-apps-mac', '/offline-dictation-mac', '/apple-neural-engine-speech-to-text-mac', '/local-speech-to-text-glossary', '/asr-architectures', '/nvidia-parakeet-speech-to-text', '/whisper-speech-to-text', '/medical-dictation-mac', '/local-meeting-transcription-mac', '/bot-free-meeting-notes', '/apple-dictation-alternative', '/granola-alternative', '/granola-vs-muesli', '/screenpipe-alternative', '/superwhisper-alternative', '/wispr-flow-alternative', '/otter-ai-alternative', '/fireflies-ai-alternative', '/meeting-notes', '/local-first-ai', '/help', '/changelog'];
+export const prerenderRoutes = [...featureRoutes, ...articlePosts.map(post => post.path), ...docsRoutes, '/', '/brand', '/ios', '/help/ios', '/privacy', '/terms', '/blog', '/on-device-dictation', '/mac-dictation-app', '/best-dictation-apps-mac', '/best-offline-dictation-apps-mac', '/offline-dictation-mac', '/apple-neural-engine-speech-to-text-mac', '/local-speech-to-text-glossary', '/asr-architectures', '/nvidia-parakeet-speech-to-text', '/whisper-speech-to-text', '/medical-dictation-mac', '/local-meeting-transcription-mac', '/bot-free-meeting-notes', '/apple-dictation-alternative', '/granola-alternative', '/granola-vs-muesli', '/coast-local-alternative', '/screenpipe-alternative', '/superwhisper-alternative', '/wispr-flow-alternative', '/otter-ai-alternative', '/fireflies-ai-alternative', '/meeting-notes', '/local-first-ai', '/help', '/changelog'];
 
 export const routeMeta = siteData.routes;
 
@@ -5873,7 +5880,7 @@ export function App({ pathname = '/' }) {
     return <AlternativeComparisonPage route={path} />;
   }
 
-  if (path === '/screenpipe-alternative' || path === '/granola-vs-muesli' || path === '/superwhisper-alternative' || path === '/otter-ai-alternative' || path === '/fireflies-ai-alternative') {
+  if (path === '/coast-local-alternative' || path === '/screenpipe-alternative' || path === '/granola-vs-muesli' || path === '/superwhisper-alternative' || path === '/otter-ai-alternative' || path === '/fireflies-ai-alternative') {
     return <AlternativeComparisonPage route={path} />;
   }
 

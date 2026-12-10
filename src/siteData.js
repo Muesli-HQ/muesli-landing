@@ -1,3 +1,4 @@
+import { coastLocalComparison } from './coastLocalComparison.js';
 import { screenpipeComparison } from './screenpipeComparison.js';
 import { articlePosts } from './articlePosts.js';
 import { newFeatures } from './featureData.js';
@@ -182,6 +183,10 @@ export const siteData = {
       description: searchGuides['/granola-alternative'].description,
     },
     {
+      title: 'Coast Local alternative', path: '/coast-local-alternative', url: 'https://muesli.works/coast-local-alternative/',
+      description: coastLocalComparison.description,
+    },
+    {
       title: 'Screenpipe alternative', path: '/screenpipe-alternative', url: 'https://muesli.works/screenpipe-alternative/',
       description: screenpipeComparison.description,
     },
@@ -346,6 +351,14 @@ export const siteData = {
       title: searchGuides['/granola-alternative'].title,
       canonical: 'https://muesli.works/granola-alternative',
       description: searchGuides['/granola-alternative'].description,
+    },
+    '/coast-local-alternative': {
+      title: 'Coast Local alternative for Mac: screen memory and Vidshots | muesli',
+      canonical: 'https://muesli.works/coast-local-alternative/',
+      description: coastLocalComparison.description,
+      ogType: 'article',
+      ogImage: `https://muesli.works${coastLocalComparison.image}`,
+      ogImageAlt: coastLocalComparison.imageAlt,
     },
     '/screenpipe-alternative': {
       title: 'Screenpipe alternative for Mac: local screen history | muesli',

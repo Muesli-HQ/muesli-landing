@@ -47,7 +47,7 @@ export const timeTurnerPost = {
     { type: 'paragraph', text: 'Time Turner saves samples, so it won’t preserve every fleeting frame.' },
     {
       type: 'paragraph',
-      text: '[Screenpipe](https://screenpipe.com/) and [Coast’s local preview](https://attention.inc/) offer similar ways to keep desktop context locally. [Littlebird](https://littlebird.ai/) also offers searchable work memory on Mac, drawing on your screen, meetings, and connected apps. For a worked example, see [how muesli and Screenpipe handle local screen history](/screenpipe-alternative/).',
+      text: '[Screenpipe](https://screenpipe.com/) and [Coast Local](https://coast.app/) offer similar ways to keep desktop context locally. [Littlebird](https://littlebird.ai/) also offers searchable work memory on Mac, drawing on your screen, meetings, and connected apps. For a worked example, see [how muesli and Screenpipe handle local screen history](/screenpipe-alternative/) or [how muesli and Coast Local capture context for agents](/coast-local-alternative/).',
     },
     {
       type: 'paragraph',
