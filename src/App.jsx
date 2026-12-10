@@ -1,3 +1,4 @@
+import { screenpipeComparison } from './screenpipeComparison.js';
 import { BrandPage } from './BrandPage.jsx';
 import { FeatureTour } from './FeatureTour.jsx';
 import { ProductMenu, HomepageFeatures, FeaturePage, CoreFeatureVisual } from './featureShowcase.jsx';
@@ -1090,6 +1091,7 @@ const speechToTextGuideConfigs = {
 };
 
 const alternativePageConfigs = {
+  '/screenpipe-alternative': screenpipeComparison,
   '/granola-vs-muesli': {
     ...granolaComparison,
     breadcrumb: 'Granola vs muesli',
@@ -1349,6 +1351,11 @@ const alternativePageConfigs = {
 };
 
 const blogPostEntries = [
+  {
+    path: '/screenpipe-alternative/', title: screenpipeComparison.headline, excerpt: screenpipeComparison.description,
+    category: 'Comparisons', tags: ['Comparisons', 'Privacy', 'Agent Guides'], date: screenpipeComparison.reviewed,
+    readTime: '2 min read', image: screenpipeComparison.image, imageAlt: screenpipeComparison.imageAlt,
+  },
   ...articlePosts.map(post => ({ ...post, excerpt: post.description })),
   {
     path: '/medical-dictation-mac',
@@ -2178,7 +2185,7 @@ const legalPages = {
   },
 };
 
-export const prerenderRoutes = [...featureRoutes, ...articlePosts.map(post => post.path), ...docsRoutes, '/', '/brand', '/ios', '/help/ios', '/privacy', '/terms', '/blog', '/on-device-dictation', '/mac-dictation-app', '/best-dictation-apps-mac', '/best-offline-dictation-apps-mac', '/offline-dictation-mac', '/apple-neural-engine-speech-to-text-mac', '/local-speech-to-text-glossary', '/asr-architectures', '/nvidia-parakeet-speech-to-text', '/whisper-speech-to-text', '/medical-dictation-mac', '/local-meeting-transcription-mac', '/bot-free-meeting-notes', '/apple-dictation-alternative', '/granola-alternative', '/granola-vs-muesli', '/superwhisper-alternative', '/wispr-flow-alternative', '/otter-ai-alternative', '/fireflies-ai-alternative', '/meeting-notes', '/local-first-ai', '/help', '/changelog'];
+export const prerenderRoutes = [...featureRoutes, ...articlePosts.map(post => post.path), ...docsRoutes, '/', '/brand', '/ios', '/help/ios', '/privacy', '/terms', '/blog', '/on-device-dictation', '/mac-dictation-app', '/best-dictation-apps-mac', '/best-offline-dictation-apps-mac', '/offline-dictation-mac', '/apple-neural-engine-speech-to-text-mac', '/local-speech-to-text-glossary', '/asr-architectures', '/nvidia-parakeet-speech-to-text', '/whisper-speech-to-text', '/medical-dictation-mac', '/local-meeting-transcription-mac', '/bot-free-meeting-notes', '/apple-dictation-alternative', '/granola-alternative', '/granola-vs-muesli', '/screenpipe-alternative', '/superwhisper-alternative', '/wispr-flow-alternative', '/otter-ai-alternative', '/fireflies-ai-alternative', '/meeting-notes', '/local-first-ai', '/help', '/changelog'];
 
 export const routeMeta = siteData.routes;
 
@@ -4402,10 +4409,12 @@ function SearchGuidePage({ route }) {
 function AlternativeComparisonPage({ route }) {
   const config = alternativePageConfigs[route];
 
+  const reviewDate = config.reviewed || (config.sources && reviewed);
+
   useEffect(() => {
     const meta = routeMeta[route];
     document.title = meta.title;
-    setCanonicalUrl(route);
+    setCanonicalUrl(new URL(meta.canonical).pathname);
   }, [route]);
 
   const structuredData = baseStructuredData(route, [
@@ -4416,7 +4425,7 @@ function AlternativeComparisonPage({ route }) {
       '@id': `${routeMeta[route].canonical}#article`,
       headline: config.articleHeadline,
       description: routeMeta[route].description,
-      image: siteData.ogImageUrl,
+      image: routeMeta[route].ogImage || siteData.ogImageUrl,
       author: {
         '@type': 'Organization',
         name: siteData.name,
@@ -4450,13 +4459,13 @@ function AlternativeComparisonPage({ route }) {
               <ArrowRight size={18} />
             </a>
           </div>
-          <ArticleShareBar route={route} title={config.articleHeadline} />
-          {config.sources && <p className="evidence-review-date">Updated <time dateTime={reviewed}>29 October 2026</time></p>}
+          <ArticleShareBar route={new URL(routeMeta[route].canonical).pathname} title={config.articleHeadline} />
+          {reviewDate && <p className="evidence-review-date">Updated <time dateTime={reviewDate}>{formatBlogDate(reviewDate)}</time></p>}
         </header>
 
         <section className="seo-article-section seo-article-lede">
           {config.lede.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraph}><ArticleInline text={paragraph} /></p>
           ))}
         </section>
 
@@ -4466,26 +4475,26 @@ function AlternativeComparisonPage({ route }) {
               <h2>{section.title}</h2>
             </div>
             {section.body.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <p key={paragraph}><ArticleInline text={paragraph} /></p>
             ))}
           </section>
         ))}
 
         <section className="seo-article-section seo-comparison-section">
           <div className="seo-section-heading">
-            {!config.sources && <span>Comparison</span>}
+            {!reviewDate && <span>Comparison</span>}
             <h2>{config.comparison.title}</h2>
           </div>
           <div className="seo-comparison-table" role="table" aria-label={config.comparison.aria}>
             <div className="seo-comparison-row seo-comparison-head" role="row">
-              <strong>Option</strong>
-              <strong>Best fit</strong>
-              <strong>Tradeoff</strong>
+              {(config.comparison.columns || ['Option', 'Best fit', 'Tradeoff']).map(label => (
+                <strong role="columnheader" key={label}>{label}</strong>
+              ))}
             </div>
             {config.comparison.rows.map(([option, fit, tradeoff]) => (
               <div className="seo-comparison-row" role="row" key={option}>
                 <strong>{option}</strong>
-                <span>{fit}</span>
+                <span><ArticleInline text={fit} /></span>
                 <span>{tradeoff}</span>
               </div>
             ))}
@@ -4498,14 +4507,15 @@ function AlternativeComparisonPage({ route }) {
               <h2>{section.title}</h2>
             </div>
             {section.body.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <p key={paragraph}><ArticleInline text={paragraph} /></p>
             ))}
+            {section.code && <div className="guide-example"><pre><code>{section.code}</code></pre></div>}
           </section>
         ))}
 
-        <section className="seo-article-section">
+        {config.fitCards && <section className="seo-article-section">
           <div className="seo-section-heading">
-            {!config.sources && <span>Fit</span>}
+            {!reviewDate && <span>Fit</span>}
             <h2>{config.fitTitle}</h2>
           </div>
           <div className="seo-card-grid">
@@ -4516,13 +4526,13 @@ function AlternativeComparisonPage({ route }) {
               </article>
             ))}
           </div>
-        </section>
+        </section>}
 
         {config.relatedLinks ? (
           <section className="seo-article-section">
             <div className="seo-section-heading">
-              {!config.sources && <span>Keep reading</span>}
-              <h2>Where should I go next if I care about local meeting transcription?</h2>
+              {!reviewDate && <span>Keep reading</span>}
+              <h2>{config.relatedHeading || 'Where should I go next if I care about local meeting transcription?'}</h2>
             </div>
             <div className="seo-card-grid">
               {config.relatedLinks.map(([title, href, body]) => (
@@ -4539,7 +4549,7 @@ function AlternativeComparisonPage({ route }) {
 
         <section className="seo-article-section seo-faq-section">
           <div className="seo-section-heading">
-            {!config.sources && <span>FAQ</span>}
+            {!reviewDate && <span>FAQ</span>}
             <h2>{config.faqTitle}</h2>
           </div>
           <div className="faq-list dictation-faq-list">
@@ -4746,10 +4756,10 @@ function SpeechToTextGuidePage({ route }) {
   );
 }
 
-function EvidenceSources({ sources }) {
+function EvidenceSources({ sources, date = reviewed, release = '0.8.5' }) {
   return (
     <aside className="evidence-sources" aria-label="Sources and review date">
-      <p>Checked <time dateTime={reviewed}>29 October 2026</time>. muesli features verified against release 0.8.5. Vendor plans and features can change.</p>
+      <p>Checked <time dateTime={date}>{formatBlogDate(date)}</time>. muesli features verified against release {release}. Vendor plans and features can change.</p>
       <ul>{sources.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
     </aside>
   );
@@ -5863,7 +5873,7 @@ export function App({ pathname = '/' }) {
     return <AlternativeComparisonPage route={path} />;
   }
 
-  if (path === '/granola-vs-muesli' || path === '/superwhisper-alternative' || path === '/otter-ai-alternative' || path === '/fireflies-ai-alternative') {
+  if (path === '/screenpipe-alternative' || path === '/granola-vs-muesli' || path === '/superwhisper-alternative' || path === '/otter-ai-alternative' || path === '/fireflies-ai-alternative') {
     return <AlternativeComparisonPage route={path} />;
   }
 

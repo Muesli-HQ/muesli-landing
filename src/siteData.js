@@ -1,3 +1,4 @@
+import { screenpipeComparison } from './screenpipeComparison.js';
 import { articlePosts } from './articlePosts.js';
 import { newFeatures } from './featureData.js';
 import { docsPages } from './docsContent.js';
@@ -181,6 +182,10 @@ export const siteData = {
       description: searchGuides['/granola-alternative'].description,
     },
     {
+      title: 'Screenpipe alternative', path: '/screenpipe-alternative', url: 'https://muesli.works/screenpipe-alternative/',
+      description: screenpipeComparison.description,
+    },
+    {
       title: 'Granola vs muesli',
       path: '/granola-vs-muesli',
       url: 'https://muesli.works/granola-vs-muesli',
@@ -341,6 +346,14 @@ export const siteData = {
       title: searchGuides['/granola-alternative'].title,
       canonical: 'https://muesli.works/granola-alternative',
       description: searchGuides['/granola-alternative'].description,
+    },
+    '/screenpipe-alternative': {
+      title: 'Screenpipe alternative for Mac: local screen history | muesli',
+      canonical: 'https://muesli.works/screenpipe-alternative/',
+      description: screenpipeComparison.description,
+      ogType: 'article',
+      ogImage: `https://muesli.works${screenpipeComparison.image}`,
+      ogImageAlt: screenpipeComparison.imageAlt,
     },
     '/granola-vs-muesli': {
       title: 'Granola vs muesli for local meeting notes · muesli',
