@@ -1,3 +1,4 @@
+import { littlebirdComparison } from './littlebirdComparison.js';
 import { coastLocalComparison } from './coastLocalComparison.js';
 import { screenpipeComparison } from './screenpipeComparison.js';
 import { articlePosts } from './articlePosts.js';
@@ -183,6 +184,10 @@ export const siteData = {
       description: searchGuides['/granola-alternative'].description,
     },
     {
+      title: 'Littlebird alternative', path: '/littlebird-alternative', url: 'https://muesli.works/littlebird-alternative/',
+      description: littlebirdComparison.description,
+    },
+    {
       title: 'Coast Local alternative', path: '/coast-local-alternative', url: 'https://muesli.works/coast-local-alternative/',
       description: coastLocalComparison.description,
     },
@@ -351,6 +356,14 @@ export const siteData = {
       title: searchGuides['/granola-alternative'].title,
       canonical: 'https://muesli.works/granola-alternative',
       description: searchGuides['/granola-alternative'].description,
+    },
+    '/littlebird-alternative': {
+      title: 'Littlebird alternative for Mac: local screen history and meeting notes | muesli',
+      canonical: 'https://muesli.works/littlebird-alternative/',
+      description: littlebirdComparison.description,
+      ogType: 'article',
+      ogImage: `https://muesli.works${littlebirdComparison.image}`,
+      ogImageAlt: littlebirdComparison.imageAlt,
     },
     '/coast-local-alternative': {
       title: 'Coast Local alternative for Mac: screen memory and Vidshots | muesli',

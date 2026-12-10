@@ -264,6 +264,10 @@
       "destination": "/granola-alternative/index.html"
     },
     {
+      "source": "/littlebird-alternative",
+      "destination": "/littlebird-alternative/index.html"
+    },
+    {
       "source": "/coast-local-alternative",
       "destination": "/coast-local-alternative/index.html"
     },
