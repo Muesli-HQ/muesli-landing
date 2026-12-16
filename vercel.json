@@ -56,6 +56,10 @@
   ],
   "rewrites": [
     {
+      "source": "/blog/recover-lost-dictation-mac",
+      "destination": "/blog/recover-lost-dictation-mac/index.html"
+    },
+    {
       "source": "/blog/offline-autocomplete-mac",
       "destination": "/blog/offline-autocomplete-mac/index.html"
     },

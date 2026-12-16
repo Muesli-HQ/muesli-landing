@@ -193,7 +193,7 @@ export const searchGuides = {
       ['Will the formatting be identical?', 'No. Speech models, dictionaries, and cleanup settings differ. Test the names, punctuation, and paragraph styles you use regularly.'],
       ['Does this Mac guide cover Windows or Android?', 'No. These setup instructions are for muesli on an Apple Silicon Mac. Check each vendor’s current platform support if you need other devices.'],
     ],
-    related: [['Compare offline Mac dictation', '/best-offline-dictation-apps-mac'], ['muesli dictation features', '/on-device-dictation'], ['Parakeet setup and model choices', '/nvidia-parakeet-speech-to-text']],
+    related: [['Recover a lost dictation on Mac', '/blog/recover-lost-dictation-mac/'], ['Compare offline Mac dictation', '/best-offline-dictation-apps-mac'], ['muesli dictation features', '/on-device-dictation'], ['Parakeet setup and model choices', '/nvidia-parakeet-speech-to-text']],
     cta: 'Try your next draft with muesli.',
     ctaBody: 'Install a local model and dictate into the apps you already use.',
   },
