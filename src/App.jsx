@@ -1354,7 +1354,7 @@ const alternativePageConfigs = {
   },
 };
 
-const blogPostEntries = [
+const recentPosts = [
   {
     path: '/littlebird-alternative/', title: littlebirdComparison.headline, excerpt: littlebirdComparison.description,
     category: 'Comparisons', tags: ['Comparisons', 'Privacy', 'Local AI'], date: littlebirdComparison.reviewed,
@@ -1371,6 +1371,10 @@ const blogPostEntries = [
     readTime: '2 min read', image: screenpipeComparison.image, imageAlt: screenpipeComparison.imageAlt,
   },
   ...articlePosts.map(post => ({ ...post, excerpt: post.description })),
+].sort((a, b) => b.date.localeCompare(a.date));
+
+const blogPostEntries = [
+  ...recentPosts,
   {
     path: '/medical-dictation-mac',
     title: 'Medical dictation on your Mac',
@@ -3070,13 +3074,20 @@ function MedicalDictationTutorial() {
   );
 }
 
+function boldBrand(text) {
+  // Leave commands, domains and file paths intact.
+  return text.split(/((?<![\/@.-])\bmuesli\b(?![-\/]|\.\w))/g).map((part, index) =>
+    index % 2 ? <strong key={index}>{part}</strong> : part
+  );
+}
+
 function ArticleInline({ text }) {
   return text.split(/(\[[^\]]+\]\((?:https?:\/\/|\/(?!\/))[^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g).map((part, index) => {
     if (part.startsWith('**') && part.endsWith('**')) return <strong key={index}>{part.slice(2, -2)}</strong>;
-    if (part.startsWith('*') && part.endsWith('*')) return <em key={index}>{part.slice(1, -1)}</em>;
+    if (part.startsWith('*') && part.endsWith('*')) return <em key={index}>{boldBrand(part.slice(1, -1))}</em>;
     if (part.startsWith('`') && part.endsWith('`')) return <code key={index}>{part.slice(1, -1)}</code>;
     const link = part.match(/^\[([^\]]+)\]\(((?:https?:\/\/|\/(?!\/))[^)]+)\)$/);
-    return link ? <a key={index} href={link[2]}>{link[1]}</a> : part;
+    return link ? <a key={index} href={link[2]}>{boldBrand(link[1])}</a> : boldBrand(part);
   });
 }
 
@@ -3138,15 +3149,15 @@ function BodhanArticle({ post }) {
       <header className={`bodhan-hero${post.imageInBody ? ' article-guide-hero' : post.imageBanner ? ' article-banner-hero' : ''}`}>
         <div>
           <a className="bodhan-back" href="/blog/">← All articles</a>
-          <h1>{post.titleIcon && <img className="article-title-icon" src={post.titleIcon} alt="" aria-hidden="true" width="20" height="20" />}{post.title}</h1>
-          <p>{post.description}</p>
-          <div className="bodhan-byline">muesli · <time dateTime={post.date}>{formatBlogDate(post.date)}</time> · {post.readTime}{post.modifiedDate && <> · Updated <time dateTime={post.modifiedDate}>{formatBlogDate(post.modifiedDate)}</time></>}</div>
+          <h1>{post.titleIcon && <img className="article-title-icon" src={post.titleIcon} alt="" aria-hidden="true" width="20" height="20" />}{boldBrand(post.title)}</h1>
+          <p>{boldBrand(post.description)}</p>
+          <div className="bodhan-byline"><strong>muesli</strong> · <time dateTime={post.date}>{formatBlogDate(post.date)}</time> · {post.readTime}{post.modifiedDate && <> · Updated <time dateTime={post.modifiedDate}>{formatBlogDate(post.modifiedDate)}</time></>}</div>
         </div>
         {!post.imageInBody && <img src={post.image} alt={post.imageAlt} width={post.imageWidth} height={post.imageHeight} fetchPriority="high" />}
       </header>
       <div className="bodhan-body" ref={articleRef}>
         {post.blocks.map((block, index) => block.type === 'heading'
-          ? <h2 key={index}>{block.text}</h2>
+          ? <h2 key={index}>{boldBrand(block.text)}</h2>
           : block.type === 'quote'
             ? <blockquote key={index}>{block.text}</blockquote>
           : block.type === 'tweet'
@@ -3170,7 +3181,7 @@ function BodhanArticle({ post }) {
             : <p key={index}><ArticleInline text={block.text} /></p>)}
         <aside className="bodhan-related" aria-label="Related articles">
           <h2>{post.artSource ? "More on Bodhan" : "More guides"}</h2>
-          {articlePosts.filter(other => other.path !== post.path && (!post.artSource || other.artSource)).map(other => <a key={other.path} href={`${other.path}/`}>{other.title} →</a>)}
+          {articlePosts.filter(other => other.path !== post.path && (!post.artSource || other.artSource)).map(other => <a key={other.path} href={`${other.path}/`}>{boldBrand(other.title)} →</a>)}
         </aside>
         {post.artSource && <footer className="bodhan-art-credit">
           Cover: <cite>{post.artTitle}</cite>{post.artDate ? ` (${post.artDate})` : ''} by {post.artArtist || 'Raja Ravi Varma'}. <a href={post.artSource}>{post.artCollection || 'Wikimedia Commons'}</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">Public domain</a>.
@@ -3263,8 +3274,8 @@ function BlogPage() {
               <span className="blog-post-category">{featuredPost.category}</span>
               <span><time dateTime={featuredPost.date}>{formatBlogDate(featuredPost.date)}</time> <i>•</i> {featuredPost.readTime}</span>
             </div>
-            <h2><a href={`${featuredPost.path}/`}>{featuredPost.title}</a></h2>
-            <p>{featuredPost.excerpt}</p>
+            <h2><a href={`${featuredPost.path}/`}>{boldBrand(featuredPost.title)}</a></h2>
+            <p>{boldBrand(featuredPost.excerpt)}</p>
             <a className="blog-read-link" href={`${featuredPost.path}/`}>Read the field note <ArrowRight size={16} /></a>
           </div>
         </section>
@@ -3292,8 +3303,8 @@ function BlogPage() {
                     <span className="blog-post-category">{post.category}</span>
                     <span><time dateTime={post.date}>{formatBlogDate(post.date)}</time> <i>•</i> {post.readTime}</span>
                   </div>
-                  <h3><a href={`${post.path}/`}>{post.title}</a></h3>
-                  <p>{post.excerpt}</p>
+                  <h3><a href={`${post.path}/`}>{boldBrand(post.title)}</a></h3>
+                  <p>{boldBrand(post.excerpt)}</p>
                   <div className="blog-card-footer">
                     <div className="blog-card-tags">
                       {post.tags.slice(0, 2).map((tag) => <span key={tag}>{tag}</span>)}

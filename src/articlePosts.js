@@ -1,3 +1,4 @@
+import { autotypePost } from './autotypePost.js';
 import { audioFilePost } from './audioFilePost.js';
 import { medasrPost } from './medasrPost.js';
 import { modelsPost } from './modelsPost.js';
@@ -6,4 +7,4 @@ import { granolaImportPost } from './granolaImportPost.js';
 import { bodhanPosts } from './bodhanPosts.js';
 import { pluginPost } from './pluginPost.js';
 
-export const articlePosts = [audioFilePost, medasrPost, timeTurnerPost, modelsPost, granolaImportPost, pluginPost, ...bodhanPosts];
+export const articlePosts = [autotypePost, audioFilePost, medasrPost, timeTurnerPost, modelsPost, granolaImportPost, pluginPost, ...bodhanPosts];
