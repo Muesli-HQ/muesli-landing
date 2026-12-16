@@ -242,6 +242,7 @@ export const siteData = {
       ogImage: `https://muesli.works${post.image}`, ogImageAlt: post.imageAlt,
       ogImageWidth: post.imageWidth, ogImageHeight: post.imageHeight,
       animatedPreview: post.animatedPreview,
+      videoPreview: post.videoPreview,
       author: 'muesli', publishedTime: post.date, modifiedTime: post.modifiedDate || post.date,
       articleSection: post.category,
     }])),

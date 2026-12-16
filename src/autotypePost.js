@@ -8,6 +8,7 @@ export const autotypePost = {
   tags: ['Local AI', 'Privacy'],
   readTime: '2 min read',
   image: '/images/og/autotype.jpg',
+  videoPreview: { src: '/images/og/offline-autocomplete-mac.mp4', width: 1200, height: 630 },
   animatedPreview: {
     src: '/images/og/offline-autocomplete-mac.gif',
     alt: 'A Tab key in a lakeside garden, followed by a walkthrough of setting up muesli AutoType on Mac and accepting a suggestion in an email.',

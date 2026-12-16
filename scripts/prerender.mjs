@@ -70,7 +70,14 @@ function withHeadMeta(html, meta) {
   next = replaceMetaContent(next, ['name', 'twitter:description'], meta.ogDescription);
   next = replaceMetaContent(next, ['name', 'twitter:image'], meta.ogImage);
 
+  const video = meta.videoPreview;
+  const videoUrl = video && new URL(video.src, meta.canonical).href;
   const extraMeta = [
+    ['property', 'og:video', videoUrl],
+    ['property', 'og:video:secure_url', videoUrl],
+    ['property', 'og:video:type', video && 'video/mp4'],
+    ['property', 'og:video:width', video?.width],
+    ['property', 'og:video:height', video?.height],
     ['name', 'twitter:image:alt', meta.ogImageAlt],
     ['name', 'author', meta.author],
     ['property', 'article:published_time', meta.publishedTime],
