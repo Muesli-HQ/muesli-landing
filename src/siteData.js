@@ -241,6 +241,7 @@ export const siteData = {
       ogType: 'article', ogTitle: post.title, ogDescription: post.description,
       ogImage: `https://muesli.works${post.image}`, ogImageAlt: post.imageAlt,
       ogImageWidth: post.imageWidth, ogImageHeight: post.imageHeight,
+      animatedPreview: post.animatedPreview,
       author: 'muesli', publishedTime: post.date, modifiedTime: post.modifiedDate || post.date,
       articleSection: post.category,
     }])),

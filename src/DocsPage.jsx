@@ -4,7 +4,7 @@ import { docsPages, docsRoutes, docsMarkdown, cliTopics } from './docsContent.js
 import './docs.css';
 import iconUrl from '../docs/icon.png';
 
-function CodeBlock({ children }) {
+export function CodeBlock({ children }) {
   const [status, setStatus] = useState('Copy');
   async function copy() {
     try { await navigator.clipboard.writeText(children); setStatus('Copied'); }

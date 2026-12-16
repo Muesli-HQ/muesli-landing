@@ -44,7 +44,7 @@ import {
 } from 'lucide-react';
 import './styles.css';
 import './featureShowcase.css';
-import DocsPage, { AgentFeature } from './DocsPage.jsx';
+import DocsPage, { AgentFeature, CodeBlock } from './DocsPage.jsx';
 import { docsPages, docsRoutes } from './docsContent.js';
 import { searchGuides, searchGuideSources } from './searchGuides.js';
 import iconUrl from '../docs/icon.png';
@@ -3080,6 +3080,21 @@ function ArticleInline({ text }) {
   });
 }
 
+function AudioExample({ block }) {
+  return (
+    <figure className="article-audio">
+      <audio controls controlsList="nodownload" onContextMenu={event => event.preventDefault()}
+        preload="none" src={block.src} aria-label="Sample interview with two speakers" />
+      {block.transcript.map(line => (
+        <p key={line.time}>
+          <strong>{line.speaker} <span>{line.time}</span></strong>{' '}
+          {line.text}
+        </p>
+      ))}
+    </figure>
+  );
+}
+
 function BodhanArticle({ post }) {
   const articleRef = useRef(null);
   useEffect(() => {
@@ -3138,6 +3153,14 @@ function BodhanArticle({ post }) {
             ? <div className="article-tweet" key={block.url}><blockquote className="twitter-tweet" data-dnt="true" data-conversation="none" data-theme="light"><p>{block.text}</p><a href={block.url}>{block.author} · {block.date}</a></blockquote></div>
           : block.type === 'medicalDictationTutorial'
             ? <MedicalDictationTutorial key={index} />
+          : block.type === 'tutorial'
+            ? <figure className="article-guide-image" key={index}>
+                <img src={block.src} alt={block.alt} width="900" height="560" loading="lazy" />
+              </figure>
+          : block.type === 'audioExample'
+            ? <AudioExample key={index} block={block} />
+          : block.type === 'code'
+            ? <CodeBlock key={index}>{block.text}</CodeBlock>
           : block.type === 'image'
             ? <figure className="article-guide-image" key={index}><a href={block.src} target="_blank" rel="noreferrer" aria-label="Open the three-step export guide at full size"><img src={block.src} alt={block.alt} width={block.width} height={block.height} loading="lazy" /></a><figcaption>Granola’s official export. Select the image to view it at full size.</figcaption></figure>
           : block.type === 'orderedList'

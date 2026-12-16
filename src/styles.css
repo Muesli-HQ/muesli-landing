@@ -6286,6 +6286,24 @@ main.no-graphics .hero-summary {
 .bodhan-body h2 { font-size: clamp(1.75rem, 3vw, 2.2rem); line-height: 1.25; margin: 48px 0 20px; }
 .bodhan-body a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .bodhan-body a:hover { color: var(--fern); }
+.bodhan-body .docs-code {
+  --docs-line: var(--line);
+  --docs-text: var(--ink);
+  --docs-code: #fffcf1;
+  --docs-muted: var(--fern);
+}
+.bodhan-body .docs-code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.article-audio {
+  margin: 28px 0;
+  padding: clamp(16px, 4vw, 28px);
+  background: #fffcf1;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.article-audio audio { display: block; width: 100%; margin: 0 0 24px; }
+.article-audio strong { display: block; color: #12365b; }
+.article-audio span { margin-left: 8px; color: var(--muted); font-size: .85em; font-variant-numeric: tabular-nums; }
+.article-audio p:last-child { margin-bottom: 0; }
 .bodhan-related { margin-top: 48px; border-top: 1px solid rgba(8,14,22,.15); }
 .bodhan-related a { display: block; margin: 16px 0; line-height: 1.6; }
 .bodhan-art-credit { margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(8,14,22,.12); font-size: 0.75rem; line-height: 1.7; color: var(--muted); }

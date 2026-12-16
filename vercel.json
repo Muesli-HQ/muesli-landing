@@ -56,6 +56,10 @@
   ],
   "rewrites": [
     {
+      "source": "/blog/transcribe-audio-file-mac",
+      "destination": "/blog/transcribe-audio-file-mac/index.html"
+    },
+    {
       "source": "/blog/medical-dictation-mac-medasr",
       "destination": "/blog/medical-dictation-mac-medasr/index.html"
     },

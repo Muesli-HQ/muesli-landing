@@ -53,6 +53,19 @@ function withHeadMeta(html, meta) {
   next = replaceMetaContent(next, ['property', 'og:image:type'], imageType);
   next = replaceMetaContent(next, ['property', 'og:image:secure_url'], meta.ogImage);
   next = replaceMetaContent(next, ['property', 'og:image:alt'], meta.ogImageAlt);
+  // The animation matches the cover dimensions. Keep the still as a second OG image and for X.
+  if (meta.animatedPreview) {
+    const url = new URL(meta.animatedPreview.src, meta.canonical).href;
+    const animation = [
+      ['og:image', url],
+      ['og:image:secure_url', url],
+      ['og:image:type', 'image/gif'],
+      ['og:image:alt', meta.animatedPreview.alt],
+      ['og:image:width', meta.ogImageWidth],
+      ['og:image:height', meta.ogImageHeight],
+    ].map(([key, value]) => `<meta property="${key}" content="${escapeHtmlAttribute(value)}" />`).join('\n    ');
+    next = next.replace('<meta property="og:image"', match => `${animation}\n    ${match}`);
+  }
   next = replaceMetaContent(next, ['name', 'twitter:title'], meta.ogTitle);
   next = replaceMetaContent(next, ['name', 'twitter:description'], meta.ogDescription);
   next = replaceMetaContent(next, ['name', 'twitter:image'], meta.ogImage);
