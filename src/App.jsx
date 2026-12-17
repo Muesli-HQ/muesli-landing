@@ -73,7 +73,6 @@ import solarpunkWisprFlowAlternativeUrl from './assets/solarpunk-wispr-flow-alte
 import solarpunkOtterAiAlternativeUrl from './assets/solarpunk-otter-ai-alternative.webp';
 import solarpunkFirefliesAiAlternativeUrl from './assets/solarpunk-fireflies-ai-alternative.webp';
 import solarpunkMedicalDictationMacUrl from './assets/solarpunk-medical-dictation-mac.png';
-import solarpunkLawyersDictationMacUrl from './assets/solarpunk-lawyers-dictation-mac.webp';
 import asrArchitecturesHeaderUrl from './assets/asr-architectures-header.webp';
 import nvidiaParakeetSpeechToTextHeaderUrl from './assets/nvidia-parakeet-speech-to-text-header.webp';
 import whisperSpeechToTextHeaderUrl from './assets/whisper-speech-to-text-header.webp';
@@ -4318,7 +4317,7 @@ const searchGuideImages = {
   wispr: impressionistWhisperUrl,
   offline: solarpunkOfflineDictationUrl,
   parakeet: nvidiaParakeetSpeechToTextHeaderUrl,
-  lawyers: solarpunkLawyersDictationMacUrl,
+  lawyers: solarpunkDictationUrl,
 };
 
 function SearchGuidePage({ route }) {

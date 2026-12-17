@@ -321,7 +321,7 @@ export const searchGuides = {
     description: 'muesli is free open-source legal dictation software for Apple Silicon Macs. Dictate file notes, letters and client calls locally, with no meeting bot and no cloud speech-to-text by default.',
     headline: 'Legal dictation for Mac, without sending privileged words to the cloud.',
     label: 'muesli for lawyers', image: 'lawyers',
-    imageAlt: 'Solarpunk greenhouse law office with a laptop, legal books, plants and morning light',
+    imageAlt: 'Solarpunk greenhouse workspace with a laptop, plants and morning light',
     reviewed: '2026-12-18',
     intro: 'muesli is free, open-source legal dictation software for Apple Silicon Macs. Hold a hotkey and dictate file notes, letters, attendance notes and drafts into Word, email or your practice system, with speech recognition on your Mac by default and no bot joining client calls.',
     note: 'Written by the muesli team. Local processing does not make a firm compliant by itself. Firms should review device security, backups, retention and optional cloud settings under their own confidentiality policies.',
