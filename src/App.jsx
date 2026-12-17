@@ -73,6 +73,7 @@ import solarpunkWisprFlowAlternativeUrl from './assets/solarpunk-wispr-flow-alte
 import solarpunkOtterAiAlternativeUrl from './assets/solarpunk-otter-ai-alternative.webp';
 import solarpunkFirefliesAiAlternativeUrl from './assets/solarpunk-fireflies-ai-alternative.webp';
 import solarpunkMedicalDictationMacUrl from './assets/solarpunk-medical-dictation-mac.png';
+import solarpunkLawyersDictationMacUrl from './assets/solarpunk-lawyers-dictation-mac.webp';
 import asrArchitecturesHeaderUrl from './assets/asr-architectures-header.webp';
 import nvidiaParakeetSpeechToTextHeaderUrl from './assets/nvidia-parakeet-speech-to-text-header.webp';
 import whisperSpeechToTextHeaderUrl from './assets/whisper-speech-to-text-header.webp';
@@ -2203,7 +2204,7 @@ const legalPages = {
   },
 };
 
-export const prerenderRoutes = [...featureRoutes, ...articlePosts.map(post => post.path), ...docsRoutes, '/', '/brand', '/ios', '/help/ios', '/privacy', '/terms', '/blog', '/on-device-dictation', '/mac-dictation-app', '/best-dictation-apps-mac', '/best-offline-dictation-apps-mac', '/offline-dictation-mac', '/apple-neural-engine-speech-to-text-mac', '/local-speech-to-text-glossary', '/asr-architectures', '/nvidia-parakeet-speech-to-text', '/whisper-speech-to-text', '/medical-dictation-mac', '/local-meeting-transcription-mac', '/bot-free-meeting-notes', '/apple-dictation-alternative', '/granola-alternative', '/granola-vs-muesli', '/littlebird-alternative', '/coast-local-alternative', '/screenpipe-alternative', '/superwhisper-alternative', '/wispr-flow-alternative', '/otter-ai-alternative', '/fireflies-ai-alternative', '/meeting-notes', '/local-first-ai', '/help', '/changelog'];
+export const prerenderRoutes = [...featureRoutes, ...articlePosts.map(post => post.path), ...docsRoutes, '/', '/brand', '/ios', '/help/ios', '/privacy', '/terms', '/blog', '/on-device-dictation', '/mac-dictation-app', '/best-dictation-apps-mac', '/best-offline-dictation-apps-mac', '/offline-dictation-mac', '/apple-neural-engine-speech-to-text-mac', '/local-speech-to-text-glossary', '/asr-architectures', '/nvidia-parakeet-speech-to-text', '/whisper-speech-to-text', '/medical-dictation-mac', '/for-lawyers', '/local-meeting-transcription-mac', '/bot-free-meeting-notes', '/apple-dictation-alternative', '/granola-alternative', '/granola-vs-muesli', '/littlebird-alternative', '/coast-local-alternative', '/screenpipe-alternative', '/superwhisper-alternative', '/wispr-flow-alternative', '/otter-ai-alternative', '/fireflies-ai-alternative', '/meeting-notes', '/local-first-ai', '/help', '/changelog'];
 
 export const routeMeta = siteData.routes;
 
@@ -4317,6 +4318,7 @@ const searchGuideImages = {
   wispr: impressionistWhisperUrl,
   offline: solarpunkOfflineDictationUrl,
   parakeet: nvidiaParakeetSpeechToTextHeaderUrl,
+  lawyers: solarpunkLawyersDictationMacUrl,
 };
 
 function SearchGuidePage({ route }) {

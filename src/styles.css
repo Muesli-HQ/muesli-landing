@@ -1372,11 +1372,15 @@ h3 {
 
 .seo-article-hero h1 {
   max-width: 860px;
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  letter-spacing: var(--font-display-tracking);
   font-size: clamp(1.45rem, 2.9vw, 2.8rem);
   line-height: 1.08;
 }
 
 .seo-article-hero p {
+  font-family: var(--font-sans);
   max-width: 860px;
   margin: 0;
   color: var(--muted);

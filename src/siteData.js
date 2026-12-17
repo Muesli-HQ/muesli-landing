@@ -160,6 +160,12 @@ export const siteData = {
       description: 'Set up MedASR for English medical dictation and MedGemma for local transcript cleanup on Apple Silicon.',
     },
     {
+      title: searchGuides['/for-lawyers'].label,
+      path: '/for-lawyers',
+      url: 'https://muesli.works/for-lawyers',
+      description: searchGuides['/for-lawyers'].description,
+    },
+    {
       title: searchGuides['/local-meeting-transcription-mac'].label,
       path: '/local-meeting-transcription-mac',
       url: 'https://muesli.works/local-meeting-transcription-mac',
@@ -338,6 +344,11 @@ export const siteData = {
       title: 'Medical dictation for Mac and healthcare transcription · muesli',
       canonical: 'https://muesli.works/medical-dictation-mac',
       description: 'Dictate English medical notes on your Mac with MedASR and clean up the draft locally with MedGemma 2 E4B. Compare this workflow with clinical scribes.',
+    },
+    '/for-lawyers': {
+      title: searchGuides['/for-lawyers'].title,
+      canonical: 'https://muesli.works/for-lawyers',
+      description: searchGuides['/for-lawyers'].description,
     },
     '/local-meeting-transcription-mac': {
       title: searchGuides['/local-meeting-transcription-mac'].title,
