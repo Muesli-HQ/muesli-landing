@@ -1,13 +1,6 @@
 // Editorial content for existing search landing pages. Keep metadata, visible
 // answers, and generated discovery files on the same source of truth.
-const release = 'https://github.com/Muesli-HQ/muesli/releases/tag/v0.8.3';
-const readme = 'https://github.com/Muesli-HQ/muesli/blob/v0.8.3/README.md';
-const exporter = 'https://github.com/Muesli-HQ/muesli/blob/v0.8.3/native/MuesliNative/Sources/MuesliNativeApp/MeetingExporter.swift';
 const sources = {
-  muesli: ['muesli 0.8.3: installation, models and features', readme],
-  release: ['muesli 0.8.3 release', release],
-  license: ['muesli MIT license', 'https://github.com/Muesli-HQ/muesli/blob/v0.8.3/LICENSE'],
-  export: ['muesli PDF and Markdown export implementation', exporter],
   granolaPlans: ['Granola plans and pricing', 'https://www.granola.ai/pricing'],
   granolaCapture: ['Granola transcription and transcript access', 'https://docs.granola.ai/help-center/taking-notes/transcription'],
   granolaSecurity: ['Granola data storage and security', 'https://www.granola.ai/security'],
@@ -35,7 +28,7 @@ export const searchGuides = {
     imageAlt: 'Dutch Golden Age-inspired painting of two people talking beside books and a writing desk',
     reviewed,
     intro: 'muesli transcribes meetings on your Mac and saves the transcript locally. Use it for microphone and system-audio capture, speaker labels, and PDF or Markdown exports. The app is free and MIT-licensed. AI summaries are optional.',
-    note: 'Written by the muesli team. muesli details refer to version 0.8.3; competitor documentation and USD prices were checked on September 9, 2026.',
+    note: 'We checked Granola’s features and US pricing on September 9, 2026.',
     sections: [
       {
         id: 'comparison', title: 'How do muesli and Granola compare?',
@@ -50,12 +43,12 @@ export const searchGuides = {
             ['Cost', 'Free app with no muesli transcription subscription. Optional external AI providers may charge.', 'Basic: $0 with limited history. Business: $14 per user/month with unlimited notes and history.'],
           ],
         },
-        sources: ['muesli', 'export', 'granolaCapture', 'granolaSecurity', 'granolaPlans'],
+        sources: ['granolaCapture', 'granolaSecurity', 'granolaPlans'],
       },
       {
         id: 'fit', title: 'When does muesli fit your workflow?',
         paragraphs: ['Choose muesli if you want to transcribe meetings on Apple Silicon, keep a local record, and work with ordinary files. You can inspect the source, use dictation in the same app, and choose a summary provider separately.', 'Granola is worth keeping if your team relies on shared folders, hosted meeting search, or its integrations. Those collaboration features may matter more to your workflow than where transcription runs.'],
-        sources: ['license', 'granolaPlans'],
+        sources: ['granolaPlans'],
       },
       {
         id: 'try-it', title: 'Try muesli on your next meeting',
@@ -65,12 +58,11 @@ export const searchGuides = {
           ['Check both sides of the call', 'Allow microphone and system-audio access. Start Meeting Recording from the menu bar and make a short test with another participant. Confirm that both voices appear in the transcript.'],
           ['Review and export', 'Stop the recording and open the meeting. Review the Transcript tab, then choose Export Transcript or Export Full Meeting. Select Markdown or PDF in the save dialog.'],
         ],
-        sources: ['muesli', 'export'],
       },
       {
         id: 'summaries', title: 'Can I keep the summary local too?',
         paragraphs: ['Yes, if you configure Ollama with a model running on your Mac. You can also keep the transcript without generating a summary. OpenAI, OpenRouter, and ChatGPT summaries send transcript text to the selected service and require a connection.', 'Local transcription and bot-free capture are separate properties. Granola also captures without a bot. Tell the people in the meeting that you are recording or transcribing.'],
-        sources: ['muesli', 'granolaCapture'],
+        sources: ['granolaCapture'],
       },
     ],
     faqs: [
@@ -91,7 +83,7 @@ export const searchGuides = {
     imageAlt: 'Painting of a quiet workspace for recording and reviewing a conversation',
     reviewed,
     intro: 'muesli captures your microphone and the audio playing through your Mac, then runs speech recognition on-device. It works with calls in Zoom, Google Meet, and Teams without adding a meeting bot. You can review the transcript and export it after the call.',
-    note: 'Setup and export instructions checked against muesli 0.8.3 source and release documentation. Permission names can vary with macOS and the capture method.',
+    note: 'The permission names you see depend on your macOS version and how you capture audio.',
     sections: [
       {
         id: 'setup', title: 'How to record and transcribe a meeting',
@@ -102,7 +94,6 @@ export const searchGuides = {
           ['Check the transcript', 'Choose Stop Meeting Recording and open the saved meeting. Check that your speech and the remote voice were captured before relying on the setup for a longer call.'],
           ['Review, summarize, or export', 'Review names, numbers, and speaker labels. Generate notes with your configured provider if needed, then export the transcript or notes.'],
         ],
-        sources: ['muesli', 'release'],
       },
       {
         id: 'permissions', title: 'Which macOS permissions do I need?',
@@ -110,12 +101,11 @@ export const searchGuides = {
           columns: ['Permission', 'Purpose', 'If something is missing'],
           rows: [
             ['Microphone', 'Captures your side of the conversation.', 'Check the selected input and Microphone access in System Settings > Privacy & Security.'],
-            ['System audio', 'Captures speech from the call. muesli 0.8.3 uses a CoreAudio tap with a ScreenCaptureKit fallback.', 'Check the recording permission requested by your macOS version. A fallback may require Screen & System Audio Recording or Screen Recording access.'],
+            ['System audio', 'Captures the other people on the call.', 'In System Settings > Privacy & Security, check the recording permission macOS requested. Look for Screen & System Audio Recording or Screen Recording.'],
             ['Accessibility and Input Monitoring', 'Used for dictation paste and global hotkeys.', 'If dictation fails after setup, check both permissions and quit and reopen muesli from Applications.'],
             ['Calendar, optional', 'Shows upcoming events and meeting links.', 'You can start a recording manually without connecting a calendar.'],
           ],
         },
-        sources: ['muesli'],
       },
       {
         id: 'troubleshooting', title: 'What should I check when a voice is missing?',
@@ -125,12 +115,10 @@ export const searchGuides = {
         id: 'export', title: 'Export a transcript as Markdown or PDF',
         paragraphs: ['Open a saved meeting and select the Transcript tab. Choose Export Transcript from the export menu. For notes and transcript together, choose Export Full Meeting. The save dialog lets you choose Markdown or PDF.', 'Markdown exports include a title, date, duration, word count, and the selected content. The example below uses fictional dialogue to show the file structure. It is not a recording or an accuracy test.'],
         example: {label: 'Illustrative Markdown transcript', text: transcriptExample, href: '/examples/meeting-transcript.md'},
-        sources: ['export'],
       },
       {
         id: 'offline', title: 'What works offline?',
         paragraphs: ['With the required models downloaded, local capture, transcription, transcript review, and file export can run without a transcription service. An online call still needs its own connection.', 'For local summaries, configure Ollama on your Mac and download its model in advance. Optional OpenAI, OpenRouter, and ChatGPT summaries need a connection and receive transcript text. Calendar sync and optional iCloud text sync also use the network.'],
-        sources: ['muesli'],
       },
     ],
     faqs: [
@@ -165,7 +153,7 @@ export const searchGuides = {
             ['Apple Dictation', 'Built into macOS. Keyboard settings show whether your language and setup process general dictation on-device.', 'Included with macOS.'],
           ],
         },
-        sources: ['muesli', 'license', 'flow', 'flowPlans', 'superwhisper', 'superwhisperPlans', 'voiceink', 'voiceinkPlans', 'apple'],
+        sources: ['flow', 'flowPlans', 'superwhisper', 'superwhisperPlans', 'voiceink', 'voiceinkPlans', 'apple'],
       },
       {
         id: 'switch', title: 'How to try muesli alongside Wispr Flow',
@@ -175,12 +163,11 @@ export const searchGuides = {
           ['Try the apps you write in', 'Place the cursor in Notes, your mail app, or a browser text field. Hold the muesli hotkey, speak a short message, and release it. Check the pasted text.'],
           ['Compare your own vocabulary', 'Try names, technical terms, punctuation, and a longer paragraph. Add recurring terms to the personal dictionary. Check whether you need an optional cleanup model for the formatting you want.'],
         ],
-        sources: ['muesli'],
       },
       {
         id: 'offline', title: 'Is there an offline Wispr Flow alternative?',
         paragraphs: ['Yes. muesli can use downloaded local speech models; Superwhisper and VoiceInk also offer local models. Wispr states that Flow needs an internet connection for transcription.', 'Check the whole workflow before going offline. A local speech model can produce text while a cloud cleanup feature still waits for a network. In muesli, use local cleanup or disable it, then test dictation with Wi-Fi and any wired connection disconnected.'],
-        sources: ['flow', 'superwhisper', 'voiceink', 'muesli'],
+        sources: ['flow', 'superwhisper', 'voiceink'],
       },
       {
         id: 'fit', title: 'When should you stay with Wispr Flow?',
@@ -219,12 +206,12 @@ export const searchGuides = {
             ['Wispr Flow', 'No. Its documentation requires internet for voice transcription.', 'Included here to distinguish it from apps offering offline recognition.'],
           ],
         },
-        sources: ['muesli', 'superwhisper', 'superwhisperPlans', 'voiceink', 'voiceinkPlans', 'apple', 'flow'],
+        sources: ['superwhisper', 'superwhisperPlans', 'voiceink', 'voiceinkPlans', 'apple', 'flow'],
       },
       {
         id: 'choose', title: 'How to choose an offline setup',
         paragraphs: ['Start with Apple Dictation if you want to try the built-in option. Choose muesli if you want a free app with model selection, a personal dictionary, and local meeting transcription. Compare Superwhisper’s modes or VoiceInk’s local and hosted provider controls if those fit your writing workflow.', 'Keep language support in view. muesli’s Parakeet v3 supports 25 languages; Parakeet v2 is English-only. Whisper offers other language and model-size choices. Check the specific model card before downloading.'],
-        sources: ['apple', 'muesli', 'superwhisperPlans', 'voiceink', 'parakeet'],
+        sources: ['apple', 'superwhisperPlans', 'voiceink', 'parakeet'],
       },
       {
         id: 'test', title: 'Run a five-minute offline check',
@@ -244,7 +231,6 @@ export const searchGuides = {
       {
         id: 'network', title: 'What still needs a connection?',
         paragraphs: ['Model downloads and app updates need internet. In muesli, cloud summaries, calendar sync, and optional iCloud text sync use the network too. You can keep these separate from local dictation.', 'A successful offline test checks whether your chosen workflow works without a connection. It does not establish what the app sends when you reconnect. Read the provider and sync settings for the features you enable.'],
-        sources: ['muesli'],
       },
     ],
     faqs: [
@@ -265,20 +251,20 @@ export const searchGuides = {
     imageAlt: 'Green and charcoal illustration of speech flowing through an on-device recognition model',
     reviewed,
     intro: 'Parakeet is NVIDIA’s speech-recognition model family. muesli uses CoreML versions through FluidAudio to run dictation on Apple Silicon. Install the app, download a model, and use a hotkey to paste transcribed speech at the cursor. No terminal setup or NVIDIA GPU is needed for this Mac workflow.',
-    note: 'Model details checked against NVIDIA’s model card and muesli 0.8.3 documentation on September 9, 2026. No new latency or accuracy benchmark was run for this guide.',
+    note: 'We used NVIDIA’s model card for language support. The timing test below uses your own Mac and microphone.',
     sections: [
       {
         id: 'models', title: 'Should I choose Parakeet v3 or v2?',
         table: {
           columns: ['Model', 'Languages', 'Use in muesli'],
           rows: [
-            ['Parakeet TDT v3', '25 languages, including English; automatic language detection.', 'The recommended starting model in muesli 0.8.3. Its app download is approximately 450 MB.'],
+            ['Parakeet TDT v3', '25 languages, including English; automatic language detection.', 'Start here if you dictate in more than one supported language. The download is about 450 MB.'],
             ['Parakeet TDT v2', 'English only.', 'An alternative to compare with v3 on your own English recordings. App download is approximately 450 MB.'],
             ['Whisper', 'Language support depends on the selected variant.', 'Compare when you need another language or get recurring recognition errors with Parakeet.'],
           ],
         },
         paragraphs: ['The v3 model card lists Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish, and Ukrainian.', 'NVIDIA’s model files and the CoreML files distributed for a Mac runtime are different packages. Use muesli’s model manager for this workflow.'],
-        sources: ['parakeet', 'muesli'],
+        sources: ['parakeet'],
       },
       {
         id: 'setup', title: 'Set up Parakeet dictation in muesli',
@@ -290,7 +276,6 @@ export const searchGuides = {
           ['Add the vocabulary you use', 'Use the personal dictionary for recurring names and terms. If mistakes persist, try another local model with the same sample.'],
         ],
         example: {label: 'Optional Homebrew installation', text: 'brew install --cask muesli'},
-        sources: ['muesli'],
       },
       {
         id: 'architecture', title: 'What does TDT mean?',
