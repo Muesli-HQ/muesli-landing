@@ -316,6 +316,31 @@ export const searchGuides = {
     cta: 'Try Parakeet with your own words.',
     ctaBody: 'Download muesli, install Parakeet v3, and dictate into your next document.',
   },
+  '/for-lawyers': {
+    title: 'Legal Dictation Software for Mac: Private and Offline | muesli',
+    description: 'muesli is free open-source legal dictation software for Apple Silicon Macs. Dictate file notes, letters and client calls locally, with no meeting bot and no cloud speech-to-text by default.',
+    headline: 'Legal dictation for Mac, without sending privileged words to the cloud.',
+    label: 'muesli for lawyers', image: 'lawyers',
+    imageAlt: 'Solarpunk greenhouse workspace with a laptop, plants and morning light',
+    reviewed: '2026-12-18',
+    intro: 'muesli is free, open-source legal dictation software for Apple Silicon Macs. Hold a hotkey and dictate file notes, letters, attendance notes and drafts into Word, email or your practice system, with speech recognition on your Mac by default and no bot joining client calls.',
+    note: 'Written by the muesli team. Local processing does not make a firm compliant by itself. Firms should review device security, backups, retention and optional cloud settings under their own confidentiality policies.',
+    sections: [
+      { id:'workflows', title:'What can lawyers dictate with muesli?', paragraphs:['Dictate the file note while the call is fresh, draft long correspondence at speaking speed, and capture client meetings from microphone and system audio with speaker labels. The text pastes into the app you are already using.'], sources:['muesli'] },
+      { id:'privacy', title:'Why does local dictation matter for legal work?', table:{columns:['Question','Cloud dictation','muesli local mode'],rows:[['Where does audio go?','Vendor servers','Your Mac'],['Who joins the call?','Often a bot or vendor service','No bot'],['Can IT inspect it?','Vendor trust centre','Open-source code'],['Works on a flight?','Usually no','Yes, after model download']]}, paragraphs:['In local mode, audio is not sent to a hosted speech-to-text service. Optional hosted dictation, cleanup and summaries are separate settings and should stay off for privileged work unless your firm approves that provider.'], sources:['muesli','license'] },
+      { id:'vocabulary', title:'How does muesli handle names, citations and boilerplate?', paragraphs:['Add client names, matter codes, Latin phrases and citation terms to your personal dictionary. Use spoken shortcuts for standard clauses, addresses, disclaimers and signature blocks. Test the exact names and citations you use every week before relying on any dictation tool.'], sources:['muesli'] },
+      { id:'try-it', title:'Try the offline legal dictation test', steps:[['Install muesli',`${requirements} Download the app and a local speech model.`],['Turn Wi-Fi off','Disconnect Wi-Fi and any wired connection after setup.'],['Dictate a fictional file note','Open a draft, hold your hotkey, dictate a short attendance note, then review names, dates and numbers.'],['Check your settings','Confirm hosted dictation, cleanup, summaries and sync match your firm policy before using real client material.']], sources:['muesli'] },
+    ],
+    faqs:[
+      ['What is the best Dragon Legal alternative for Mac?','Nuance has not shipped a native Dragon for Mac since 2018. For solo lawyers and small firms on Apple Silicon, muesli offers free local dictation and meeting transcription, while Dragon Legal remains a Windows option.'],
+      ['Does muesli send privileged audio to the cloud?','Local dictation processes audio on your Mac. Hosted dictation, cleanup and summaries are optional and should stay off for privileged work unless your firm approves that provider.'],
+      ['Does muesli work in Word and Outlook?','Yes. muesli pastes dictated text into the active Mac text field, including documents, email, browsers and practice-management systems that accept keyboard input.'],
+      ['Is muesli free for lawyers?','Yes. muesli is free and open source under the MIT license. Optional external AI providers may charge separately if you choose them.'],
+    ],
+    related:[['On-device dictation for Mac','/on-device-dictation'],['Offline dictation apps for Mac','/best-offline-dictation-apps-mac'],['Local meeting transcription setup','/local-meeting-transcription-mac']],
+    cta:'Dictate the next file note locally.', ctaBody:'Download muesli, install a local model, and run the offline file-note test.',
+  },
+
 };
 
 export { sources as searchGuideSources };
