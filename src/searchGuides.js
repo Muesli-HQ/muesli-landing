@@ -301,6 +301,67 @@ export const searchGuides = {
     cta: 'Try Parakeet with your own words.',
     ctaBody: 'Download muesli, install Parakeet v3, and dictate into your next document.',
   },
+  '/for-therapists': {
+    title: 'Dictation for therapists on Mac | muesli',
+    description: 'Dictate progress notes on your Mac after the client leaves. See how to use muesli offline, keep drafts out of dictation history and reuse SOAP or DAP headings.',
+    headline: 'Dictate your progress notes without recording the session.',
+    label: 'muesli for therapists',
+    image: 'therapists',
+    imageAlt: 'A therapist dictating a note at her Mac after a session, with an empty armchair by the window.',
+    reviewed: '2026-12-18',
+    intro: 'It’s 3:55. You’ve got five minutes before your next appointment. You know exactly what you want to write. Open your progress note, hold your muesli hotkey and say it. Release the key and your words land right where you left the cursor.',
+    sections: [
+      {
+        id: 'after-the-session',
+        title: 'What does that sound like?',
+        paragraphs: [
+          'Say you’re filling in the Plan field of a SOAP note. You might dictate, “Client will try a shorter walk before work. We’ll check in next Tuesday.”',
+          'That’s the entire recording. You start dictating after the client leaves. We don’t need an hour of your client’s audio to type two sentences.',
+        ],
+        tutorial: {
+          src: '/tour/therapy-dictation.gif',
+          still: '/tour/therapy-dictation.png',
+          alt: 'Fictional example. Turn on Privacy in Timeline, click in the Plan field, hold your hotkey to dictate, then release and review the text.',
+        },
+      },
+      {
+        id: 'setup',
+        title: 'Set up offline dictation on your Mac',
+        steps: [
+          ['Download a speech model', 'Install muesli on an Apple Silicon Mac with macOS 14.2 or later. Open Models → Dictation and download a local model such as Parakeet v3.'],
+          ['Choose what stays on your Mac', 'For offline use, turn off AI transcript cleanup or select a local cleanup model. Leave iCloud sync off. In Timeline, turn on Privacy to keep new dictations out of history.'],
+          ['Try a fictional note', 'Turn off Wi-Fi and open a blank local document. Hold your dictation hotkey, speak the two sentences above and release. Check the text, especially the day of the week.'],
+        ],
+      },
+      {
+        id: 'shortcuts',
+        title: 'How often do you type the same four headings?',
+        paragraphs: [
+          'If you start each note from a blank page, open **Vocabulary → Shortcuts** in muesli. Set “soap headings” as the spoken phrase and enter Subjective, Objective, Assessment and Plan on separate lines. Save it. Now say “soap headings” to insert all four.',
+          'Prefer DAP notes? Make a second shortcut for Data, Assessment and Plan. If your chart already has those fields, skip the shortcut and dictate into each one.',
+          'For terms you keep correcting, add the spelling you want under **Vocabulary → Words**. Try it with “psychoeducation” or “EMDR”.',
+        ],
+      },
+      {
+        id: 'privacy',
+        title: 'Where does the note go?',
+        paragraphs: [
+          'With a local speech model, muesli turns your voice into text on your Mac. The app you dictate into decides where the finished note is stored and synced.',
+          'The **Privacy** switch in Timeline controls history. It leaves existing entries alone. It also leaves any cloud providers you’ve selected in place. Check your [privacy settings](/privacy) and your practice’s requirements before using client information.',
+        ],
+      },
+    ],
+    faqs: [
+      ['Does muesli need to join a telehealth call?', 'No. End the call first, then dictate your own recap. Leave meeting recording off.'],
+      ['Can I dictate into my electronic health record?', 'Try a fictional entry in a test chart. Click in an editable field and dictate a sentence. Some systems restrict pasting, so check that the text lands in the right field before you use it for a real note.'],
+      ['Can I dictate without an internet connection?', 'Yes. Download a local speech model first and use local cleanup or switch cleanup off. Your charting system may still need a connection.'],
+      ['Can I recover a draft with Privacy on?', 'Once you finish a private dictation, you can’t retrieve it from muesli history. Review and save the draft in your notes app before closing it.'],
+      ['How much does dictation cost?', 'Local dictation in muesli is free and open source. You can use it without a subscription.'],
+    ],
+    related: [['Offline dictation on Mac', '/offline-dictation-mac'], ['Medical dictation with MedASR', '/medical-dictation-mac'], ['Dictation setup and permissions', '/help']],
+    cta: 'Try it with a two-sentence note.',
+    ctaBody: 'Open a blank document and give the example above a shot.',
+  },
   '/for-lawyers': {
     title: 'Legal Dictation Software for Mac: Private and Offline | muesli',
     description: 'muesli is free open-source legal dictation software for Apple Silicon Macs. Dictate file notes, letters and client calls locally, with no meeting bot and no cloud speech-to-text by default.',

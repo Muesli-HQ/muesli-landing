@@ -256,6 +256,10 @@
       "destination": "/whisper-speech-to-text/index.html"
     },
     {
+      "source": "/for-therapists",
+      "destination": "/for-therapists/index.html"
+    },
+    {
       "source": "/medical-dictation-mac",
       "destination": "/medical-dictation-mac/index.html"
     },

@@ -160,6 +160,12 @@ export const siteData = {
       description: 'Set up MedASR for English medical dictation and MedGemma for local transcript cleanup on Apple Silicon.',
     },
     {
+      title: searchGuides['/for-therapists'].label,
+      path: '/for-therapists',
+      url: 'https://muesli.works/for-therapists',
+      description: searchGuides['/for-therapists'].description,
+    },
+    {
       title: searchGuides['/for-lawyers'].label,
       path: '/for-lawyers',
       url: 'https://muesli.works/for-lawyers',
@@ -344,6 +350,14 @@ export const siteData = {
       title: 'Medical dictation for Mac and healthcare transcription · muesli',
       canonical: 'https://muesli.works/medical-dictation-mac',
       description: 'Dictate English medical notes on your Mac with MedASR and clean up the draft locally with MedGemma 2 E4B. Compare this workflow with clinical scribes.',
+    },
+    '/for-therapists': {
+      title: searchGuides['/for-therapists'].title,
+      canonical: 'https://muesli.works/for-therapists',
+      description: searchGuides['/for-therapists'].description,
+      ogType: 'article',
+      ogImage: 'https://muesli.works/images/og/therapy-dictation-mac.jpg',
+      ogImageAlt: 'muesli. Dictation for therapists. No session recording needed. A therapist speaking into her Mac in an empty office.',
     },
     '/for-lawyers': {
       title: searchGuides['/for-lawyers'].title,

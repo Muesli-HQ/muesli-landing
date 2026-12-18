@@ -1618,6 +1618,8 @@ h3 {
 .guide-sources a,
 .guide-example a { color: var(--fern); }
 .search-guide-page .seo-article-section { scroll-margin-top: 100px; }
+.guide-tutorial { display: block; width: 100%; max-width: 860px; min-width: 0; }
+.guide-tutorial img { display: block; width: 100%; height: auto; border-radius: 10px; }
 
 .guide-table-scroll {
   min-width: 0;

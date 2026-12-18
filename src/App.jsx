@@ -60,6 +60,7 @@ import presidioHeroBgUrl from './assets/presidio-laptop-hero-bg.png';
 import solarpunkBgUrl from './assets/solarpunk-speech-workspace.png';
 import solarpunkDictationUrl from './assets/solarpunk-greenhouse-dictation.png';
 import legalDictationUrl from './assets/solarpunk-legal-dictation.webp';
+import therapistOfficeUrl from './assets/therapist-office.webp';
 import solarpunkMeetingNotesUrl from './assets/solarpunk-meeting-notes.png';
 import solarpunkLocalFirstUrl from './assets/solarpunk-local-first.png';
 import solarpunkParkSpeechLawnUrl from './assets/solarpunk-park-speech-lawn.png';
@@ -1357,6 +1358,14 @@ const alternativePageConfigs = {
 
 const recentPosts = [
   {
+    path: '/for-therapists',
+    title: searchGuides['/for-therapists'].headline,
+    excerpt: searchGuides['/for-therapists'].description,
+    category: 'Healthcare', tags: ['Healthcare', 'Dictation', 'Privacy'],
+    date: searchGuides['/for-therapists'].reviewed, readTime: '2 min read',
+    image: therapistOfficeUrl, imageAlt: searchGuides['/for-therapists'].imageAlt,
+  },
+  {
     path: '/for-lawyers',
     title: searchGuides['/for-lawyers'].headline,
     excerpt: 'Dictate file notes, draft letters and transcribe client calls on your Mac. See how to test muesli offline before switching from Dragon Legal Anywhere.',
@@ -2212,7 +2221,7 @@ const legalPages = {
   },
 };
 
-export const prerenderRoutes = [...featureRoutes, ...articlePosts.map(post => post.path), ...docsRoutes, '/', '/brand', '/ios', '/help/ios', '/privacy', '/terms', '/blog', '/on-device-dictation', '/mac-dictation-app', '/best-dictation-apps-mac', '/best-offline-dictation-apps-mac', '/offline-dictation-mac', '/apple-neural-engine-speech-to-text-mac', '/local-speech-to-text-glossary', '/asr-architectures', '/nvidia-parakeet-speech-to-text', '/whisper-speech-to-text', '/medical-dictation-mac', '/for-lawyers', '/local-meeting-transcription-mac', '/bot-free-meeting-notes', '/apple-dictation-alternative', '/granola-alternative', '/granola-vs-muesli', '/littlebird-alternative', '/coast-local-alternative', '/screenpipe-alternative', '/superwhisper-alternative', '/wispr-flow-alternative', '/otter-ai-alternative', '/fireflies-ai-alternative', '/meeting-notes', '/local-first-ai', '/help', '/changelog'];
+export const prerenderRoutes = [...featureRoutes, ...articlePosts.map(post => post.path), ...docsRoutes, '/', '/brand', '/ios', '/help/ios', '/privacy', '/terms', '/blog', '/on-device-dictation', '/mac-dictation-app', '/best-dictation-apps-mac', '/best-offline-dictation-apps-mac', '/offline-dictation-mac', '/apple-neural-engine-speech-to-text-mac', '/local-speech-to-text-glossary', '/asr-architectures', '/nvidia-parakeet-speech-to-text', '/whisper-speech-to-text', '/medical-dictation-mac', '/for-lawyers', '/for-therapists', '/local-meeting-transcription-mac', '/bot-free-meeting-notes', '/apple-dictation-alternative', '/granola-alternative', '/granola-vs-muesli', '/littlebird-alternative', '/coast-local-alternative', '/screenpipe-alternative', '/superwhisper-alternative', '/wispr-flow-alternative', '/otter-ai-alternative', '/fireflies-ai-alternative', '/meeting-notes', '/local-first-ai', '/help', '/changelog'];
 
 export const routeMeta = siteData.routes;
 
@@ -4327,6 +4336,7 @@ const searchGuideImages = {
   offline: solarpunkOfflineDictationUrl,
   parakeet: nvidiaParakeetSpeechToTextHeaderUrl,
   lawyers: legalDictationUrl,
+  therapists: therapistOfficeUrl,
 };
 
 function SearchGuidePage({ route }) {
@@ -4379,7 +4389,7 @@ function SearchGuidePage({ route }) {
         </header>
         <div className="guide-review">
           <p>Updated <time dateTime={guide.reviewed}>{new Date(`${guide.reviewed}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time></p>
-          <p>{guide.note}</p>
+          {guide.note && <p>{guide.note}</p>}
         </div>
         <nav className="guide-contents" aria-label="On this page">
           <span>On this page</span>
@@ -4394,6 +4404,12 @@ function SearchGuidePage({ route }) {
           <section className="seo-article-section" id={section.id} key={section.id}>
             <div className="seo-section-heading"><h2>{section.title}</h2></div>
             {section.paragraphs?.map((paragraph) => <p key={paragraph}><ArticleInline text={paragraph} /></p>)}
+            {section.tutorial && (
+              <picture className="guide-tutorial">
+                <source media="(prefers-reduced-motion: reduce)" srcSet={section.tutorial.still} />
+                <img src={section.tutorial.src} alt={section.tutorial.alt} width="900" height="560" loading="lazy" />
+              </picture>
+            )}
             {section.table && (
               <p className="guide-table-hint">Scroll the table sideways to compare all columns.</p>
             )}
@@ -4416,7 +4432,7 @@ function SearchGuidePage({ route }) {
             {section.steps && (
               <ol className="guide-steps">
                 {section.steps.map(([title, body]) => (
-                  <li key={title}><h3>{title}</h3><p>{body}</p></li>
+                  <li key={title}><h3>{title}</h3><p>{boldBrand(body)}</p></li>
                 ))}
               </ol>
             )}
