@@ -59,6 +59,7 @@ import qwenUrl from '../assets/Qwen_logo.svg.png';
 import presidioHeroBgUrl from './assets/presidio-laptop-hero-bg.png';
 import solarpunkBgUrl from './assets/solarpunk-speech-workspace.png';
 import solarpunkDictationUrl from './assets/solarpunk-greenhouse-dictation.png';
+import legalDictationUrl from './assets/solarpunk-legal-dictation.webp';
 import solarpunkMeetingNotesUrl from './assets/solarpunk-meeting-notes.png';
 import solarpunkLocalFirstUrl from './assets/solarpunk-local-first.png';
 import solarpunkParkSpeechLawnUrl from './assets/solarpunk-park-speech-lawn.png';
@@ -1355,6 +1356,14 @@ const alternativePageConfigs = {
 };
 
 const recentPosts = [
+  {
+    path: '/for-lawyers',
+    title: searchGuides['/for-lawyers'].headline,
+    excerpt: 'Dictate file notes, draft letters and transcribe client calls on your Mac. See how to test muesli offline before switching from Dragon Legal Anywhere.',
+    category: 'Dictation', tags: ['Dictation', 'Privacy', 'Local AI'],
+    date: searchGuides['/for-lawyers'].reviewed, readTime: '3 min read',
+    image: legalDictationUrl, imageAlt: searchGuides['/for-lawyers'].imageAlt,
+  },
   {
     path: '/littlebird-alternative/', title: littlebirdComparison.headline, excerpt: littlebirdComparison.description,
     category: 'Comparisons', tags: ['Comparisons', 'Privacy', 'Local AI'], date: littlebirdComparison.reviewed,
@@ -4317,7 +4326,7 @@ const searchGuideImages = {
   wispr: impressionistWhisperUrl,
   offline: solarpunkOfflineDictationUrl,
   parakeet: nvidiaParakeetSpeechToTextHeaderUrl,
-  lawyers: solarpunkDictationUrl,
+  lawyers: legalDictationUrl,
 };
 
 function SearchGuidePage({ route }) {
@@ -4357,7 +4366,7 @@ function SearchGuidePage({ route }) {
         <header className="seo-article-hero">
 
           <h1>{guide.headline}</h1>
-          <p>{guide.intro}</p>
+          <p>{boldBrand(guide.intro)}</p>
           <div className="seo-article-actions">
             <a className="primary-cta download-cta" href={downloadUrl}>
               <Download size={19} /> Download for macOS
@@ -4384,7 +4393,7 @@ function SearchGuidePage({ route }) {
         {guide.sections.map((section) => (
           <section className="seo-article-section" id={section.id} key={section.id}>
             <div className="seo-section-heading"><h2>{section.title}</h2></div>
-            {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            {section.paragraphs?.map((paragraph) => <p key={paragraph}><ArticleInline text={paragraph} /></p>)}
             {section.table && (
               <p className="guide-table-hint">Scroll the table sideways to compare all columns.</p>
             )}
@@ -4433,7 +4442,7 @@ function SearchGuidePage({ route }) {
           <div className="faq-list dictation-faq-list">
             {faqs.map((item, index) => (
               <details className="faq-item" open={index === 0} key={item.question}>
-                <summary>{item.question}</summary><p>{item.answer}</p>
+                <summary>{boldBrand(item.question)}</summary><p>{boldBrand(item.answer)}</p>
               </details>
             ))}
           </div>
