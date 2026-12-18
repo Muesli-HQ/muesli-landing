@@ -349,6 +349,8 @@ export const siteData = {
       title: searchGuides['/for-lawyers'].title,
       canonical: 'https://muesli.works/for-lawyers',
       description: searchGuides['/for-lawyers'].description,
+      ogImage: 'https://muesli.works/images/og/legal-dictation-mac.jpg',
+      ogImageAlt: `muesli: Legal dictation on Mac. ${searchGuides['/for-lawyers'].imageAlt}`,
     },
     '/local-meeting-transcription-mac': {
       title: searchGuides['/local-meeting-transcription-mac'].title,

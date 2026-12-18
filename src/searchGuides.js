@@ -19,8 +19,6 @@ const sources = {
   voiceinkPlans: ['VoiceInk Mac pricing and requirements', 'https://tryvoiceink.com/pricing'],
   apple: ['Apple Dictation setup and on-device availability', 'https://support.apple.com/en-gb/guide/mac-help/-mh40584/mac'],
   parakeet: ['NVIDIA Parakeet TDT 0.6B v3 model card', 'https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3'],
-  dragonLegalAnywhere: ['Dragon Legal Anywhere end of sale and migration paths, partner reported', 'https://ablalo.com/en/blog/dragon-legal-anywhere-end-of-life'],
-  dragonAlternatives: ['Dragon Professional Anywhere alternatives and vendor migration path', 'https://speechrecognition.cloud/learn/dragon-professional-anywhere-alternatives/'],
 };
 
 const reviewed = '2026-09-09';
@@ -323,20 +321,30 @@ export const searchGuides = {
     description: 'muesli is free open-source legal dictation software for Apple Silicon Macs. Dictate file notes, letters and client calls locally, with no meeting bot and no cloud speech-to-text by default.',
     headline: 'Legal dictation for Mac, without sending privileged words to the cloud.',
     label: 'muesli for lawyers', image: 'lawyers',
-    imageAlt: 'Solarpunk greenhouse workspace with a laptop, plants and morning light',
+    imageAlt: 'A desk microphone and laptop beside brass scales on law books, overlooking a riverside courthouse.',
     reviewed: '2026-12-18',
     intro: 'muesli is free, open-source legal dictation software for Apple Silicon Macs. Hold a hotkey and dictate file notes, letters, attendance notes and drafts into Word, email or your practice system, with speech recognition on your Mac by default and no bot joining client calls.',
     note: 'Written by the muesli team. Local processing does not make a firm compliant by itself. Firms should review device security, backups, retention and optional cloud settings under their own confidentiality policies.',
     sections: [
-      { id:'workflows', title:'What can lawyers dictate with muesli?', paragraphs:['Dictate the file note while the call is fresh, draft long correspondence at speaking speed, and capture client meetings from microphone and system audio with speaker labels. The text pastes into the app you are already using.'], sources:['muesli'] },
-      { id:'privacy', title:'Why does local dictation matter for legal work?', table:{columns:['Question','Cloud dictation','muesli local mode'],rows:[['Where does audio go?','Vendor servers','Your Mac'],['Who joins the call?','Often a bot or vendor service','No bot'],['Can IT inspect it?','Vendor trust centre','Open-source code'],['Works on a flight?','Usually no','Yes, after model download']]}, paragraphs:['In local mode, audio is not sent to a hosted speech-to-text service. Optional hosted dictation, cleanup and summaries are separate settings and should stay off for privileged work unless your firm approves that provider.'], sources:['muesli','license'] },
-      { id:'vocabulary', title:'How does muesli handle names, citations and boilerplate?', paragraphs:['Add client names, matter codes, Latin phrases and citation terms to your personal dictionary. Use spoken shortcuts for standard clauses, addresses, disclaimers and signature blocks. Test the exact names and citations you use every week before relying on any dictation tool.'], sources:['muesli'] },
-      { id:'dragon-migration', title:'Moving off Dragon Legal Anywhere?', paragraphs:['Nuance channel partners report that Dragon Legal Anywhere reaches end of sale on 31 December 2026 and end of life on 31 December 2027, with no direct successor announced. Confirm the dates with your reseller, because Microsoft and Nuance have not published a public notice.','The vendor path points to Dragon Legal 16, a locally installed Windows desktop product. That keeps the legal vocabulary but gives up the cloud profile and mobile dictation. Firms that want to stay in the cloud are being pointed to other vendors, such as SpeechLive Legal Direct.','If your lawyers work on Macs, neither path fits. Dragon has not shipped a native Mac product since 2018. muesli is the local option: dictation and meeting transcription on Apple Silicon, custom vocabulary for names and citations, and no audio sent to a hosted speech service in local mode. Test it on fictional file notes while your Dragon renewal still runs, then decide before the final renewal date.'], sources:['dragonLegalAnywhere','dragonAlternatives'] },
-      { id:'try-it', title:'Try the offline legal dictation test', steps:[['Install muesli',`${requirements} Download the app and a local speech model.`],['Turn Wi-Fi off','Disconnect Wi-Fi and any wired connection after setup.'],['Dictate a fictional file note','Open a draft, hold your hotkey, dictate a short attendance note, then review names, dates and numbers.'],['Check your settings','Confirm hosted dictation, cleanup, summaries and sync match your firm policy before using real client material.']], sources:['muesli'] },
+      { id:'workflows', title:'What can lawyers dictate with muesli?', paragraphs:['Dictate the file note while the call is fresh, draft long correspondence at speaking speed, and capture client meetings from microphone and system audio with speaker labels. The text pastes into the app you are already using.'] },
+      { id:'privacy', title:'Why does local dictation matter for legal work?', table:{columns:['Question','Cloud dictation','muesli local mode'],rows:[['Where does audio go?','Vendor servers','Your Mac'],['Who joins the call?','Often a bot or vendor service','No bot'],['Can IT inspect it?','Vendor trust centre','Open-source code'],['Works on a flight?','Usually no','Yes, after model download']]}, paragraphs:['In local mode, audio is not sent to a hosted speech-to-text service. Optional hosted dictation, cleanup and summaries are separate settings and should stay off for privileged work unless your firm approves that provider.'] },
+      { id:'vocabulary', title:'How does muesli handle names, citations and boilerplate?', paragraphs:['Add client names, matter codes, Latin phrases and citation terms to your personal dictionary. Use spoken shortcuts for standard clauses, addresses, disclaimers and signature blocks. Test the exact names and citations you use every week before relying on any dictation tool.'] },
+      {
+        id: 'dragon-migration',
+        title: 'Moving off Dragon Legal Anywhere?',
+        paragraphs: [
+          'You just got off a client call. Word is already open on your Mac. Why on earth would you fire up Windows just to dictate what you discussed?',
+          'If you’re switching from Dragon Legal Anywhere to [Dragon Legal 16](https://dragon.nuance.com/en-us/dragon-legal), you’ll still need Windows.',
+          'We built muesli so you can stay in Word on your Mac. Hold your hotkey, dictate the note and release. Your words appear right where you left the cursor.',
+          'And that one surname you’ve had to correct six times in the same document? Add it to your dictionary in muesli.',
+          '[Dragon reseller VoiceX](https://voicex.com.au/solutions/speech-recognition-solutions/legal-speech-recognition/dragon-legal-anywhere.html) says sales and renewals for Dragon Legal Anywhere end in December 2026, with support running through December 2027.',
+        ],
+      },
+      { id:'try-it', title:'Try the offline legal dictation test', steps:[['Install muesli',`${requirements} Download the app and a local speech model.`],['Turn Wi-Fi off','Disconnect Wi-Fi and any wired connection after setup.'],['Dictate a fictional file note','Open a draft, hold your hotkey, dictate a short attendance note, then review names, dates and numbers.'],['Check your settings','Confirm hosted dictation, cleanup, summaries and sync match your firm policy before using real client material.']] },
     ],
     faqs:[
-      ['What is the best Dragon Legal alternative for Mac?','Nuance has not shipped a native Dragon for Mac since 2018. For solo lawyers and small firms on Apple Silicon, muesli offers free local dictation and meeting transcription, while Dragon Legal remains a Windows option.'],
-      ['What replaces Dragon Legal Anywhere?','Partners report no direct successor. The vendor path is Dragon Legal 16 on Windows desktop, and cloud firms are being pointed to alternatives such as SpeechLive Legal Direct. On Mac, muesli offers local dictation and meeting transcription with custom vocabulary.'],
+      ['Is there a Dragon Legal alternative that runs directly on macOS?', 'Yes. Install muesli on your Apple Silicon Mac, download a local speech model and you can dictate with Wi-Fi off.'],
+      ['What replaces Dragon Legal Anywhere?', 'If you’re on an Apple Silicon Mac, try muesli. You can dictate straight into Word or Outlook, add names to your dictionary and transcribe client calls on your Mac.'],
       ['Does muesli send privileged audio to the cloud?','Local dictation processes audio on your Mac. Hosted dictation, cleanup and summaries are optional and should stay off for privileged work unless your firm approves that provider.'],
       ['Does muesli work in Word and Outlook?','Yes. muesli pastes dictated text into the active Mac text field, including documents, email, browsers and practice-management systems that accept keyboard input.'],
       ['Is muesli free for lawyers?','Yes. muesli is free and open source under the MIT license. Optional external AI providers may charge separately if you choose them.'],
