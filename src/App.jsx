@@ -3133,8 +3133,32 @@ function AudioExample({ block }) {
   );
 }
 
+function GuideTable({ caption, table }) {
+  return (
+    <div className="guide-table-scroll" role="region" aria-label={caption} tabIndex={0}>
+      <table className="guide-table">
+        <caption>{caption}</caption>
+        <thead><tr>{table.columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr></thead>
+        <tbody>
+          {table.rows.map(([label, ...cells]) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              {cells.map((cell, index) => <td key={index}>{cell}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function BodhanArticle({ post }) {
   const articleRef = useRef(null);
+  const relatedPosts = articlePosts.filter(other => {
+    if (other.path === post.path) return false;
+    if (post.series) return other.series === post.series;
+    return !post.artSource || other.artSource;
+  });
   useEffect(() => {
     if (!post.blocks.some(block => block.type === 'tweet')) return;
     const loadTweets = () => {
@@ -3186,7 +3210,12 @@ function BodhanArticle({ post }) {
         {post.blocks.map((block, index) => block.type === 'heading'
           ? <h2 key={index}>{boldBrand(block.text)}</h2>
           : block.type === 'quote'
-            ? <blockquote key={index}>{block.text}</blockquote>
+            ? <blockquote key={index}>
+                {block.text}
+                {block.items && <ul>{block.items.map(item => <li key={item}>{item}</li>)}</ul>}
+              </blockquote>
+          : block.type === 'table'
+            ? <GuideTable key={index} caption={block.caption} table={block} />
           : block.type === 'tweet'
             ? <div className="article-tweet" key={block.url}><blockquote className="twitter-tweet" data-dnt="true" data-conversation="none" data-theme="light"><p>{block.text}</p><a href={block.url}>{block.author} · {block.date}</a></blockquote></div>
           : block.type === 'medicalDictationTutorial'
@@ -3207,8 +3236,8 @@ function BodhanArticle({ post }) {
             ? <ul key={index}>{block.items.map(item => <li key={item}><ArticleInline text={item} /></li>)}</ul>
             : <p key={index}><ArticleInline text={block.text} /></p>)}
         <aside className="bodhan-related" aria-label="Related articles">
-          <h2>{post.artSource ? "More on Bodhan" : "More guides"}</h2>
-          {articlePosts.filter(other => other.path !== post.path && (!post.artSource || other.artSource)).map(other => <a key={other.path} href={`${other.path}/`}>{boldBrand(other.title)} →</a>)}
+          <h2>{post.series || (post.artSource ? "More on Bodhan" : "More guides")}</h2>
+          {relatedPosts.map(other => <a key={other.path} href={`${other.path}/`}>{boldBrand(other.title)} →</a>)}
         </aside>
         {post.artSource && <footer className="bodhan-art-credit">
           Cover: <cite>{post.artTitle}</cite>{post.artDate ? ` (${post.artDate})` : ''} by {post.artArtist || 'Raja Ravi Varma'}. <a href={post.artSource}>{post.artCollection || 'Wikimedia Commons'}</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">Public domain</a>.
@@ -4424,20 +4453,7 @@ function SearchGuidePage({ route }) {
               <p className="guide-table-hint">Scroll the table sideways to compare all columns.</p>
             )}
             {section.table && (
-              <div className="guide-table-scroll" role="region" aria-label={section.title} tabIndex={0}>
-                <table className="guide-table">
-                  <caption>{section.title}</caption>
-                  <thead><tr>{section.table.columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr></thead>
-                  <tbody>
-                    {section.table.rows.map(([label, ...cells]) => (
-                      <tr key={label}>
-                        <th scope="row">{label}</th>
-                        {cells.map((cell, index) => <td key={index}>{cell}</td>)}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <GuideTable caption={section.title} table={section.table} />
             )}
             {section.steps && (
               <ol className="guide-steps">

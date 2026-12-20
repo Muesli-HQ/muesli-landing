@@ -6292,6 +6292,21 @@ main.no-graphics .hero-summary {
 .bodhan-body h2 { font-size: clamp(1.75rem, 3vw, 2.2rem); line-height: 1.25; margin: 48px 0 20px; }
 .bodhan-body a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .bodhan-body a:hover { color: var(--fern); }
+.bodhan-body .guide-table-scroll { margin: 0 0 28px; }
+.bodhan-body .guide-table {
+  min-width: 0;
+  font-size: clamp(.84rem, 2.5vw, 1rem);
+  font-variant-numeric: tabular-nums;
+}
+.bodhan-body .guide-table :is(th, td) {
+  width: auto;
+  padding: 14px clamp(6px, 1.8vw, 16px);
+  line-height: 1.4;
+  vertical-align: middle;
+}
+.bodhan-body .guide-table tr > :not(:first-child) { text-align: right; }
+.bodhan-body .guide-table td { white-space: nowrap; color: var(--ink); }
+.bodhan-body blockquote ul { margin: 6px 0 0; padding-left: 1.3em; }
 .bodhan-body .docs-code {
   --docs-line: var(--line);
   --docs-text: var(--ink);
