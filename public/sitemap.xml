@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://muesli.works/blog</loc>
-    <lastmod>2026-09-09</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -323,6 +323,18 @@
   </url>
   <url>
     <loc>https://muesli.works/for-journalists</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://muesli.works/blog/one-pass-dictation-mac/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://muesli.works/blog/dictation-cleanup-models/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://muesli.works/blog/metal-4-dictation-apple-silicon/</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
 </urlset>

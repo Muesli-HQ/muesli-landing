@@ -56,6 +56,18 @@
   ],
   "rewrites": [
     {
+      "source": "/blog/one-pass-dictation-mac",
+      "destination": "/blog/one-pass-dictation-mac/index.html"
+    },
+    {
+      "source": "/blog/dictation-cleanup-models",
+      "destination": "/blog/dictation-cleanup-models/index.html"
+    },
+    {
+      "source": "/blog/metal-4-dictation-apple-silicon",
+      "destination": "/blog/metal-4-dictation-apple-silicon/index.html"
+    },
+    {
       "source": "/blog/recover-lost-dictation-mac",
       "destination": "/blog/recover-lost-dictation-mac/index.html"
     },

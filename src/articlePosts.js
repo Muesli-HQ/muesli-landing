@@ -1,3 +1,4 @@
+import { dictationEngineeringPosts } from './dictationEngineeringPosts.js';
 import { longDictationPost } from './longDictationPost.js';
 import { autotypePost } from './autotypePost.js';
 import { audioFilePost } from './audioFilePost.js';
@@ -8,4 +9,4 @@ import { granolaImportPost } from './granolaImportPost.js';
 import { bodhanPosts } from './bodhanPosts.js';
 import { pluginPost } from './pluginPost.js';
 
-export const articlePosts = [longDictationPost, autotypePost, audioFilePost, medasrPost, timeTurnerPost, modelsPost, granolaImportPost, pluginPost, ...bodhanPosts];
+export const articlePosts = [...dictationEngineeringPosts, longDictationPost, autotypePost, audioFilePost, medasrPost, timeTurnerPost, modelsPost, granolaImportPost, pluginPost, ...bodhanPosts];
