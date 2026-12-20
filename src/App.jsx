@@ -61,6 +61,7 @@ import solarpunkBgUrl from './assets/solarpunk-speech-workspace.png';
 import solarpunkDictationUrl from './assets/solarpunk-greenhouse-dictation.png';
 import legalDictationUrl from './assets/solarpunk-legal-dictation.webp';
 import therapistOfficeUrl from './assets/therapist-office.webp';
+import reporterFerryUrl from './assets/reporter-ferry.webp';
 import solarpunkMeetingNotesUrl from './assets/solarpunk-meeting-notes.png';
 import solarpunkLocalFirstUrl from './assets/solarpunk-local-first.png';
 import solarpunkParkSpeechLawnUrl from './assets/solarpunk-park-speech-lawn.png';
@@ -1358,6 +1359,14 @@ const alternativePageConfigs = {
 
 const recentPosts = [
   {
+    path: '/for-journalists',
+    title: searchGuides['/for-journalists'].headline,
+    excerpt: searchGuides['/for-journalists'].description,
+    category: 'Journalism', tags: ['Privacy', 'Local AI', 'Meeting Notes'],
+    date: searchGuides['/for-journalists'].reviewed, readTime: '2 min read',
+    image: reporterFerryUrl, imageAlt: searchGuides['/for-journalists'].imageAlt,
+  },
+  {
     path: '/for-therapists',
     title: searchGuides['/for-therapists'].headline,
     excerpt: searchGuides['/for-therapists'].description,
@@ -2221,7 +2230,7 @@ const legalPages = {
   },
 };
 
-export const prerenderRoutes = [...featureRoutes, ...articlePosts.map(post => post.path), ...docsRoutes, '/', '/brand', '/ios', '/help/ios', '/privacy', '/terms', '/blog', '/on-device-dictation', '/mac-dictation-app', '/best-dictation-apps-mac', '/best-offline-dictation-apps-mac', '/offline-dictation-mac', '/apple-neural-engine-speech-to-text-mac', '/local-speech-to-text-glossary', '/asr-architectures', '/nvidia-parakeet-speech-to-text', '/whisper-speech-to-text', '/medical-dictation-mac', '/for-lawyers', '/for-therapists', '/local-meeting-transcription-mac', '/bot-free-meeting-notes', '/apple-dictation-alternative', '/granola-alternative', '/granola-vs-muesli', '/littlebird-alternative', '/coast-local-alternative', '/screenpipe-alternative', '/superwhisper-alternative', '/wispr-flow-alternative', '/otter-ai-alternative', '/fireflies-ai-alternative', '/meeting-notes', '/local-first-ai', '/help', '/changelog'];
+export const prerenderRoutes = [...featureRoutes, ...articlePosts.map(post => post.path), ...docsRoutes, '/', '/brand', '/ios', '/help/ios', '/privacy', '/terms', '/blog', '/on-device-dictation', '/mac-dictation-app', '/best-dictation-apps-mac', '/best-offline-dictation-apps-mac', '/offline-dictation-mac', '/apple-neural-engine-speech-to-text-mac', '/local-speech-to-text-glossary', '/asr-architectures', '/nvidia-parakeet-speech-to-text', '/whisper-speech-to-text', '/medical-dictation-mac', '/for-lawyers', '/for-therapists', '/for-journalists', '/local-meeting-transcription-mac', '/bot-free-meeting-notes', '/apple-dictation-alternative', '/granola-alternative', '/granola-vs-muesli', '/littlebird-alternative', '/coast-local-alternative', '/screenpipe-alternative', '/superwhisper-alternative', '/wispr-flow-alternative', '/otter-ai-alternative', '/fireflies-ai-alternative', '/meeting-notes', '/local-first-ai', '/help', '/changelog'];
 
 export const routeMeta = siteData.routes;
 
@@ -4337,6 +4346,7 @@ const searchGuideImages = {
   parakeet: nvidiaParakeetSpeechToTextHeaderUrl,
   lawyers: legalDictationUrl,
   therapists: therapistOfficeUrl,
+  journalists: reporterFerryUrl,
 };
 
 function SearchGuidePage({ route }) {
@@ -4458,7 +4468,8 @@ function SearchGuidePage({ route }) {
           <div className="faq-list dictation-faq-list">
             {faqs.map((item, index) => (
               <details className="faq-item" open={index === 0} key={item.question}>
-                <summary>{boldBrand(item.question)}</summary><p>{boldBrand(item.answer)}</p>
+                <summary><span>{boldBrand(item.question)}</span></summary>
+                <p>{boldBrand(item.answer)}</p>
               </details>
             ))}
           </div>

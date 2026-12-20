@@ -256,6 +256,10 @@
       "destination": "/whisper-speech-to-text/index.html"
     },
     {
+      "source": "/for-journalists",
+      "destination": "/for-journalists/index.html"
+    },
+    {
       "source": "/for-therapists",
       "destination": "/for-therapists/index.html"
     },

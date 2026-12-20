@@ -301,6 +301,72 @@ export const searchGuides = {
     cta: 'Try Parakeet with your own words.',
     ctaBody: 'Download muesli, install Parakeet v3, and dictate into your next document.',
   },
+  '/for-journalists': {
+    title: 'Offline interview transcription for journalists on Mac | muesli',
+    description: 'Transcribe interviews on your Mac for free with muesli. Keep the recording and notes offline, check quotes against the audio and export a transcript.',
+    headline: 'Your source trusted you. Who else gets to hear the interview?',
+    label: 'muesli for journalists',
+    image: 'journalists',
+    imageAlt: 'A reporter’s camera, spiral notebook and laptop by a window overlooking a ferry crossing the bay.',
+    reviewed: '2026-12-20',
+    intro: 'You spent three weeks getting someone to talk to you. Why would you upload the entire conversation just to find one quote? We built muesli so you can transcribe the interview on your Mac, offline, for free.',
+    sections: [
+      {
+        id: 'offline-setup',
+        title: 'How do you keep the interview offline?',
+        paragraphs: [
+          'Before you import anything, check who’s writing the notes. Even if you transcribe the audio locally, a cloud service will get the text of your interview if you’ve picked it to generate the title and summary.',
+        ],
+        steps: [
+          ['Download the models', 'On an Apple Silicon Mac running macOS 15 or later, open Models in muesli. For an English interview, download Parakeet v3 for speech and Gemma 4 for notes.'],
+          ['Open Settings → Meetings', 'Check that Final transcript shows your local speech model. Under Meeting Summaries → Summary backend, choose Gemma 4 (on-device). Leave iCloud sync off in muesli.'],
+          ['Try it offline', 'Disconnect from the internet. In Meetings, choose Import → Audio files… and open a short test recording. When it’s ready, open Transcript.'],
+        ],
+      },
+      {
+        id: 'check-the-quote',
+        title: 'So when does the ferry start running?',
+        paragraphs: [
+          'In this fictional interview, you’ve circled “Monday” in your notebook. Your editor wants to know if commuters can take the ferry that day. You pull up the transcript.',
+        ],
+        tutorial: {
+          src: '/tour/interview-transcription.gif',
+          still: '/tour/interview-transcription.png',
+          alt: 'In muesli, select on-device summaries, import a fictional ferry interview, open Transcript, replay the answer at 0:03 and export the transcript.',
+        },
+      },
+      {
+        id: 'before-you-file',
+        title: 'Check the quote before you file',
+        paragraphs: [
+          'At **00:03**, the ferry operator says, “We’re testing it on Monday. Passengers can board on Friday.”',
+          'The word you missed in your notes was **testing**. Put Monday in the headline and you’ve got a queue of commuters on the pier four days early.',
+          'Click the waveform just before the timestamp and listen to the question and answer together. Check the voice, too. The [Freedom of the Press Foundation](https://freedom.press/digisec/blog/advice-column-should-i-be-concerned-about-ai-transcription-tools/) recommends checking quotes against the original audio.',
+          'From **Transcript**, choose **Export → Export Transcript** and save a Markdown file or PDF. When you’re ready to write, click into your draft, hold your [dictation hotkey](/on-device-dictation) and talk through the opening paragraph.',
+        ],
+      },
+      {
+        id: 'transcript-only',
+        title: 'Just want the transcript?',
+        paragraphs: [
+          'This [muesli-cli](/docs/cli/transcribe/) command writes a Markdown file with speaker labels. It skips summaries and leaves the interview out of Meetings. Run it once with a test clip while you’re online to download the models. Then disconnect and run it on your interview.',
+        ],
+        example: {
+          label: 'In Terminal, open the recording’s folder and replace interview.m4a with your filename.',
+          text: 'muesli-cli transcribe interview.m4a \\\n  --model nemotron-3.5-transcribe-lite --diarize \\\n  --format markdown --output interview.md',
+        },
+      },
+    ],
+    faqs: [
+      ['Does muesli keep a copy of my interview?', 'Yes. Importing a file in Meetings saves a local audio copy for playback and a transcript. Your original file stays where it was. Check where you save your exports, too. A synced folder can upload them.'],
+      ['Can I transcribe an iPhone voice memo on my Mac?', 'Yes. AirDrop the M4A file to your Mac and import it directly. If you use iCloud for Voice Memos, the recording may already have synced before you open muesli.'],
+      ['Can I import several interviews at once?', 'Yes. Select multiple M4A, MP3, WAV or MP4 files in the import window. Each recording gets its own entry in Meetings.'],
+      ['Can muesli tell me who said what?', 'When muesli can separate the voices, it labels the turns by speaker. People talking over each other can throw the labels off. Confirm the voice before attributing a quote.'],
+    ],
+    related: [['Transcribe a voice memo offline', '/blog/transcribe-audio-file-mac/'], ['Transcribe a remote interview without a bot', '/bot-free-meeting-notes'], ['What stays on your Mac', '/privacy']],
+    cta: 'Try it with your own voice.',
+    ctaBody: 'Record a question and an answer. Go offline and import the file.',
+  },
   '/for-therapists': {
     title: 'Dictation for therapists on Mac | muesli',
     description: 'Dictate progress notes on your Mac after the client leaves. See how to use muesli offline, keep drafts out of dictation history and reuse SOAP or DAP headings.',

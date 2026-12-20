@@ -6398,6 +6398,9 @@ main.no-graphics .hero-summary {
     border-radius: 12px;
   }
 }
+@media (max-width: 380px) {
+  .search-guide-page .product-nav .brand span { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   .floating-nav { transition: none; }
 }

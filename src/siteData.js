@@ -160,6 +160,12 @@ export const siteData = {
       description: 'Set up MedASR for English medical dictation and MedGemma for local transcript cleanup on Apple Silicon.',
     },
     {
+      title: searchGuides['/for-journalists'].label,
+      path: '/for-journalists',
+      url: 'https://muesli.works/for-journalists',
+      description: searchGuides['/for-journalists'].description,
+    },
+    {
       title: searchGuides['/for-therapists'].label,
       path: '/for-therapists',
       url: 'https://muesli.works/for-therapists',
@@ -350,6 +356,14 @@ export const siteData = {
       title: 'Medical dictation for Mac and healthcare transcription · muesli',
       canonical: 'https://muesli.works/medical-dictation-mac',
       description: 'Dictate English medical notes on your Mac with MedASR and clean up the draft locally with MedGemma 2 E4B. Compare this workflow with clinical scribes.',
+    },
+    '/for-journalists': {
+      title: searchGuides['/for-journalists'].title,
+      canonical: 'https://muesli.works/for-journalists',
+      description: searchGuides['/for-journalists'].description,
+      ogType: 'article',
+      ogImage: 'https://muesli.works/images/og/interview-transcription-mac.jpg',
+      ogImageAlt: 'muesli. Interview transcription. Offline on your Mac. A reporter’s notebook and camera overlook a ferry crossing the bay.',
     },
     '/for-therapists': {
       title: searchGuides['/for-therapists'].title,
