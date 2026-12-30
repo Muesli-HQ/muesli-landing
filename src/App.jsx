@@ -32,6 +32,7 @@ import {
   Link2,
   Keyboard,
   LockKeyhole,
+  MessageCircle,
   Mic2,
   MousePointer2,
   Share2,
@@ -44,6 +45,10 @@ import {
 } from 'lucide-react';
 import './styles.css';
 import './featureShowcase.css';
+import { WindowsDownload, WindowsDemo, WindowsProductMenu, PlatformsMenu } from './PlatformLanding.jsx';
+import { windowsProduct, windowsFaq } from './platform.js';
+import windowsStyles from './platformLanding.css?url';
+import { windowsLegalPages } from './windowsLegal.js';
 import DocsPage, { AgentFeature, CodeBlock } from './DocsPage.jsx';
 import { docsPages, docsRoutes } from './docsContent.js';
 import { searchGuides, searchGuideSources } from './searchGuides.js';
@@ -392,6 +397,33 @@ const featureRows = [
     logos: true,
     href: '/local-first-ai/',
     linkLabel: 'Explore local-first AI',
+  },
+];
+
+const windowsFeatureRows = [
+  {
+    icon: Mic2,
+    title: 'Dictate anywhere on Windows',
+    body: 'Click in an email, a chat or a document. Hold F8 and say what you want to type.',
+    dictationPill: true,
+    href: '#dictation',
+    linkLabel: 'See dictation on Windows',
+  },
+  {
+    icon: CalendarDays,
+    title: 'Meeting notes without a bot',
+    body: 'Record your mic and PC audio together. Keep the transcript on your computer.',
+    meetingLogos: true,
+    href: '#meeting-notes',
+    linkLabel: 'See meeting notes',
+  },
+  {
+    icon: MessageCircle,
+    title: 'Chat with your notes',
+    body: 'Ask a question about a past call. muesli looks through your saved conversations for the answer.',
+    prompt: 'Who’s bringing the sketchbooks?',
+    href: '#chat',
+    linkLabel: 'See the answer in Chat',
   },
 ];
 
@@ -1937,7 +1969,8 @@ const iosHelpSections = [
 ];
 
 const legalPages = {
-  privacy: {
+  ...windowsLegalPages,
+  '/privacy': {
     title: 'Privacy Policy',
     updated: 'July 14, 2026',
     intro: 'This policy covers muesli for macOS, muesli for iPhone, the muesli keyboard, muesli.works, and optional connected features. Core speech transcription runs locally on your device after a model is installed. Connected features are optional and are described separately below.',
@@ -2077,7 +2110,7 @@ const legalPages = {
       },
     ],
   },
-  terms: {
+  '/terms': {
     title: 'Terms of Service',
     updated: 'July 14, 2026',
     intro: 'These terms cover muesli for macOS and iOS, the muesli keyboard, muesli.works, downloads, local model assets, and optional connected services.',
@@ -2230,7 +2263,7 @@ const legalPages = {
   },
 };
 
-export const prerenderRoutes = [...featureRoutes, ...articlePosts.map(post => post.path), ...docsRoutes, '/', '/brand', '/ios', '/help/ios', '/privacy', '/terms', '/blog', '/on-device-dictation', '/mac-dictation-app', '/best-dictation-apps-mac', '/best-offline-dictation-apps-mac', '/offline-dictation-mac', '/apple-neural-engine-speech-to-text-mac', '/local-speech-to-text-glossary', '/asr-architectures', '/nvidia-parakeet-speech-to-text', '/whisper-speech-to-text', '/medical-dictation-mac', '/for-lawyers', '/for-therapists', '/for-journalists', '/local-meeting-transcription-mac', '/bot-free-meeting-notes', '/apple-dictation-alternative', '/granola-alternative', '/granola-vs-muesli', '/littlebird-alternative', '/coast-local-alternative', '/screenpipe-alternative', '/superwhisper-alternative', '/wispr-flow-alternative', '/otter-ai-alternative', '/fireflies-ai-alternative', '/meeting-notes', '/local-first-ai', '/help', '/changelog'];
+export const prerenderRoutes = [...featureRoutes, ...articlePosts.map(post => post.path), ...docsRoutes, '/', '/windows', '/brand', '/ios', '/help/ios', ...Object.keys(legalPages), '/blog', '/on-device-dictation', '/mac-dictation-app', '/best-dictation-apps-mac', '/best-offline-dictation-apps-mac', '/offline-dictation-mac', '/apple-neural-engine-speech-to-text-mac', '/local-speech-to-text-glossary', '/asr-architectures', '/nvidia-parakeet-speech-to-text', '/whisper-speech-to-text', '/medical-dictation-mac', '/for-lawyers', '/for-therapists', '/for-journalists', '/local-meeting-transcription-mac', '/bot-free-meeting-notes', '/apple-dictation-alternative', '/granola-alternative', '/granola-vs-muesli', '/littlebird-alternative', '/coast-local-alternative', '/screenpipe-alternative', '/superwhisper-alternative', '/wispr-flow-alternative', '/otter-ai-alternative', '/fireflies-ai-alternative', '/meeting-notes', '/local-first-ai', '/help', '/changelog'];
 
 export const routeMeta = siteData.routes;
 
@@ -2290,6 +2323,24 @@ function organizationSchema() {
 }
 
 function softwareSchema(path = '/') {
+  if (path === '/windows' || windowsLegalPages[path]) {
+    return {
+      '@type': 'SoftwareApplication',
+      '@id': windowsProduct.url + '#software',
+      name: windowsProduct.name,
+      url: windowsProduct.url,
+      image: routeMeta['/windows'].ogImage,
+      description: routeMeta['/windows'].description,
+      operatingSystem: windowsProduct.operatingSystem,
+      applicationCategory: siteData.applicationCategory,
+      softwareRequirements: windowsProduct.softwareRequirements,
+      featureList: windowsProduct.keyFacts,
+      downloadUrl: windowsProduct.downloadUrl,
+      codeRepository: windowsProduct.repositoryUrl,
+      publisher: { '@id': siteData.siteUrl + '/#organization' },
+    };
+  }
+
   if (path === '/ios' || path === '/help/ios') {
     return {
       '@type': 'SoftwareApplication',
@@ -2362,7 +2413,7 @@ function baseStructuredData(path, extras = []) {
         '@id': `${siteData.siteUrl}/#website`,
         url: `${siteData.siteUrl}/`,
         name: siteData.name,
-        description: siteData.description,
+        description: path.startsWith('/windows') ? 'Open-source dictation and meeting transcription for Mac and Windows.' : siteData.description,
         publisher: { '@id': `${siteData.siteUrl}/#organization` },
       },
       softwareSchema(path),
@@ -2498,51 +2549,75 @@ const footerDirectoryColumns = [
   ] },
 ];
 
-function FooterSocialLinks() {
+const windowsFooterColumns = [
+  { title: 'Product', links: [
+    ['Dictation', '/windows#dictation'], ['Meeting notes', '/windows#meeting-notes'],
+    ['Chat', '/windows#chat'], ['Microsoft Store', windowsProduct.downloadUrl],
+  ] },
+  { title: 'Platforms', links: [
+    ['macOS', '/mac'], ['Windows', '/windows'], ['iPhone', '/ios'],
+  ] },
+  { title: 'Resources', links: [
+    ['Windows help', '/windows#faq'], ['Report an issue', windowsProduct.repositoryUrl + '/issues'], ['Blog', '/blog'],
+  ] },
+  { title: 'Company', links: [
+    ['Privacy', '/windows/privacy'], ['Terms', '/windows/terms'],
+    ['X', siteData.xUrl], ['LinkedIn', siteData.linkedinUrl],
+  ] },
+];
+
+function FooterSocialLinks({ windows }) {
   return (
     <div className="ending-socials" aria-label="muesli social links">
       <a href={siteData.xUrl} aria-label="muesli on X"><XLogo /></a>
       <a href={siteData.linkedinUrl} aria-label="muesli on LinkedIn"><LinkedInLogo /></a>
       <a href="https://www.youtube.com/@MuesliHQ" aria-label="muesli on YouTube"><YouTubeLogo /></a>
-      <a href={siteData.repositoryUrl} aria-label="muesli on GitHub"><Github /></a>
+      <a href={windows ? windowsProduct.repositoryUrl : siteData.repositoryUrl} aria-label="muesli on GitHub"><Github /></a>
     </div>
   );
 }
 
-function GardenDownload() {
+function GardenDownload({ windows }) {
   return (
     <section className="garden-download" aria-labelledby="garden-download-title">
       <img className="garden-download-art" src="/images/muesli-footer-garden.webp" alt="" loading="lazy" />
       <div className="garden-download-copy">
 
         <h2 id="garden-download-title">Right to Free<br />Speech to Text</h2>
-        <p>Dictate your next idea. Keep a transcript of your next conversation. It all starts on your Mac.</p>
-        <a className="garden-download-button download-cta" href={downloadUrl}><img src={iconUrl} alt="" />Download muesli <ArrowRight size={18} /></a>
-        <small>Free and open source · For Apple Silicon Macs</small>
+        {windows ? <>
+          <p>Dictate your next idea. Keep a transcript of your next conversation. It all starts on your PC.</p>
+          <a className="garden-download-button download-cta" href={windowsProduct.downloadUrl}><img src={iconUrl} alt="" />Get for Windows <ArrowRight size={18} /></a>
+          <small>Free and open source · Windows x64</small>
+        </> : <>
+          <p>Dictate your next idea. Keep a transcript of your next conversation. It all starts on your Mac.</p>
+          <a className="garden-download-button download-cta" href={downloadUrl}><img src={iconUrl} alt="" />Download muesli <ArrowRight size={18} /></a>
+          <small>Free and open source · For Apple Silicon Macs</small>
+        </>}
       </div>
     </section>
   );
 }
 
-function SiteEnding() {
+function SiteEnding({ windows = false }) {
   return (
     <div className="garden-ending-wrap">
-      <GardenDownload />
-      <SiteFooterDirectory />
+      <GardenDownload windows={windows} />
+      <SiteFooterDirectory windows={windows} />
     </div>
   );
 }
 
-function SiteFooterDirectory({ compact = false } = {}) {
+function SiteFooterDirectory({ compact = false, windows = false } = {}) {
+  const columns = windows ? windowsFooterColumns : footerDirectoryColumns;
   return (
     <footer className={`site-ending${compact ? ' site-ending-compact' : ''}`}>
       <div className="ending-inner">
         <div className="ending-topline">
-          <a className="brand ending-brand" href="/" aria-label="muesli home"><img src={iconUrl} alt="" /><span>muesli</span></a>
-          <FooterSocialLinks />
+          <a className="brand ending-brand" href={windows ? '/windows' : '/'} aria-label="muesli home"><img src={iconUrl} alt="" /><span>muesli</span></a>
+          <FooterSocialLinks windows={windows} />
         </div>
         <nav className="ending-navigation" aria-label="Site footer">
-          {footerDirectoryColumns.map((column) => (
+          {columns.map((column) => (
             <div className="site-footer-column" key={column.title}>
               <h3>{column.title}</h3>
               <ul>{column.links.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
@@ -2551,7 +2626,7 @@ function SiteFooterDirectory({ compact = false } = {}) {
         </nav>
         <div className="ending-colophon">
           <p>© 2026 muesli. Made with care, in the open.</p>
-          <div><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/brand">Brand</a><a href="/blog/#guides">Explore the guides <ArrowRight size={13} /></a></div>
+          <div><a href={windows ? '/windows/privacy' : '/privacy'}>Privacy</a><a href={windows ? '/windows/terms' : '/terms'}>Terms</a><a href="/brand">Brand</a><a href="/blog/#guides">Explore the guides <ArrowRight size={13} /></a></div>
         </div>
       </div>
       <div className="ending-landscape" aria-hidden="true">
@@ -2563,6 +2638,8 @@ function SiteFooterDirectory({ compact = false } = {}) {
 }
 
 function LegalPage({ page, path }) {
+  const windows = Boolean(windowsLegalPages[path]);
+  const home = windows ? '/windows' : '/';
   useEffect(() => {
     const meta = routeMeta[path];
     document.title = meta?.title || `${page.title} · muesli`;
@@ -2575,15 +2652,16 @@ function LegalPage({ page, path }) {
 
   return (
     <main className="legal-page">
+      {windows && <link rel="stylesheet" href={windowsStyles} />}
       <JsonLd data={structuredData} />
       <nav className="legal-nav">
-        <a className="brand" href="/" aria-label="muesli home">
+        <a className="brand" href={home} aria-label="muesli home">
           <img src={iconUrl} alt="muesli local speech-to-text app icon" />
           <span>muesli</span>
         </a>
-        <a className="legal-back" href="/">
+        <a className="legal-back" href={home}>
           <ArrowLeft size={17} />
-          Back to muesli.works
+          {windows ? 'Back to muesli for Windows' : 'Back to muesli.works'}
         </a>
       </nav>
 
@@ -2605,15 +2683,20 @@ function LegalPage({ page, path }) {
                 ))}
               </ul>
             )}
+            {section.link && <a href={section.link.href}>{section.link.label}</a>}
           </section>
         ))}
       </article>
 
       <footer className="legal-footer">
         <span>muesli · local-first · open source</span>
-        <a href="https://github.com/Muesli-HQ/muesli" target="_blank" rel="noreferrer">GitHub</a>
+        {windows ? (
+          path === '/windows/privacy'
+            ? <a href="/windows/terms">Windows Terms of Service</a>
+            : <a href="/windows/privacy">Windows Privacy Policy</a>
+        ) : <a href="https://github.com/Muesli-HQ/muesli" target="_blank" rel="noreferrer">GitHub</a>}
       </footer>
-      <SiteFooterDirectory compact />
+      <SiteFooterDirectory compact windows={windows} />
     </main>
   );
 }
@@ -5532,16 +5615,19 @@ function ReleaseAnnouncement() {
   );
 }
 
-function LandingPage() {
+function LandingPage({ windows = false }) {
+  const path = windows ? '/windows' : '/';
+  const repository = windows ? windowsProduct.repositoryUrl : siteData.repositoryUrl;
   const [stars, setStars] = useState(githubStats.stars);
   const [brewCopied, setBrewCopied] = useState(false);
 
   useEffect(() => {
-    document.title = 'muesli - open-source Mac dictation and local speech-to-text';
-    setCanonicalUrl('/');
-  }, []);
+    document.title = routeMeta[path].title;
+    setCanonicalUrl(path);
+  }, [path]);
 
   useEffect(() => {
+    if (windows) return;
     const controller = new AbortController();
     fetch('https://api.github.com/repos/Muesli-HQ/muesli', { signal: controller.signal })
       .then((response) => response.ok ? response.json() : null)
@@ -5552,7 +5638,7 @@ function LandingPage() {
       })
       .catch(() => {});
     return () => controller.abort();
-  }, []);
+  }, [windows]);
 
   useEffect(() => {
     if (window.twttr?.widgets) {
@@ -5593,11 +5679,19 @@ function LandingPage() {
     }
   }
 
-  const landingStructuredData = baseStructuredData('/');
+  const landingStructuredData = windows
+    ? baseStructuredData(path, [faqSchema(path, windowsFaq)])
+    : baseStructuredData('/');
 
   return (
-    <main className="no-graphics has-plugin-announcement">
-      <ReleaseAnnouncement />
+    <main className="no-graphics has-plugin-announcement" data-platform={windows ? 'windows' : undefined}>
+      {windows && <link rel="stylesheet" href={windowsStyles} />}
+      {windows ? (
+        <a className="plugin-announcement" href={windowsProduct.downloadUrl}>
+          <span>muesli is on Windows</span>{' '}
+          <span className="plugin-announcement-link">Microsoft Store <ArrowRight size={14} aria-hidden="true" /></span>
+        </a>
+      ) : <ReleaseAnnouncement />}
       <JsonLd data={landingStructuredData} />
       <FloatingNav className="nav">
         <a className="brand" href="#top" aria-label="muesli home">
@@ -5605,18 +5699,20 @@ function LandingPage() {
           <span>muesli</span>
         </a>
         <div className="nav-links">
-          <ProductMenu />
-          <a href="#privacy">Privacy</a>
-          <a href="/changelog">Changelog</a>
+          {windows ? <><WindowsProductMenu /><PlatformsMenu /></> : <ProductMenu />}
+          <a href={windows ? '/windows/privacy' : '#privacy'}>Privacy</a>
+          {!windows && <a href="/changelog">Changelog</a>}
           <a href="/blog">Blog</a>
-          <a className="nav-help" href="/docs/">Docs</a>
-          <a className="github-stars" href="https://github.com/Muesli-HQ/muesli" target="_blank" rel="noreferrer"
-            aria-label={stars == null ? 'muesli on GitHub' : `muesli on GitHub, ${stars.toLocaleString()} stars`}>
+          {windows ? <a className="nav-help" href="#faq">Help</a> : <a className="nav-help" href="/docs/">Docs</a>}
+          <a className="github-stars" href={repository} target="_blank" rel="noreferrer"
+            aria-label={windows ? 'muesli for Windows on GitHub' : stars == null ? 'muesli on GitHub' : `muesli on GitHub, ${stars.toLocaleString()} stars`}>
             <svg className="github-stars-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 .297a12 12 0 0 0-3.793 23.385c.6.111.82-.261.82-.577v-2.234c-3.338.726-4.043-1.416-4.043-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.085 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.303-5.467-1.334-5.467-5.931 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.323 3.301 1.23a11.52 11.52 0 0 1 3.003-.404c1.018.005 2.042.138 3.003.404 2.291-1.553 3.297-1.23 3.297-1.23.654 1.652.243 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.625-5.479 5.922.43.372.823 1.102.823 2.222v3.293c0 .319.216.694.825.576A12.001 12.001 0 0 0 12 .297Z" />
             </svg>
-            <Star className="github-stars-star" size={12} fill="currentColor" aria-hidden="true" />
-            <span>{formatStars(stars)}</span>
+            {windows ? <span>GitHub</span> : <>
+              <Star className="github-stars-star" size={12} fill="currentColor" aria-hidden="true" />
+              <span>{formatStars(stars)}</span>
+            </>}
           </a>
         </div>
       </FloatingNav>
@@ -5626,19 +5722,21 @@ function LandingPage() {
         <div className="hero-copy">
 
           <h1>Your speech should belong to you.</h1>
-          <p className="lede hero-summary">Free dictation and meeting transcription for your Mac.</p>
+          <p className="lede hero-summary">{windows ? 'Free dictation and meeting transcription for Windows.' : 'Free dictation and meeting transcription for your Mac.'}</p>
           <ul className="hero-benefits" aria-label="muesli benefits">
-            <li><a href="/local-first-ai/"><Cpu size={21} aria-hidden="true" /><span>Local/On-device</span></a></li>
-            <li><a href="https://github.com/Muesli-HQ/muesli" target="_blank" rel="noreferrer"><Github size={21} aria-hidden="true" /><span>Open Source</span></a></li>
-            <li><a href="/on-device-dictation/"><Zap size={21} fill="currentColor" aria-hidden="true" /><span>Blazing fast</span></a></li>
+            <li><a href={windows ? '#privacy' : '/local-first-ai/'}><Cpu size={21} aria-hidden="true" /><span>Local/On-device</span></a></li>
+            <li><a href={repository} target="_blank" rel="noreferrer"><Github size={21} aria-hidden="true" /><span>Open Source</span></a></li>
+            <li><a href={windows ? '#dictation' : '/on-device-dictation/'}><Zap size={21} fill="currentColor" aria-hidden="true" /><span>Blazing fast</span></a></li>
           </ul>
           <div className="cta-row">
-            <a className="primary-cta download-cta" href={downloadUrl}>
-              <Download size={19} />
-              Download for macOS
-            </a>
+            {windows ? <WindowsDownload /> : (
+              <a className="primary-cta download-cta" href={downloadUrl}>
+                <Download size={19} />
+                Download for macOS
+              </a>
+            )}
           </div>
-          <button
+          {!windows && <button
             className={`brew-pill${brewCopied ? ' is-copied' : ''}`}
             type="button"
             onClick={copyBrewCommand}
@@ -5647,34 +5745,36 @@ function LandingPage() {
             {brewCopied ? <ClipboardCheck size={16} /> : <Clipboard size={16} />}
             <code>{brewCommand}</code>
             {brewCopied && <span role="status">Copied</span>}
-          </button>
+          </button>}
         </div>
         <PixelGarden />
       </section>
 
-      <section className="notes-section" id="notes">
+      {windows ? <WindowsDemo /> : (
+        <section className="notes-section" id="notes">
 
-        <div className="notes-layout">
-          <div>
-            <h2>Speak. muesli takes care of the rest.</h2>
-            <p>
-              Hold your hotkey, speak, and release. muesli types your words into the app you’re using.
-            </p>
+          <div className="notes-layout">
+            <div>
+              <h2>Speak. muesli takes care of the rest.</h2>
+              <p>
+                Hold your hotkey, speak, and release. muesli types your words into the app you’re using.
+              </p>
+            </div>
+            <div className="flow-card">
+              {workflow.map((item, index) => (
+                <div className="flow-step" key={item}>
+                  <span>{index + 1}</span>
+                  <p>{item}</p>
+                  {index < workflow.length - 1 && <ArrowRight size={18} />}
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="flow-card">
-            {workflow.map((item, index) => (
-              <div className="flow-step" key={item}>
-                <span>{index + 1}</span>
-                <p>{item}</p>
-                {index < workflow.length - 1 && <ArrowRight size={18} />}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="feature-band">
-        {featureRows.map((feature) => {
+        {(windows ? windowsFeatureRows : featureRows).map((feature) => {
           const Icon = feature.icon;
           const content = (
             <>
@@ -5684,9 +5784,10 @@ function LandingPage() {
               {feature.dictationPill && (
                 <div className="dictation-pill" aria-label="muesli floating dictation control">
                   <img src={iconUrl} alt="muesli local speech-to-text app icon" />
-                  <span>Hold Right Cmd to dictate</span>
+                  <span>{windows ? 'Hold F8 to dictate' : 'Hold Right Cmd to dictate'}</span>
                 </div>
               )}
+              {feature.prompt && <div className="feature-prompt">{feature.prompt}</div>}
               {feature.logos && (
                 <div className="provider-logos" aria-label="Supported model providers">
                   {providerLogos.map((logo) => (
@@ -5753,9 +5854,7 @@ function LandingPage() {
         </div>
       </section>
 
-      <HomepageFeatures />
-
-      <AgentFeature />
+      {!windows && <><HomepageFeatures /><AgentFeature /></>}
 
       <section id="hall-of-fame" className="testimonials-section" aria-label="muesli testimonials from X">
         <div className="testimonials-heading">
@@ -5766,7 +5865,7 @@ function LandingPage() {
       </section>
 
       <section className="privacy-section" id="privacy">
-        <div className="privacy-art">
+        {!windows && <div className="privacy-art">
           <div className="comparison-card">
             <div className="comparison-column cloud-column">
               <span>Cloud dictation</span>
@@ -5829,14 +5928,20 @@ function LandingPage() {
               </div>
             </div>
           </div>
-        </div>
+        </div>}
         <div className="privacy-copy">
+          {windows ? <>
+            <h2>Your transcripts stay on your PC.</h2>
+            <p>Download a speech model once to dictate and transcribe meetings offline. If you use a cloud provider for chat or summaries, it receives the content you send it.</p>
+            <a className="indic-guide-link" href="/windows/privacy">Windows Privacy Policy <ArrowRight size={17}/></a>
+          </> : <>
 
           <h2>No guest in the meeting. No rented speech pipeline.</h2>
           <p>
             muesli is personal, friendly, and local. The code is inspectable, the workflow is Mac-native,
             and the promise is clear: speech is intimate infrastructure, not a subscription toll road.
           </p>
+          </>}
           <div className="trust-grid">
             {trustItems.map((item) => {
               const Icon = item.icon;
@@ -5851,7 +5956,7 @@ function LandingPage() {
         </div>
       </section>
 
-      <section className="changelog-section indic-feature" id="indic-transcription" aria-labelledby="indic-title">
+      {!windows && <section className="changelog-section indic-feature" id="indic-transcription" aria-labelledby="indic-title">
         <div className="changelog-heading">
           <h2 id="indic-title">Hinglish and 22 Indian languages. On your Mac.</h2>
           <p>
@@ -5868,15 +5973,15 @@ function LandingPage() {
         <a className="indic-guide-link" href="/blog/hinglish-dictation-mac/">
           Set up Hinglish dictation on Mac <ArrowRight size={18} aria-hidden="true" />
         </a>
-      </section>
+      </section>}
 
       <section className="faq" id="faq">
         <div>
 
-          <h2>Common fixes for setup, permissions, and meeting capture.</h2>
+          <h2>{windows ? 'Getting started on Windows' : 'Common fixes for setup, permissions, and meeting capture.'}</h2>
         </div>
         <div className="faq-list">
-          {faqItems.map((item) => (
+          {(windows ? windowsFaq : faqItems).map((item) => (
             <details className="faq-item" key={item.question}>
               <summary>{item.question}</summary>
               <SupportAnswer item={item} />
@@ -5885,7 +5990,7 @@ function LandingPage() {
         </div>
       </section>
 
-      <SiteEnding />
+      <SiteEnding windows={windows} />
 
     </main>
   );
@@ -5893,18 +5998,14 @@ function LandingPage() {
 
 export function App({ pathname = '/' }) {
   const path = normalizePath(pathname);
-  const legalKey = path === '/privacy'
-    ? 'privacy'
-    : path === '/terms'
-      ? 'terms'
-      : null;
+  const legalPage = legalPages[path];
 
   if (newFeatures[path]) return <><JsonLd data={baseStructuredData(path)} /><FeaturePage feature={newFeatures[path]} type={path.split('/').pop()} nav={<ProductPageNav />} footer={<SiteEnding />} /></>;
 
   if (path === '/brand') return <BrandPage nav={<ProductPageNav />} footer={<SiteFooterDirectory compact />} />;
 
-  if (legalKey) {
-    return <LegalPage page={legalPages[legalKey]} path={path} />;
+  if (legalPage) {
+    return <LegalPage page={legalPage} path={path} />;
   }
 
   if (docsPages[path]) {
@@ -5986,5 +6087,5 @@ export function App({ pathname = '/' }) {
     return <LocalFirstPage />;
   }
 
-  return <LandingPage />;
+  return <LandingPage windows={path === '/windows'} />;
 }

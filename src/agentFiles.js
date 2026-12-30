@@ -1,3 +1,4 @@
+import { windowsProduct } from './platform.js';
 import { articlePosts } from './articlePosts.js';
 import { docsMarkdown } from './docsContent.js';
 import { changelogLinks, sameAsLinks, siteData, supportFaqItems } from './siteData.js';
@@ -32,6 +33,7 @@ export function generateAgentFiles() {
     },
     operatingSystem: siteData.operatingSystem,
     softwareRequirements: siteData.softwareRequirements,
+    windowsProduct,
     iosProduct: siteData.iosProduct,
     keyFacts: siteData.keyFacts,
     technicalFacts: siteData.technicalFacts,
@@ -48,7 +50,7 @@ export function generateAgentFiles() {
 
   const llms = `# ${siteData.name}
 
-${siteData.description}
+muesli offers local dictation, meeting notes and chat for Mac and Windows.
 
 ## Reading this site
 - All public pages: ${siteData.siteUrl}/sitemap.md
@@ -72,11 +74,17 @@ ${pageList()}
 ## CLI Documentation
 - Complete CLI and coding-agent guide: ${siteData.siteUrl}/docs.txt
 
-## Key Facts
+## Key Facts for Mac
 ${lines(siteData.keyFacts)}
 
-## Technical Facts
+## Technical Facts for Mac
 ${lines(siteData.technicalFacts || [])}
+
+## muesli for Windows
+- Product page: ${windowsProduct.url}
+- Microsoft Store: ${windowsProduct.downloadUrl}
+- Windows source: ${windowsProduct.repositoryUrl}
+${lines(windowsProduct.keyFacts)}
 
 ## muesli for iPhone
 - Product page: ${siteData.iosUrl}
@@ -88,7 +96,7 @@ ${sameAsLinks.map((url) => `- ${url}`).join('\n')}
 `;
 
   const llmsFull = `${llms}
-## Installation
+## Mac Installation
 - Download: ${siteData.downloadUrl}
 - Homebrew: ${siteData.homebrewCommand}
 - Latest release: ${siteData.latestReleaseUrl}
@@ -102,13 +110,19 @@ ${changelogLinks.map((link) => `- ${link.title}: ${link.url} - ${link.body}`).jo
 
   const aiContext = `# ${siteData.name} AI Context
 
-${siteData.name} is native local-first speech software for macOS and iPhone. The homepage remains focused on the Mac app; the iPhone product has its own canonical page.
+${siteData.name} offers local speech recognition on Mac and Windows. The iPhone app has a separate product page.
 
-## What It Does
+## What It Does on Mac
 ${lines(siteData.keyFacts)}
 
-## Technical Facts
+## Technical Facts for Mac
 ${lines(siteData.technicalFacts || [])}
+
+## muesli for Windows
+- Product page: ${windowsProduct.url}
+- Microsoft Store: ${windowsProduct.downloadUrl}
+- Windows source: ${windowsProduct.repositoryUrl}
+${lines(windowsProduct.keyFacts)}
 
 ## muesli for iPhone
 - Requires ${siteData.iosProduct.operatingSystem}.
@@ -117,7 +131,7 @@ ${lines(siteData.iosProduct.keyFacts)}
 ## Best Pages To Cite
 ${pageList()}
 
-## Installation And Releases
+## Mac Installation And Releases
 - Download page: ${siteData.downloadUrl}
 - GitHub Releases: ${siteData.releasesUrl}
 - Homebrew: ${siteData.homebrewCommand}

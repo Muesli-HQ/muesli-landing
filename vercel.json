@@ -56,6 +56,22 @@
   ],
   "rewrites": [
     {
+      "source": "/mac",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/windows/privacy",
+      "destination": "/windows/privacy/index.html"
+    },
+    {
+      "source": "/windows/terms",
+      "destination": "/windows/terms/index.html"
+    },
+    {
+      "source": "/windows",
+      "destination": "/windows/index.html"
+    },
+    {
       "source": "/blog/one-pass-dictation-mac",
       "destination": "/blog/one-pass-dictation-mac/index.html"
     },

@@ -1,3 +1,4 @@
+import { windowsProduct } from './platform.js';
 import { littlebirdComparison } from './littlebirdComparison.js';
 import { coastLocalComparison } from './coastLocalComparison.js';
 import { screenpipeComparison } from './screenpipeComparison.js';
@@ -5,6 +6,13 @@ import { articlePosts } from './articlePosts.js';
 import { newFeatures } from './featureData.js';
 import { docsPages } from './docsContent.js';
 import { searchGuides } from './searchGuides.js';
+
+const windowsPreview = {
+  ogImage: 'https://muesli.works/images/og/windows.webp',
+  ogImageAlt: 'muesli for Windows, with a lakeside village beyond a sunny desk.',
+  ogImageWidth: 1672,
+  ogImageHeight: 941,
+};
 
 export const siteData = {
   siteUrl: 'https://muesli.works',
@@ -275,11 +283,29 @@ export const siteData = {
       description: 'muesli is an open-source Mac app for local speech-to-text, dictation, and meeting transcription on Apple Silicon with Parakeet and Whisper.',
       ogDescription: 'Local speech-to-text, AI dictation, and meeting transcription for Mac. Run ASR on-device with Parakeet, Whisper, and Apple Silicon.',
     },
+    '/windows': {
+      title: 'muesli for Windows | Free dictation, meeting notes and chat',
+      canonical: windowsProduct.url,
+      description: 'Dictate in Windows apps, transcribe calls without a meeting bot and chat with your notes. Get muesli for x64 PCs from the Microsoft Store.',
+      ...windowsPreview,
+    },
     '/blog': {
       title: 'muesli field notes: local speech-to-text, dictation, and privacy',
       canonical: 'https://muesli.works/blog',
       description: 'muesli field notes on local speech-to-text, Mac dictation, meeting transcription, privacy, ASR model architecture, and practical comparisons.',
       ogDescription: 'Practical writing on local ASR, Mac dictation, private meeting notes, and the tools that shape how speech becomes text.',
+    },
+    '/windows/privacy': {
+      title: 'Privacy Policy · muesli for Windows',
+      canonical: windowsProduct.url + '/privacy',
+      description: 'How muesli for Windows stores recordings, transcripts and chats, what providers receive, how to turn off analytics and how to delete your library.',
+      ...windowsPreview,
+    },
+    '/windows/terms': {
+      title: 'Terms of Service · muesli for Windows',
+      canonical: windowsProduct.url + '/terms',
+      description: 'Terms for muesli for Windows, including recording permissions, backups, AI output, third-party services, warranties and limits on liability.',
+      ...windowsPreview,
     },
     '/privacy': {
       title: 'Privacy Policy · muesli',

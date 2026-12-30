@@ -1,0 +1,217 @@
+/* Two related menus. Platforms opens the product page, Downloads gets the installer. */
+.platform-options {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(282px, calc(100vw - 40px));
+  padding: 8px;
+  text-align: left;
+  border-radius: 14px;
+  background: #fffaf0;
+  border: 1px solid #12365b20;
+  box-shadow: 0 18px 45px #081c2d30;
+}
+.platform-options a, .floating-nav .platform-options a {
+  display: grid;
+  grid-template-columns: 25px 1fr 17px;
+  align-items: center;
+  padding: 10px 12px;
+  gap: 10px;
+  height: auto;
+  border-radius: 8px;
+  color: var(--text-body);
+  text-decoration: none;
+  line-height: 1.3;
+  font-size: 15px;
+}
+.platform-options a:is(:hover,:focus-visible), .platform-options a[aria-current] { background: #e7efe9; }
+.platform-options a[aria-current] { color: var(--fern); }
+.platform-options small { display: block; font: 500 12px/1.5 var(--font-sans); color: var(--muted); }
+.apple-mark { display: inline-block; width: 17px; height: 21px; background: currentColor; mask: url('./assets/apple-platform.png') center/contain no-repeat; }
+.nav-dropdown.pc-products { width: 288px; right: auto; left: -18px; }
+.pc-products .m-product-grid { grid-template-columns: 1fr; }
+.pc-products::before { left: 48px; }
+.desktop-download {
+  position: relative;
+  display: inline-flex;
+  background: var(--ink);
+  color: white;
+  border-radius: 8px;
+  box-shadow: 0 12px 34px #30271d38;
+}
+.desktop-download .primary-cta { padding-right: 15px; box-shadow: none; border-radius: 8px 0 0 8px; }
+.desktop-download .primary-cta:hover { transform: none; background: #183653; }
+.download-picker summary {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 48px;
+  list-style: none;
+  border-left: 1px solid #ffffff45;
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+}
+.download-picker summary::-webkit-details-marker { display: none; }
+.download-picker[open] summary, .download-picker summary:hover { background: #183653; }
+.download-picker[open] .m-chevron { transform: rotate(180deg); }
+.feature-prompt {
+  width: fit-content;
+  margin: 26px auto 0;
+  padding: 12px 16px;
+  border-radius: 16px 16px 4px 16px;
+  background: #26272b;
+  color: #f5f5f7;
+  font-size: .92rem;
+}
+.desktop-demo {
+  display: grid;
+  grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+  align-items: center;
+  gap: clamp(24px,5vw,84px);
+  padding-block: clamp(52px,6vw,90px);
+}
+.demo-copy h2 { font-size: clamp(2.5rem,4.25vw,4rem); margin-bottom: 28px; }
+.demo-options button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 14px;
+  text-align: left;
+  color: var(--text-body);
+  font: 500 1rem/1.5 var(--font-sans);
+  padding: 18px;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 14px;
+  cursor: pointer;
+  scroll-margin-top: 26vh;
+  transition: background .18s;
+}
+.demo-options button svg { margin-top: 3px; }
+.demo-options button svg:last-child { opacity: .45; }
+.demo-options button:hover { background: #fffaf044; }
+.demo-options [aria-pressed=true] { background: #fffaf0ed; border-color: var(--line); box-shadow: 0 10px 30px #12365b10; }
+.demo-options [aria-pressed=true] svg { color: var(--fern); opacity: 1; }
+.demo-options strong { display: block; margin-bottom: 4px; font-size: 1.16rem; }
+.demo-options kbd { padding: 1px 5px; font-size: .87em; border: 1px solid #12365b44; border-bottom-width: 2px; border-radius: 5px; white-space: nowrap; }
+#demo-screen { position: relative; min-width: 0; scroll-margin-top: 95px; }
+
+/* Windows shell. Measurements scale together with the app window. */
+.pc-screen { container-type: inline-size; }
+.pc-window {
+  display: grid;
+  grid-template-columns: 24% 76%;
+  aspect-ratio: 1.5;
+  position: relative;
+  color: #f5f5f7;
+  overflow: hidden;
+  border-radius: 12px;
+  font: 400 1.75cqw/1.42 'Segoe UI', MuesliNative, sans-serif;
+  text-align: left;
+  background: #171719;
+  box-shadow: 0 24px 55px #0b1c3030,0 2px 7px #0b1c3026;
+}
+.pc-window svg { width: 1.95cqw; height: 1.95cqw; }
+.pc-rail,.pc-content { display: flex; flex-direction: column; min-width: 0; }
+.pc-rail { padding: 4.5cqw 1cqw 3cqw; color: #e3e4e7; background: #0c0c0e; }
+.pc-rail strong,.pc-rail span,.pc-controls,.pc-heading,.pc-heading span,.pc-tools,.pc-tabs,.pc-record { display: flex; align-items: center; }
+.pc-rail strong { gap: 1.1cqw; font: 700 2.25cqw MuesliNative,sans-serif; padding-left: 1cqw; }
+.pc-rail i { width: 2.4cqw; height: 2.4cqw; background: #6ba3f7; mask: url('/native-preview/native/muesli-mark.svg') center/contain no-repeat; }
+.pc-rail small { margin: .7cqw 0 1.5cqw 4.5cqw; color: #b5b5b7; }
+.pc-rail span { gap: 1.45cqw; padding: 1.2cqw; border-radius: .9cqw; }
+.pc-rail span:nth-last-child(3) { margin-top: auto; }
+.pc-current { background: #2e3340; }
+.pc-controls { position: absolute; top: 1.2cqw; right: 1.6cqw; gap: 2.5cqw; }
+.pc-controls svg { width: 1.5cqw; height: 1.5cqw; }
+.pc-content { padding: 4.3cqw 3cqw 2cqw; font-size: 1.92cqw; }
+.pc-content p { margin: 1.8cqw 0 2.4cqw; }
+.pc-heading { justify-content: space-between; font-size: 2.7cqw; font-weight: 600; margin-bottom: 2cqw; }
+.pc-heading span { background: #75afff; color: #111d2c; font-size: 1.45cqw; gap: .6cqw; padding: .8cqw 1.4cqw; border-radius: .7cqw; }
+.pc-content small { margin: 1.4cqw 0; color: #bebec2; }
+.pc-content small:last-child { align-self: center; }
+.pc-history { border-radius: 1.4cqw; background: #202125; }
+.pc-history div { display: flex; gap: 1.65cqw; padding: 2.1cqw; border-bottom: 1px solid #ffffff0d; font-size: 1.75cqw; }
+.pc-history time { white-space: nowrap; font-size: 1.52cqw; color: #b7bdc4; }
+.pc-record { align-self: center; gap: .38cqw; margin: auto; background: #08090a; border-radius: 6cqw; padding: 1cqw 2cqw; }
+.pc-record img { width: 4cqw; margin-right: 1.3cqw; }
+.pc-record i { width: .46cqw; border-radius: 2px; background: #75afff; }
+.pc-record i:last-child { margin-right: 1.4cqw; }
+.pc-tools { gap: 1cqw; font-size: 1.65cqw; color: #c3c5ca; }
+.pc-tabs { margin: 2.4cqw 0; gap: 1.5cqw; padding: .7cqw; background: #232428; border-radius: .7cqw; }
+.pc-tabs b { padding: .5cqw 2cqw; background: #393c43; border-radius: .6cqw; }
+.pc-doc { padding: 1.3cqw; font-size: 2.05cqw; }
+.pc-doc strong { font-size: 2.4cqw; }
+.pc-doc ul { padding-left: 2.4cqw; margin: 1cqw 0; }
+.pc-doc li { margin-bottom: 1cqw; }
+.pc-bubble { align-self: flex-end; max-width: 88%; padding: 2cqw; margin: 5cqw 0 4cqw; border-radius: 2cqw; background: #26272b; }
+.pc-compose { margin-top: auto; border-radius: 1.6cqw; padding: 1.8cqw; color: #adb0b6; background: #232428; }
+.pc-compose .pc-tools { margin-top: 2.2cqw; }
+.pc-compose svg:last-child { margin-left: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .pc-record i { animation: pc-voice .7s ease-in-out alternate infinite; }
+  .pc-content { animation: pc-reveal .28s ease-out; }
+  @keyframes pc-voice { to { transform: scaleY(.35); } }
+  @keyframes pc-reveal { from { opacity: .1; transform: translateY(5px); } }
+}
+@media (max-width: 900px) {
+  .desktop-demo { grid-template-columns: 1fr; max-width: 680px; gap: 25px; }
+  .demo-copy h2 { text-align: center; }
+  .demo-options button { padding: 12px; }
+}
+@media (max-width: 800px) {
+  .floating-nav .m-product-dropdown, .platforms-menu .platform-options {
+    position: absolute; top: calc(100% + 10px); left: 0; right: 0; width: auto; transform: none;
+    max-height: calc(100svh - 125px); overflow-y: auto;
+  }
+  .floating-nav .nav-feature-menu { position: static; }
+}
+@media (max-width: 680px) {
+  .nav-links > a:not(.github-stars) { display: none; }
+  .floating-nav .nav-links { gap: 11px; }
+  .desktop-demo { width: calc(100% - 32px); padding: 40px 0 48px; }
+  .demo-copy h2 { font-size: clamp(35px,9vw,48px); margin-bottom: 18px; }
+  .demo-options button { font-size: .94rem; gap: 10px; }
+  .demo-options strong { font-size: 1.04rem; }
+  .pc-window { grid-template-columns: 1fr; aspect-ratio: 1.25; }
+  .pc-rail { display: none; }
+  .pc-content { font-size: 3cqw; padding: 5cqw 4cqw 2cqw; }
+  .pc-heading { font-size: 3.65cqw; }
+  .pc-content svg { width: 2.65cqw; height: 2.65cqw; }
+  .pc-history div,.pc-doc,.pc-tools,.pc-heading span { font-size: 2.55cqw; }
+  .pc-history time { font-size: 2.35cqw; }
+  .pc-doc strong { font-size: 3.4cqw; }
+  .pc-doc ul { padding-left: 4cqw; }
+  .pc-record { font-size: 2.6cqw; }
+}
+@media (max-width: 540px) {
+  .github-stars-logo { display: none; }
+  .nav-links .github-stars { padding-inline: 6px; gap: 4px; min-height: 30px; height: 30px; }
+  .nav-links .github-stars span { min-width: 0; font-size: .81rem; }
+  .floating-nav .nav-feature-menu summary { font-size: .84rem; gap: 3px; }
+  .floating-nav .brand { font-size: .95rem; }
+  main.no-graphics .hero { padding-inline: 16px; }
+  main.no-graphics h1 { font-size: clamp(3.15rem,12.5vw,4rem); }
+  main.no-graphics .hero-summary { font-size: 1.22rem; text-wrap: balance; }
+  .hero-benefits { gap: 6px; font-size: .76rem; }
+}
+@media (max-width: 410px) {
+  .floating-nav .brand span { display: none; }
+}
+@media (max-width: 355px) {
+  .nav-links .github-stars { display: none; }
+}
+
+.legal-section > a {
+  color: var(--fern);
+  font-weight: var(--font-bold);
+  text-underline-offset: 3px;
+}
+
+.legal-section p,
+.legal-section li,
+.legal-section > a {
+  overflow-wrap: anywhere;
+}
