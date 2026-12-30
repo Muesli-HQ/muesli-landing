@@ -14,6 +14,14 @@ const windowsPreview = {
   ogImageHeight: 941,
 };
 
+// Comparisons cover both apps. The Homebrew card only applies to macOS.
+const desktopComparison = {
+  desktopDownloads: true,
+  ogType: 'article',
+  ogImage: 'https://muesli.works/og-muesli.jpg?v=nunito-20261107',
+  ogImageAlt: 'muesli. Speech that is free, speech that is yours. A sunny view of the Golden Gate Bridge.',
+};
+
 export const siteData = {
   siteUrl: 'https://muesli.works',
   name: 'muesli',
@@ -201,7 +209,7 @@ export const siteData = {
       title: 'Apple Dictation Alternative',
       path: '/apple-dictation-alternative',
       url: 'https://muesli.works/apple-dictation-alternative',
-      description: 'An Apple Dictation alternative guide for Mac users who want local-first dictation, offline speech-to-text models, open-source software, and meeting transcription on Apple Silicon.',
+      description: 'Use muesli to dictate offline and recover drafts on your Mac. You can also dictate, record meetings and use Chat on Windows.',
     },
     {
       title: searchGuides['/granola-alternative'].label,
@@ -225,13 +233,13 @@ export const siteData = {
       title: 'Granola vs muesli',
       path: '/granola-vs-muesli',
       url: 'https://muesli.works/granola-vs-muesli',
-      description: 'A Granola vs muesli comparison for Mac users deciding between hosted AI meeting notes and open-source local-first meeting transcription.',
+      description: 'Compare Granola and muesli for meeting notes on Mac and Windows. See where transcripts live, how to search past calls and what you can export.',
     },
     {
       title: 'Superwhisper Alternative',
       path: '/superwhisper-alternative',
       url: 'https://muesli.works/superwhisper-alternative',
-      description: 'A practical Superwhisper alternative guide for Mac users who want local-first dictation, meeting transcription, open-source code, and offline speech-to-text on Apple Silicon.',
+      description: 'Compare free offline dictation and meeting notes on Mac and Windows. See which speech models you can use and how to set up muesli on your computer.',
     },
     {
       title: searchGuides['/wispr-flow-alternative'].label,
@@ -243,13 +251,13 @@ export const siteData = {
       title: 'Otter.ai Alternative',
       path: '/otter-ai-alternative',
       url: 'https://muesli.works/otter-ai-alternative',
-      description: 'An Otter.ai alternative guide for Mac users who want local-first meeting transcription, meeting notes without a bot, and notes they can own.',
+      description: 'Transcribe meetings on your Mac or Windows PC without a bot. Keep a local copy and ask muesli Chat about a decision from a past call.',
     },
     {
       title: 'Fireflies.ai Alternative',
       path: '/fireflies-ai-alternative',
       url: 'https://muesli.works/fireflies-ai-alternative',
-      description: 'A practical Fireflies.ai alternative guide for macOS users who want meeting transcription to start on their Mac without sending a bot into every room.',
+      description: 'Record calls on Mac and Windows without a bot. Search your local transcripts and ask muesli Chat what a customer requested.',
     },
   ],
   routes: {
@@ -419,9 +427,10 @@ export const siteData = {
     '/apple-dictation-alternative': {
       title: 'Apple Dictation alternative for Mac · muesli',
       canonical: 'https://muesli.works/apple-dictation-alternative',
-      description: 'An Apple Dictation alternative for Mac users who want local-first dictation, offline speech-to-text models, open-source software, and meeting transcription on Apple Silicon.',
+      description: 'Use muesli to dictate offline and recover drafts on your Mac. You can also dictate, record meetings and use Chat on Windows.',
     },
     '/granola-alternative': {
+      ...desktopComparison,
       title: searchGuides['/granola-alternative'].title,
       canonical: 'https://muesli.works/granola-alternative',
       description: searchGuides['/granola-alternative'].description,
@@ -451,29 +460,34 @@ export const siteData = {
       ogImageAlt: screenpipeComparison.imageAlt,
     },
     '/granola-vs-muesli': {
-      title: 'Granola vs muesli for local meeting notes · muesli',
+      ...desktopComparison,
+      title: 'Granola vs muesli for Mac and Windows',
       canonical: 'https://muesli.works/granola-vs-muesli',
-      description: 'Compare Granola and muesli for meeting notes: local and hosted processing, exports, platform requirements and team workflows. Includes dated primary sources.',
+      description: 'Compare Granola and muesli for meeting notes on Mac and Windows. See where transcripts live, how to search past calls and what you can export.',
     },
     '/superwhisper-alternative': {
-      title: 'Superwhisper alternative for Mac local dictation · muesli',
+      ...desktopComparison,
+      title: 'Free Superwhisper alternative for Mac and Windows | muesli',
       canonical: 'https://muesli.works/superwhisper-alternative',
-      description: 'Compare muesli and Superwhisper for offline Mac dictation and meetings. Free open-source software, local models, hosted options and current plan tradeoffs.',
+      description: 'Compare free offline dictation and meeting notes on Mac and Windows. See which speech models you can use and how to set up muesli on your computer.',
     },
     '/wispr-flow-alternative': {
+      ...desktopComparison,
       title: searchGuides['/wispr-flow-alternative'].title,
       canonical: 'https://muesli.works/wispr-flow-alternative',
       description: searchGuides['/wispr-flow-alternative'].description,
     },
     '/otter-ai-alternative': {
-      title: 'Otter.ai alternative for Mac meeting notes without a bot · muesli',
+      ...desktopComparison,
+      title: 'Otter.ai alternative for Mac and Windows | muesli',
       canonical: 'https://muesli.works/otter-ai-alternative',
-      description: 'An Otter.ai alternative for Mac users who want local-first meeting transcription, meeting notes without a bot, and notes they can own instead of renting meeting memory from the cloud.',
+      description: 'Transcribe meetings on your Mac or Windows PC without a bot. Keep a local copy and ask muesli Chat about a decision from a past call.',
     },
     '/fireflies-ai-alternative': {
-      title: 'Fireflies.ai alternative for Mac meeting notes · muesli',
+      ...desktopComparison,
+      title: 'Fireflies.ai alternative for Mac and Windows | muesli',
       canonical: 'https://muesli.works/fireflies-ai-alternative',
-      description: 'A Fireflies.ai alternative for macOS users who want meeting transcription to start on their Mac, avoid meeting bots, and keep ownership of their workday memory instead of renting it from the cloud.',
+      description: 'Record calls on Mac and Windows without a bot. Search your local transcripts and ask muesli Chat what a customer requested.',
     },
     '/meeting-notes': {
       title: 'AI meeting notes without a bot · muesli',

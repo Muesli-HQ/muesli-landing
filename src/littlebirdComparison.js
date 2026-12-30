@@ -8,7 +8,7 @@ export const littlebirdComparison = {
   imageAlt: 'muesli’s Littlebird alternative card reads “Find the slide. Keep it on your Mac.” beside a sunlit garden path.',
   secondaryHref: '/features/time-turner/',
   secondaryText: 'Explore Time Turner',
-  reviewed: '2026-12-10',
+  reviewed: '2026-12-30',
   lede: ['[Littlebird](https://littlebird.ai/) lets you ask questions across your screen, meetings, and connected apps. We built muesli for the days when the screen itself holds the answer. Time Turner saves searchable snapshots on your Apple Silicon Mac. You decide when capture runs and how long those snapshots stick around.'],
   sections: [
     {
@@ -17,7 +17,7 @@ export const littlebirdComparison = {
     },
     {
       title: 'Keep the decision with your notes',
-      body: ['Start a [meeting recording](/meeting-notes/) in muesli when you want a transcript too. After the call, find what the team decided about checkout and export the transcript as Markdown. On a call where you only want the conversation, leave Time Turner off. Meeting transcription works on its own.'],
+      body: ['Record the call on [Mac](/meeting-notes/) or [Windows](/windows). muesli transcribes both sides on your computer. Afterward, ask Chat “What did we decide about checkout?” and check the wording in the transcript.'],
     },
   ],
   comparison: {
@@ -25,12 +25,13 @@ export const littlebirdComparison = {
     aria: 'Littlebird and muesli screen capture and storage on Mac',
     columns: ['App', 'What you can find', 'Where it lives'],
     rows: [
-      ['muesli', 'Search text in saved snapshots and open the original frame on your timeline. Pause capture, exclude apps, and set a retention period.', 'Capture and search run locally. If you request an AI recap, your selected provider can receive the context you include.'],
+      ['muesli for Mac', 'Search text in saved snapshots and open the original frame on your timeline. Pause capture, exclude apps, and set a retention period.', 'Capture and search run locally. If you request an AI recap, your selected provider can receive the context you include.'],
       ['Littlebird', 'On Mac, Littlebird [reads the active app through Accessibility](https://littlebird.ai/integrations/screen). Ask about that text alongside meetings and connected apps. You can pause capture and exclude apps or sites.', 'Littlebird stores personal work memory in its encrypted cloud and sends relevant context to AI providers to answer questions.'],
     ],
   },
   faqTitle: 'Using muesli for local work memory',
   faqItems: [
+    { question: 'Can I use muesli on Windows?', answer: 'Yes. Dictate, take meeting notes and ask Chat about past conversations on an x64 Windows PC. Time Turner screen history is Mac-only.' },
     { question: 'Do I need a subscription to search my snapshots?', answer: 'No. Time Turner capture and local search are free. After you enable capture, you can browse the snapshots your Mac has kept, including offline.' },
     { question: 'Can I keep sensitive work out of screen history?', answer: 'Yes. Time Turner starts off. Exclude an app before you work in it, or pause capture for a private call. You can also set storage and retention limits.' },
   ],

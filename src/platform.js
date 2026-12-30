@@ -1,9 +1,11 @@
+export const microsoftStoreId = '9nl9x2427h2f';
+
 export const windowsProduct = {
   name: 'muesli for Windows',
   url: 'https://muesli.works/windows',
   operatingSystem: 'Windows',
   softwareRequirements: 'Windows on an x64 PC',
-  downloadUrl: 'https://apps.microsoft.com/detail/9nl9x2427h2f',
+  downloadUrl: 'https://apps.microsoft.com/detail/' + microsoftStoreId,
   repositoryUrl: 'https://github.com/Muesli-HQ/muesli-windows',
   keyFacts: [
     'Hold F8 to dictate into the active Windows app.',

@@ -36,21 +36,33 @@
 .desktop-download {
   position: relative;
   display: inline-flex;
-  background: var(--ink);
-  color: white;
-  border-radius: 8px;
-  box-shadow: 0 12px 34px #30271d38;
+  align-items: center;
+  gap: 8px;
 }
-.desktop-download .primary-cta { padding-right: 15px; box-shadow: none; border-radius: 8px 0 0 8px; }
-.desktop-download .primary-cta:hover { transform: none; background: #183653; }
+.desktop-download ms-store-badge { width: 200px; aspect-ratio: 161 / 44; }
+.desktop-download ms-store-badge, .store-badge { display: inline-block; vertical-align: middle; line-height: 0; }
+.desktop-download ms-store-badge::part(img), .store-badge img {
+  display: block;
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+}
+.desktop-download ms-store-badge::part(img):focus-visible, .store-badge:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .desktop-download ms-store-badge::part(img) { transform: none; transition: none; }
+}
 .download-picker summary {
   display: grid;
   place-items: center;
   width: 44px;
-  min-height: 48px;
+  min-height: 44px;
   list-style: none;
-  border-left: 1px solid #ffffff45;
-  border-radius: 0 8px 8px 0;
+  border-radius: 8px;
+  background: var(--ink);
+  color: white;
   cursor: pointer;
 }
 .download-picker summary::-webkit-details-marker { display: none; }

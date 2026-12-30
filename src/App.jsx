@@ -45,8 +45,10 @@ import {
 } from 'lucide-react';
 import './styles.css';
 import './featureShowcase.css';
-import { WindowsDownload, WindowsDemo, WindowsProductMenu, PlatformsMenu } from './PlatformLanding.jsx';
+import { StoreBadge } from './StoreBadge.jsx';
+import { WindowsLogo, WindowsDownload, WindowsDemo, WindowsProductMenu, PlatformsMenu } from './PlatformLanding.jsx';
 import { windowsProduct, windowsFaq } from './platform.js';
+import comparisonStyles from './comparisonDownloads.css?url';
 import windowsStyles from './platformLanding.css?url';
 import { windowsLegalPages } from './windowsLegal.js';
 import DocsPage, { AgentFeature, CodeBlock } from './DocsPage.jsx';
@@ -782,89 +784,57 @@ const offlineDictationFaqItems = [
 const otterAiAlternativeFaqItems = [
   {
     question: 'Is there an Otter.ai alternative that works without a meeting bot?',
-    answer: 'Yes. muesli is an Otter.ai alternative for Mac users who want meeting transcription without a bot joining the call by default. It captures audio from the Mac already in the meeting, then keeps the transcript available for review, notes, and export.',
+    answer: 'Yes. muesli records your microphone and computer audio on Mac and Windows. Nobody extra joins your call.',
   },
   {
-    question: 'Is muesli an Otter.ai alternative?',
-    answer: 'Yes, for macOS users who want local-first meeting transcription and meeting notes without relying on a cloud-first transcription workspace. It is not an Otter.ai clone; it is a different approach built around Mac capture, ownership, and open-source software.',
-  },
-  {
-    question: 'Does muesli send a bot into meetings like some transcription tools?',
-    answer: 'No. muesli is designed to capture meeting audio from your Mac rather than joining as a separate meeting participant by default.',
-  },
-  {
-    question: 'When is Otter.ai still the better choice?',
-    answer: 'Otter.ai may fit teams that explicitly want a mature hosted transcription platform with shared cloud notes and centralized search. muesli is the better choice when the point is local Mac capture, no meeting bot by default, and ownership of the raw transcript.',
-  },
-  {
-    question: 'Does muesli work on macOS?',
-    answer: 'Yes. muesli is a native macOS app focused on Apple Silicon Macs.',
+    question: 'Can I transcribe a meeting offline?',
+    answer: 'Yes. Download a speech model first. muesli then runs speech recognition on your Apple Silicon Mac or x64 Windows PC.',
   },
   {
     question: 'Can muesli make AI meeting summaries?',
-    answer: 'Yes. muesli can create meeting notes from transcripts, with summarization choices layered on top of the captured meeting record.',
+    answer: 'Yes. On Windows, the built-in local option summarizes on your PC. If you choose a cloud provider for summaries, it receives your transcript.',
   },
   {
-    question: 'Can meeting transcription run locally on a Mac?',
-    answer: 'Yes. muesli is built for local-first meeting transcription on Apple Silicon Macs. The normal capture path starts from your own Mac rather than a hosted transcription workspace or meeting assistant bot.',
-  },
-  {
-    question: 'Does local-first mean everything is offline?',
-    answer: 'No. Local-first means the transcription workflow starts on your Mac. Model downloads, updates, calendar sync, and optional cloud summarization may still use the internet.',
+    question: 'Can I dictate a follow-up email?',
+    answer: 'Yes. Click in your draft, hold your dictation shortcut and speak. Release the key to paste the text. Try Right Command on Mac or F8 on Windows.',
   },
 ];
 
 const firefliesAiAlternativeFaqItems = [
   {
-    question: 'Is muesli a Fireflies.ai alternative?',
-    answer: 'Yes, if you want meeting transcription and notes on macOS without relying on a hosted AI meeting assistant as the default workflow. muesli is a local-first alternative, not a feature-for-feature clone.',
+    question: 'Is muesli a Fireflies.ai alternative for Mac and Windows?',
+    answer: 'Yes. On an Apple Silicon Mac or x64 Windows PC, muesli transcribes your calls locally. You can review the notes and ask Chat about a decision.',
   },
   {
     question: 'Does muesli send a bot into meetings?',
-    answer: 'No. muesli captures meeting audio from the Mac in the call instead of sending a separate AI notetaker participant into the meeting.',
+    answer: 'No. Tell everyone you’re recording and get their permission. Then start recording in muesli to capture your mic and the call audio.',
   },
   {
-    question: 'Does muesli work on macOS?',
-    answer: 'Yes. muesli is a native macOS app built for Apple Silicon Macs, with local speech-to-text for dictation and meeting transcription workflows.',
+    question: 'Can I keep my meeting summary on my PC?',
+    answer: 'Yes. Choose the built-in local notes option on Windows. For Chat, select a compatible provider. Picking a provider in Chat also changes the one used for meeting notes.',
   },
   {
-    question: 'Can muesli summarize meetings like Fireflies.ai?',
-    answer: 'muesli can create AI-powered meeting notes from transcripts, with optional summarization backends. The key distinction is that transcription starts closer to the Mac instead of beginning as a hosted meeting assistant workflow.',
-  },
-  {
-    question: 'Which is better for team-wide meeting search?',
-    answer: 'Fireflies.ai can make sense if your main requirement is centralized team search and cloud meeting intelligence. muesli is the better default when you care more about local capture, inspectability, no bot in the room, and ownership of the transcript.',
-  },
-  {
-    question: 'Is local-first meeting transcription more private?',
-    answer: 'It is a narrower default. Local-first transcription reduces the need to upload meeting audio just to produce a transcript, while optional cloud summaries or integrations remain separate choices.',
+    question: 'What does a cloud provider receive?',
+    answer: 'For a cloud summary, the provider receives the transcript and your instructions. For Chat, it receives your question, conversation context and relevant search results.',
   },
 ];
 
 const appleDictationAlternativeFaqItems = [
   {
     question: 'Is muesli an Apple Dictation alternative?',
-    answer: 'Yes. muesli is the Apple Dictation alternative for Mac users who have outgrown a small OS feature and want a real speech workspace: local-first dictation, offline speech-to-text models, open-source software, and meeting transcription in one native macOS app.',
+    answer: 'Yes. On Apple Silicon Macs, muesli gives you a hold-to-talk shortcut, a choice of local speech models and a history of your dictations.',
   },
   {
-    question: 'Is Apple Dictation still worth using?',
-    answer: 'Yes. Apple Dictation is convenient, free, and built into macOS. It is a good fit for quick snippets and people who do not want a dedicated dictation app.',
+    question: 'Can I also use muesli on Windows?',
+    answer: 'Yes. Install muesli from the Microsoft Store on an x64 PC. Use F8 for dictation. You can also take meeting notes and ask Chat about past conversations.',
   },
   {
     question: 'Does muesli work offline?',
-    answer: 'muesli can run speech-to-text locally on Apple Silicon once local models are installed. Some surrounding features, such as downloads, updates, calendar sync, or optional cloud summaries, may still use the internet.',
+    answer: 'Yes. Once you download a local speech model, you can dictate and transcribe meetings offline. Cloud summaries need an internet connection.',
   },
   {
-    question: 'What is the best Mac dictation app for local speech-to-text?',
-    answer: 'For people who care about local speech-to-text, muesli is the app to look at first. It is Mac-native, open source, built around local ASR, and designed for hotkey dictation plus meeting transcription rather than occasional voice typing only.',
-  },
-  {
-    question: 'Does muesli replace macOS dictation everywhere?',
-    answer: 'muesli is not a system setting replacement. It is a separate Mac app built around hold-to-talk dictation, local transcription, paste-at-cursor behavior, and meeting workflows.',
-  },
-  {
-    question: 'Can muesli transcribe meetings too?',
-    answer: 'Yes. muesli can capture microphone and system audio from your Mac for meeting transcription, then let you review transcripts, create notes, and export the result.',
+    question: 'Do I have to turn off Apple Dictation?',
+    answer: 'No. muesli runs as a separate Mac app. Choose a shortcut that leaves your existing dictation shortcut free.',
   },
 ];
 
@@ -1153,60 +1123,41 @@ const alternativePageConfigs = {
     image: solarpunkParkSpeechLawnUrl,
     imageAlt: 'A Mac dictation workspace with an unbranded laptop, microphone, transcript notes, and no visible human face',
     kicker: 'Apple Dictation alternative',
-    headline: 'Apple Dictation is a feature. muesli is a speech workspace.',
-    subcopy: 'Apple Dictation is convenient, free, and already built into macOS. muesli is for Mac users who want speech-to-text to become a serious workflow: hold a hotkey, speak, release, and run local ASR models on Apple Silicon for dictation and meeting transcription.',
+    reviewed: '2026-12-30',
+    headline: 'An Apple Dictation alternative that remembers your drafts.',
+    subcopy: 'Hold Right Command, speak and release. muesli types into the app you’re using and keeps a copy in your dictation history on your Mac.',
     secondaryHref: '/mac-dictation-app/',
     secondaryText: 'Read the Mac dictation guide',
     articleHeadline: 'An Apple Dictation alternative for local Mac speech-to-text',
     lede: [
-      'Apple Dictation is the right answer when voice typing is occasional. It is built in, easy to try, and good enough when you only need a sentence here and there.',
-      'muesli is for the point where speech becomes part of your workday: longer drafts, local model choice, inspectable transcripts, meeting transcription, and a workflow that feels like software you own instead of a small OS feature you work around.',
+      'The browser refreshed. The form went blank. You just spent three minutes dictating that reply. Open your muesli history, copy the last dictation and paste it back.',
     ],
     sections: [
       {
-        eyebrow: 'Positioning',
-        title: 'What is Apple Dictation good at?',
-        body: ['Apple Dictation is good at being available. It ships with macOS, works in many text fields, and does not ask you to learn a new product before speaking a sentence.', 'If you only dictate short snippets once in a while, that convenience may be the whole point. muesli is not trying to replace that default for everyone.'],
+        title: 'Why switch from Apple Dictation on Mac?',
+        body: ['Apple Dictation ships with macOS and works well for a quick reply. We built muesli for longer drafts, meeting transcripts and the days when you want to find something you said last week.'],
       },
       {
-        eyebrow: 'Why switch',
-        title: 'Why look for an Apple Dictation alternative for Mac?',
-        body: ['People usually look for an Apple Dictation alternative when they want speech-to-text to stop feeling like a tiny system convenience: a dedicated hotkey, model choice, offline-capable transcription, transcript history, and clearer control over what happens after audio becomes text.', 'muesli is built for that jump. It is Mac-native, open source, and focused on local-first dictation and meeting transcription on Apple Silicon.'],
-      },
-      {
-        eyebrow: 'Offline',
         title: 'Can dictation run offline on a Mac?',
-        body: ['Yes. With local ASR models installed, speech-to-text can run on the Mac itself instead of starting with a cloud transcription request.', 'That does not mean every surrounding feature is always offline. Downloads, updates, calendar sync, and optional AI summaries may still use the internet. The important part is that the normal dictation path can begin locally.'],
+        body: ['Yes. Pick a speech model such as Parakeet or Whisper and download it once. Your Apple Silicon Mac handles speech recognition, even in airplane mode.'],
       },
       {
-        eyebrow: 'Workflow',
-        title: 'What makes muesli different from built-in Mac dictation?',
-        body: ['muesli is a dedicated speech workspace, not only a text field feature. It supports hotkey dictation, local ASR model choices such as Parakeet and Whisper, transcript storage, and meeting transcription from the Mac already in the call.', 'The tradeoff is scope. Apple Dictation is lighter because it is built into the system. muesli is heavier because it gives you more control.'],
-      },
-      {
-        eyebrow: 'Fit',
-        title: 'When should I stay with Apple Dictation?',
-        body: ['Stay with Apple Dictation if you want the simplest possible voice typing, do not need meeting transcription, and are happy with the behavior macOS gives you out of the box.', 'Choose muesli if dictation is part of your actual workday: writing notes, drafting messages, speaking prompts, recording meetings, and keeping transcripts you can inspect or export.'],
+        title: 'What if you also work on Windows?',
+        body: ['Install [muesli for Windows](/windows) on your x64 PC. Hold F8 to dictate into a text field. Both apps let you record meetings and ask Chat about a saved conversation.'],
       },
     ],
     comparison: {
-      title: 'Should I use Apple Dictation or muesli on Mac?',
-      aria: 'Apple Dictation vs muesli comparison',
+      title: 'Apple Dictation vs muesli on Mac',
+      aria: 'Apple Dictation and muesli on macOS',
+      columns: ['App', 'Getting started', 'When to use it'],
       rows: [
-        ['Apple Dictation', 'Free built-in dictation for quick voice typing across macOS.', 'Best for occasional snippets, with less control over models, transcripts, and meeting workflows.'],
-        ['Cloud dictation apps', 'Polished voice-to-text with hosted AI cleanup and cross-device convenience.', 'Best when cloud processing and subscription workflows are acceptable defaults.'],
-        ['muesli', 'Local-first Mac dictation and meeting transcription with offline ASR models on Apple Silicon.', 'The better choice when you want speech-to-text to be a real workflow you control, not just a built-in text field feature.'],
+        ['Apple Dictation', 'Enable Dictation in macOS settings.', 'You want to speak a quick message with the tools already on your Mac.'],
+        ['muesli', 'Choose a local speech model and a shortcut.', 'You want to keep drafts, transcribe calls and dictate follow-ups in one app.'],
       ],
     },
-    fitTitle: 'When is muesli the better Apple Dictation alternative?',
-    fitCards: [
-      ['You dictate more than quick snippets', 'Use muesli when voice typing is part of your daily writing workflow, not just an occasional macOS convenience.'],
-      ['You want local speech-to-text on Mac', 'Use muesli when the normal transcription path should run on Apple Silicon with local ASR models after setup.'],
-      ['You also need meeting transcription', 'Use muesli when the same app should handle hotkey dictation and longer meeting transcripts from your Mac.'],
-    ],
-    faqTitle: 'What do people ask about Apple Dictation alternatives?',
-    ctaTitle: 'Want Mac dictation that feels like your software?',
-    ctaBody: 'muesli gives Apple Silicon Mac users a local-first dictation and meeting transcription workflow with open-source code, offline ASR models, and transcripts they can inspect.',
+    faqTitle: 'Using muesli alongside Apple Dictation',
+    ctaTitle: 'Try your next draft in muesli.',
+    ctaBody: 'Dictate a paragraph, then find it again in your history.',
   },
 
   '/bot-free-meeting-notes': {
@@ -1277,59 +1228,37 @@ const alternativePageConfigs = {
     image: edoWhisperUrl,
     imageAlt: 'Original Edo-period-inspired painting of two people whispering beside a writing desk and a moss garden',
     kicker: 'Otter.ai alternative',
-    headline: 'An Otter.ai alternative for Mac meeting notes without a bot.',
-    subcopy: 'Otter.ai is built for cloud transcription, meeting bots, and shared team notes. muesli is for Mac and macOS users who want meeting audio captured from their own computer, local-first transcripts, and meeting memory closer to the machine they control.',
+    reviewed: '2026-12-30',
+    headline: 'An Otter.ai alternative for Mac and Windows.',
+    subcopy: 'Get meeting notes without a bot. muesli captures both sides of the call and transcribes the audio on your computer.',
     secondaryHref: '/local-meeting-transcription-mac/',
-    secondaryText: 'Read the meeting transcription guide',
-    articleHeadline: 'An Otter.ai alternative for Mac meeting notes without a bot',
+    secondaryText: 'Read the Mac transcription guide',
+    articleHeadline: 'An Otter.ai alternative for bot-free meeting notes on Mac and Windows',
     lede: [
-      'There are good reasons to use Otter.ai: it is established, collaborative, and built around cloud meeting transcription at team scale.',
-      'If you are looking for an Otter.ai alternative for Mac, the practical question is whether every meeting needs a bot, another hosted transcript library, or another cloud place where your workday memory lives. muesli is built for meeting transcription that starts locally and stays inspectable.',
+      '“Did we promise a demo by Friday or a finished build?” Ask Chat about the call, then check the exact words in the transcript before you write back.',
     ],
     sections: [
       {
-        eyebrow: 'Positioning',
-        title: 'What is Otter.ai good at?',
-        body: ['Otter.ai is useful for teams that explicitly want cloud transcription, shared meeting notes, meeting bots, searchable conversations, and collaboration features across many calls.', 'muesli is taking the other side: if the Mac is already in the meeting, capture there first. Keep the source transcript close, then decide what deserves to become a summary or shared artifact.'],
+        title: 'Record a call without inviting a bot',
+        body: ['Join your Zoom, Teams or Google Meet call as usual. Get everyone’s permission, then start recording in muesli. Your microphone picks up your voice. Computer audio captures the other side.'],
       },
       {
-        eyebrow: 'Ownership',
-        title: 'Why look for an Otter.ai alternative for Mac?',
-        body: ['People usually look for an Otter.ai alternative for Mac when they are tired of cloud defaults. They may not want a bot joining meetings, may want direct ownership of raw transcripts, or may prefer software that begins with local capture on the Mac already in the call.', 'muesli is built around that answer: every meeting should not start by renting your meeting memory back from a hosted system.'],
-      },
-      {
-        eyebrow: 'Choice',
-        title: 'Should I use Otter.ai or muesli for meeting notes?',
-        body: ['Use Otter.ai if your team wants a mature hosted transcription workspace, shared meeting libraries, and centralized collaboration.', 'Use muesli if you want meeting transcription to start from your own Mac, avoid a bot-first workflow, and keep the raw record closer before deciding what to summarize or share.'],
-      },
-      {
-        eyebrow: 'Botless',
-        title: 'Can muesli create meeting notes without joining the call?',
-        body: ['Yes. muesli is built around capturing audio from the Mac you are already using. It can record your microphone and system audio for meetings, then turn the transcript into notes you can review.', 'That makes it useful for Zoom, Google Meet, Teams, FaceTime, browser calls, and other meeting workflows where you do not want another participant in the room.'],
-      },
-      {
-        eyebrow: 'Privacy',
-        title: 'What does local-first meeting transcription mean for privacy?',
-        body: ['Local-first does not mean pretending privacy is magic. It means the default transcription path starts on the device you control instead of beginning with a hosted transcription service.', 'muesli still uses normal macOS permissions for microphone, system audio, and accessibility-based workflows. Optional cloud summaries or integrations can exist, but they sit on top of the transcript workflow rather than replacing ownership of the underlying meeting record.'],
+        title: 'Where does the transcript go?',
+        body: ['muesli saves it on your Mac or PC. On [Windows](/windows), open Meetings to review the transcript and notes. On [Mac](/meeting-notes/), export the transcript as Markdown or PDF if you want a copy for the project folder.'],
       },
     ],
     comparison: {
-      title: 'How is muesli different from Otter.ai for Mac users?',
-      aria: 'Otter.ai vs muesli comparison',
+      title: 'Otter.ai vs muesli for meeting notes',
+      aria: 'Otter.ai and muesli meeting notes comparison',
+      columns: ['App', 'Where transcripts live', 'How you follow up'],
       rows: [
-        ['Otter.ai', 'Cloud transcription, shared meeting notes, meeting bots, searchable conversations, and team collaboration.', 'Best for teams that want shared cloud meeting intelligence and centralized collaboration.'],
-        ['muesli', 'Local-first macOS speech workspace for dictation and meeting transcription with raw transcript review and exports.', 'Best for Mac users who want local-first meeting transcription, open-source software, and direct control.'],
+        ['Otter.ai', 'A shared cloud workspace.', 'Search calls and collaborate on meeting notes with teammates.'],
+        ['muesli', 'A local library on your Mac or Windows PC.', 'Check the transcript, ask Chat about a promise and dictate your reply.'],
       ],
     },
-    fitTitle: 'When is muesli the better Otter.ai alternative for Mac?',
-    fitCards: [
-      ['Want Mac meeting notes without a bot?', 'Use muesli when you want to capture a meeting from your own Mac instead of inviting another assistant into the call.'],
-      ['Want transcripts you can inspect and export?', 'Use muesli when the raw transcript matters and you want notes or exports you can keep outside a hosted meeting workspace.'],
-      ['Want one app for dictation and meetings?', 'Use muesli when your speech workflow includes both quick dictation during the day and longer meeting transcription after calls.'],
-    ],
-    faqTitle: 'What do people ask when comparing Otter.ai and muesli?',
-    ctaTitle: 'Want meeting notes you own instead of renting them from the cloud?',
-    ctaBody: 'muesli gives macOS users a local-first way to capture meetings, review transcripts, and create notes without making every conversation start inside another hosted workspace.',
+    faqTitle: 'Switching from Otter.ai',
+    ctaTitle: 'Keep the whole conversation.',
+    ctaBody: 'Try muesli on your next call and check the transcript before sending your recap.',
   },
   '/fireflies-ai-alternative': {
     breadcrumb: 'Fireflies.ai Alternative',
@@ -1337,55 +1266,37 @@ const alternativePageConfigs = {
     image: solarpunkFirefliesAiAlternativeUrl,
     imageAlt: 'A dusk solarpunk meeting-notes workspace with garden lanterns, an unbranded laptop, a microphone, and no visible human face',
     kicker: 'Fireflies.ai alternative',
-    headline: 'A Fireflies.ai alternative for people who want meeting memory they can own.',
-    subcopy: 'Fireflies.ai is a broad AI meeting assistant for recording, transcribing, summarizing, and searching meetings across a team. muesli is for macOS users who want meeting transcription to begin on the Mac already in the call, without sending a bot into every room or renting their workday memory back from the cloud.',
+    reviewed: '2026-12-30',
+    headline: 'A Fireflies.ai alternative for local meeting notes.',
+    subcopy: 'Record calls on Mac or Windows without adding a bot. muesli keeps the transcript on your computer so you can look up what a customer actually said.',
     secondaryHref: '/local-meeting-transcription-mac/',
-    secondaryText: 'Read the local meeting transcription guide',
-    articleHeadline: 'A Fireflies.ai alternative for local-first meeting notes',
+    secondaryText: 'Read the Mac transcription guide',
+    articleHeadline: 'A Fireflies.ai alternative for local meeting notes on Mac and Windows',
     lede: [
-      'Fireflies.ai is built for teams that want recordings, transcripts, summaries, searchable meeting history, and workflow integrations in one hosted system.',
-      'muesli is a different choice for Mac users: capture from the machine already in the call, keep the transcript inspectable, and decide when summaries or cloud services should enter the workflow.',
+      'Three customers asked for an export last week. Which one needed CSV? Ask Chat, check the transcript and send the right person a reply.',
     ],
     sections: [
       {
-        eyebrow: 'Context',
-        title: 'What is Fireflies.ai good at?',
-        body: ['Fireflies.ai is built as an AI meeting assistant for teams that want recordings, transcripts, summaries, searchable meeting history, and workflow integrations in one hosted system.', 'That can be useful when the goal is shared meeting memory across a sales team, recruiting team, customer success team, or any organization that wants meeting content pushed into a cloud workspace automatically. If that is the job, Fireflies.ai is a strong fit.'],
+        title: 'Take notes on Mac or Windows',
+        body: ['With everyone’s permission, record your microphone and call audio in muesli. On an Apple Silicon Mac or x64 Windows PC, your downloaded speech model turns that audio into a transcript on the device.'],
       },
       {
-        eyebrow: 'Why switch',
-        title: 'Why look for a Fireflies.ai alternative on Mac?',
-        body: ['The reason to look elsewhere is usually not that Fireflies.ai lacks features. It is that the product shape may be heavier than the workflow.', 'Some people do not want a meeting bot joining calls, storing conversations in another cloud system, and turning every meeting into a hosted workspace they have to manage. They want the transcript to start on their own Mac, remain inspectable, and stay closer to the person who was actually in the meeting.'],
-      },
-      {
-        eyebrow: 'Local-first',
-        title: 'What does muesli do differently from an AI meeting bot?',
-        body: ['muesli treats meeting notes as something that should begin near the audio source. It captures microphone and system audio from your Mac, creates a transcript you can inspect, and lets summaries sit on top of that source material.', 'The important difference is not a larger feature checklist. It is the default: your meeting memory starts on your machine before it becomes anything else.'],
-      },
-      {
-        eyebrow: 'When not',
-        title: 'When should I still choose Fireflies.ai?',
-        body: ['Choose Fireflies.ai if you mainly want a mature cloud meeting assistant for a team, with centralized meeting search, CRM-style workflows, collaboration features, and broad integrations.', 'muesli is not trying to clone that entire platform. It is the better choice when the priority is local-first Mac capture, ownership, and avoiding another cloud workspace for your workday memory.'],
+        title: 'Narrow the search to last week’s calls',
+        body: ['In [muesli for Windows](/windows), attach a date range or specific meetings in Chat. Ask “Which customers asked for CSV?” If you choose a cloud provider, it receives the relevant passages. [Check what gets shared](/windows/privacy) before asking about a sensitive call.'],
       },
     ],
     comparison: {
-      title: 'Should I use Fireflies.ai or muesli for meeting notes?',
-      aria: 'Fireflies.ai vs muesli comparison',
+      title: 'Fireflies.ai vs muesli for customer calls',
+      aria: 'Fireflies.ai and muesli meeting notes comparison',
+      columns: ['App', 'Meeting library', 'When to use it'],
       rows: [
-        ['Fireflies.ai', 'Hosted AI meeting assistant for recording, transcription, summaries, search, integrations, and team workflows.', 'Best for teams that want a centralized cloud meeting assistant with broad automation.'],
-        ['muesli', 'Local-first macOS speech workspace for dictation and meeting transcription from the Mac already in the call.', 'Best for Mac users who want local-first capture, open-source software, and fewer cloud assumptions.'],
+        ['Fireflies.ai', 'A hosted workspace for team recordings, notes and search.', 'Your team wants to connect call notes to a CRM and automate follow-ups.'],
+        ['muesli', 'Transcripts stored on your own Mac or Windows PC.', 'You want to review the conversation and choose which details to share with your team.'],
       ],
     },
-    fitTitle: 'When is muesli the better Fireflies.ai alternative?',
-    fitCards: [
-      ['When you do not want a bot in the meeting', 'Use muesli when the people in the call should not need to see another AI participant just so you can keep useful notes.'],
-      ['When you want local transcription on macOS', 'muesli is built for Mac users who want meeting transcription to start from the machine already handling the call.'],
-      ['When you care about owning the raw transcript', 'A summary is useful, but the transcript is the source. muesli keeps that source visible instead of hiding it behind a hosted memory layer.'],
-      ['When open-source software matters', 'muesli gives technical users and teams a more inspectable path than a closed meeting assistant workflow.'],
-    ],
-    faqTitle: 'What do people ask when comparing Fireflies.ai and muesli?',
-    ctaTitle: 'Want meeting notes without renting your workday memory from the cloud?',
-    ctaBody: 'muesli is open-source, Mac-native, and built for people who want meeting transcription to start on the machine they control.',
+    faqTitle: 'Switching from Fireflies.ai',
+    ctaTitle: 'Try muesli on your next customer call.',
+    ctaBody: 'Keep the transcript and pull up the exact request when it’s time to follow up.',
   },
 };
 
@@ -1415,18 +1326,18 @@ const recentPosts = [
     image: legalDictationUrl, imageAlt: searchGuides['/for-lawyers'].imageAlt,
   },
   {
-    path: '/littlebird-alternative/', title: littlebirdComparison.headline, excerpt: littlebirdComparison.description,
-    category: 'Comparisons', tags: ['Comparisons', 'Privacy', 'Local AI'], date: littlebirdComparison.reviewed,
+    path: '/littlebird-alternative', title: littlebirdComparison.headline, excerpt: littlebirdComparison.description,
+    category: 'Comparisons', tags: ['Comparisons', 'Privacy', 'Local AI'], date: '2026-12-10',
     readTime: '2 min read', image: littlebirdComparison.image, imageAlt: littlebirdComparison.imageAlt,
   },
   {
-    path: '/coast-local-alternative/', title: coastLocalComparison.headline, excerpt: coastLocalComparison.description,
-    category: 'Comparisons', tags: ['Comparisons', 'Privacy', 'Agent Guides'], date: coastLocalComparison.reviewed,
+    path: '/coast-local-alternative', title: coastLocalComparison.headline, excerpt: coastLocalComparison.description,
+    category: 'Comparisons', tags: ['Comparisons', 'Privacy', 'Agent Guides'], date: '2026-12-10',
     readTime: '2 min read', image: coastLocalComparison.image, imageAlt: coastLocalComparison.imageAlt,
   },
   {
-    path: '/screenpipe-alternative/', title: screenpipeComparison.headline, excerpt: screenpipeComparison.description,
-    category: 'Comparisons', tags: ['Comparisons', 'Privacy', 'Agent Guides'], date: screenpipeComparison.reviewed,
+    path: '/screenpipe-alternative', title: screenpipeComparison.headline, excerpt: screenpipeComparison.description,
+    category: 'Comparisons', tags: ['Comparisons', 'Privacy', 'Agent Guides'], date: '2026-12-10',
     readTime: '2 min read', image: screenpipeComparison.image, imageAlt: screenpipeComparison.imageAlt,
   },
   ...articlePosts.map(post => ({ ...post, excerpt: post.description })),
@@ -1513,12 +1424,12 @@ const blogPostEntries = [
   },
   {
     path: '/apple-dictation-alternative',
-    title: 'Apple Dictation is a feature. muesli is a speech workspace.',
-    excerpt: 'When built-in voice typing stops being enough: local model choice, transcript history, meeting transcription, and a workflow you control.',
+    title: alternativePageConfigs['/apple-dictation-alternative'].headline,
+    excerpt: alternativePageConfigs['/apple-dictation-alternative'].subcopy,
     category: 'Dictation',
     tags: ['Dictation', 'Local AI', 'Privacy'],
     date: '2026-06-25',
-    readTime: '9 min read',
+    readTime: '2 min read',
     image: solarpunkParkSpeechLawnUrl,
     imageAlt: 'Mac dictation workspace with an unbranded laptop, microphone, transcript notes, and no visible human face',
   },
@@ -1583,7 +1494,7 @@ const blogPostEntries = [
     excerpt: searchGuides['/granola-alternative'].description,
     category: 'Comparisons',
     tags: ['Comparisons', 'Meeting Notes', 'Privacy'],
-    date: searchGuides['/granola-alternative'].reviewed,
+    date: '2026-09-09',
     readTime: '5 min read',
     image: dutchWhisperUrl,
     imageAlt: 'Original Dutch Golden Age-inspired painting of two people whispering beside books and a writing desk',
@@ -1605,30 +1516,30 @@ const blogPostEntries = [
     excerpt: searchGuides['/wispr-flow-alternative'].description,
     category: 'Comparisons',
     tags: ['Comparisons', 'Dictation', 'Privacy'],
-    date: searchGuides['/wispr-flow-alternative'].reviewed,
+    date: '2026-09-09',
     readTime: '5 min read',
     image: impressionistWhisperUrl,
     imageAlt: 'Original Impressionist-inspired salon painting of one person whispering an observation to another in a sunlit room',
   },
   {
     path: '/otter-ai-alternative',
-    title: 'An Otter.ai alternative for meeting notes without a bot',
-    excerpt: 'A Mac-first comparison for people who want meeting capture and local speech-to-text without inviting another participant into every call.',
+    title: alternativePageConfigs['/otter-ai-alternative'].headline,
+    excerpt: alternativePageConfigs['/otter-ai-alternative'].subcopy,
     category: 'Comparisons',
     tags: ['Comparisons', 'Meeting Notes', 'Privacy'],
     date: '2026-06-20',
-    readTime: '9 min read',
+    readTime: '2 min read',
     image: edoWhisperUrl,
     imageAlt: 'Original Edo-period-inspired painting of two people whispering beside a writing desk and a moss garden',
   },
   {
     path: '/fireflies-ai-alternative',
-    title: 'A Fireflies.ai alternative for local-first meeting notes',
-    excerpt: 'What it looks like when meeting transcription starts on the Mac already in the call instead of with a hosted meeting assistant.',
+    title: alternativePageConfigs['/fireflies-ai-alternative'].headline,
+    excerpt: alternativePageConfigs['/fireflies-ai-alternative'].subcopy,
     category: 'Comparisons',
     tags: ['Comparisons', 'Meeting Notes', 'Privacy'],
     date: '2026-06-20',
-    readTime: '9 min read',
+    readTime: '2 min read',
     image: solarpunkFirefliesAiAlternativeUrl,
     imageAlt: 'Solarpunk local meeting workspace with a Mac, microphone, transcript notes, and no visible human face',
   },
@@ -2404,6 +2315,7 @@ function faqSchema(path, items) {
 }
 
 function baseStructuredData(path, extras = []) {
+  const isComparison = /-alternative$|-vs-muesli$/.test(path);
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -2413,10 +2325,11 @@ function baseStructuredData(path, extras = []) {
         '@id': `${siteData.siteUrl}/#website`,
         url: `${siteData.siteUrl}/`,
         name: siteData.name,
-        description: path.startsWith('/windows') ? 'Open-source dictation and meeting transcription for Mac and Windows.' : siteData.description,
+        description: path.startsWith('/windows') || isComparison ? 'Open-source dictation and meeting transcription for Mac and Windows.' : siteData.description,
         publisher: { '@id': `${siteData.siteUrl}/#organization` },
       },
       softwareSchema(path),
+      ...(isComparison ? [softwareSchema('/windows')] : []),
       pageSchema(path),
       ...extras,
     ],
@@ -2586,7 +2499,7 @@ function GardenDownload({ windows }) {
         <h2 id="garden-download-title">Right to Free<br />Speech to Text</h2>
         {windows ? <>
           <p>Dictate your next idea. Keep a transcript of your next conversation. It all starts on your PC.</p>
-          <a className="garden-download-button download-cta" href={windowsProduct.downloadUrl}><img src={iconUrl} alt="" />Get for Windows <ArrowRight size={18} /></a>
+          <StoreBadge />
           <small>Free and open source · Windows x64</small>
         </> : <>
           <p>Dictate your next idea. Keep a transcript of your next conversation. It all starts on your Mac.</p>
@@ -3101,7 +3014,7 @@ function FloatingNav({ className, children }) {
   return <nav ref={navRef} className={`${className} floating-nav`}>{children}</nav>;
 }
 
-function ProductPageNav() {
+function ProductPageNav({ downloadHref = downloadUrl }) {
   return (
     <FloatingNav className="product-nav">
       <a className="brand" href="/" aria-label="muesli home">
@@ -3115,7 +3028,7 @@ function ProductPageNav() {
         <a href="/blog/">Blog</a>
         <a href="/docs/">Docs</a>
         <a href="/changelog">Releases</a>
-        <a className="product-nav-cta download-cta" href={downloadUrl}>
+        <a className="product-nav-cta download-cta" href={downloadHref}>
           <Download size={17} />
           Download
         </a>
@@ -3375,8 +3288,7 @@ function BlogPage() {
 
           <h1>Speech-to-text should be something you can understand, run, and own.</h1>
           <p>
-            Notes on local ASR, Mac dictation, meeting capture, privacy, model architecture, and the tools
-            that shape how speech becomes part of your workday.
+            Guides to dictation and meeting notes on Mac and Windows, plus a look at how we build our speech models.
           </p>
         </div>
         <div className="blog-hero-signal" aria-label="muesli blog focus">
@@ -3483,7 +3395,7 @@ function BlogPage() {
         <div>
 
           <h2>Read the source. Run the app. Keep the transcript close.</h2>
-          <p>muesli is open-source Mac dictation and meeting transcription built for local ASR on Apple Silicon.</p>
+          <p>Dictate and transcribe meetings locally on Mac and <a href="/windows">Windows</a>.</p>
         </div>
         <div className="blog-cta-actions">
           <a className="primary-cta download-cta" href={downloadUrl}><Download size={18} /> Download for macOS</a>
@@ -4461,7 +4373,21 @@ const searchGuideImages = {
   journalists: reporterFerryUrl,
 };
 
+function DesktopDownloads({ footer = false }) {
+  return (
+    <div className="desktop-actions" id={footer ? undefined : 'downloads'}>
+      <a className="primary-cta download-cta" href={downloadUrl}>
+        <Download size={19} /> {footer ? 'Get for Mac' : 'Download for macOS'}
+      </a>
+      {footer ? <StoreBadge /> : (
+        <a className="primary-cta download-cta" href="/windows"><WindowsLogo /> Get for Windows</a>
+      )}
+    </div>
+  );
+}
+
 function SearchGuidePage({ route }) {
+  const desktop = routeMeta[route].desktopDownloads;
   const guide = searchGuides[route];
   const image = searchGuideImages[guide.image];
   const faqs = guide.faqs.map(([question, answer]) => ({ question, answer }));
@@ -4490,7 +4416,8 @@ function SearchGuidePage({ route }) {
   return (
     <main className="product-page article-page search-guide-page">
       <JsonLd data={structuredData} />
-      <ProductPageNav />
+      {desktop && <link rel="stylesheet" href={comparisonStyles} />}
+      <ProductPageNav downloadHref={desktop ? '#downloads' : undefined} />
       <article className="seo-article">
         <figure className="seo-article-image">
           <img src={image} alt={guide.imageAlt} />
@@ -4500,9 +4427,11 @@ function SearchGuidePage({ route }) {
           <h1>{guide.headline}</h1>
           <p>{boldBrand(guide.intro)}</p>
           <div className="seo-article-actions">
-            <a className="primary-cta download-cta" href={downloadUrl}>
-              <Download size={19} /> Download for macOS
-            </a>
+            {desktop ? <DesktopDownloads /> : (
+              <a className="primary-cta download-cta" href={downloadUrl}>
+                <Download size={19} /> Download for macOS
+              </a>
+            )}
             <a className="secondary-cta" href={`#${guide.sections[0].id}`}>
               Read the guide <ArrowRight size={18} />
             </a>
@@ -4582,7 +4511,9 @@ function SearchGuidePage({ route }) {
         <footer className="seo-article-cta">
           <img src={iconUrl} alt="muesli app icon" />
           <div><h2>{guide.cta}</h2><p>{guide.ctaBody}</p></div>
-          <a className="primary-cta download-cta" href={downloadUrl}><Download size={19} /> Download muesli</a>
+          {desktop ? <DesktopDownloads footer /> : (
+            <a className="primary-cta download-cta" href={downloadUrl}><Download size={19} /> Download muesli</a>
+          )}
         </footer>
       </article>
       <SiteFooterDirectory compact />
@@ -4591,6 +4522,7 @@ function SearchGuidePage({ route }) {
 }
 
 function AlternativeComparisonPage({ route }) {
+  const desktop = routeMeta[route].desktopDownloads;
   const config = alternativePageConfigs[route];
 
   const reviewDate = config.reviewed || (config.sources && reviewed);
@@ -4608,6 +4540,7 @@ function AlternativeComparisonPage({ route }) {
       '@type': 'Article',
       '@id': `${routeMeta[route].canonical}#article`,
       headline: config.articleHeadline,
+      dateModified: reviewDate,
       description: routeMeta[route].description,
       image: routeMeta[route].ogImage || siteData.ogImageUrl,
       author: {
@@ -4622,7 +4555,8 @@ function AlternativeComparisonPage({ route }) {
   return (
     <main className="product-page article-page comparison-alternative-page">
       <JsonLd data={structuredData} />
-      <ProductPageNav />
+      {desktop && <link rel="stylesheet" href={comparisonStyles} />}
+      <ProductPageNav downloadHref={desktop ? '#downloads' : undefined} />
 
       <article className="seo-article">
         <figure className="seo-article-image">
@@ -4634,10 +4568,11 @@ function AlternativeComparisonPage({ route }) {
           <h1>{config.headline}</h1>
           <p>{config.subcopy}</p>
           <div className="seo-article-actions">
-            <a className="primary-cta download-cta" href={downloadUrl}>
-              <Download size={19} />
-              Download for macOS
-            </a>
+            {desktop ? <DesktopDownloads /> : (
+              <a className="primary-cta download-cta" href={downloadUrl}>
+                <Download size={19} /> Download for macOS
+              </a>
+            )}
             <a className="secondary-cta" href={config.secondaryHref}>
               {config.secondaryText}
               <ArrowRight size={18} />
@@ -4746,7 +4681,7 @@ function AlternativeComparisonPage({ route }) {
           </div>
         </section>
 
-        {config.sources && <EvidenceSources sources={config.sources} />}
+        {config.sources && <EvidenceSources sources={config.sources} date={reviewDate} />}
 
         <footer className="seo-article-cta">
           <img src={iconUrl} alt="muesli local speech-to-text app icon" />
@@ -4754,10 +4689,12 @@ function AlternativeComparisonPage({ route }) {
             <h2>{config.ctaTitle}</h2>
             <p>{config.ctaBody}</p>
           </div>
-          <a className="primary-cta download-cta" href={downloadUrl}>
-            <span className="apple-mark" aria-hidden="true"></span>
-            Download muesli
-          </a>
+          {desktop ? <DesktopDownloads footer /> : (
+            <a className="primary-cta download-cta" href={downloadUrl}>
+              <span className="apple-mark" aria-hidden="true"></span>
+              Download muesli
+            </a>
+          )}
         </footer>
       </article>
       <SiteFooterDirectory compact />
@@ -4940,10 +4877,10 @@ function SpeechToTextGuidePage({ route }) {
   );
 }
 
-function EvidenceSources({ sources, date = reviewed, release = '0.8.5' }) {
+function EvidenceSources({ sources, date = reviewed, release }) {
   return (
     <aside className="evidence-sources" aria-label="Sources and review date">
-      <p>Checked <time dateTime={date}>{formatBlogDate(date)}</time>. muesli features verified against release {release}. Vendor plans and features can change.</p>
+      <p>Checked <time dateTime={date}>{formatBlogDate(date)}</time>. {release && `muesli features verified against release ${release}. `}Vendor plans and features can change.</p>
       <ul>{sources.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
     </aside>
   );
@@ -5157,7 +5094,7 @@ function OnDeviceDictationPage() {
         </div>
       </section>
 
-      <section className="product-section"><EvidenceSources sources={muesliSources} /></section>
+      <section className="product-section"><EvidenceSources sources={muesliSources} release="0.8.5" /></section>
 
       <section className="product-section dictation-faq-section">
         <div className="dictation-faq-heading">

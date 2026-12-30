@@ -4,6 +4,7 @@ import {
   ChevronDown, Clock, Copy, Cpu, Download, History, Keyboard, MessageCircle, Mic2, Minus,
   Plus, Search, Settings, Smartphone, Square, SquarePen, Users, X,
 } from 'lucide-react';
+import { StoreBadge } from './StoreBadge.jsx';
 import { windowsProduct } from './platform.js';
 
 function Disclosure({ className, label, title, children }) {
@@ -62,7 +63,7 @@ export function WindowsProductMenu() {
  );
 }
 
-function WindowsLogo() {
+export function WindowsLogo() {
   return <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
     <path d="M1 1h10.3v10.3H1zm11.7 0H23v10.3H12.7zM1 12.7h10.3V23H1zm11.7 0H23V23H12.7z"/>
   </svg>;
@@ -94,9 +95,7 @@ export function PlatformsMenu() {
 
 export function WindowsDownload() {
   return <div className="desktop-download">
-    <a className="primary-cta download-cta" href={windowsProduct.downloadUrl}>
-      <WindowsLogo />Get for Windows
-    </a>
+    <StoreBadge interactive />
     <Disclosure className="download-picker" label="More download options">
       <PlatformLinks download />
     </Disclosure>
