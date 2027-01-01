@@ -10,10 +10,21 @@ DIST = ROOT / 'dist'
 ROUTES = ['superwhisper-alternative', 'granola-vs-muesli', 'on-device-dictation']
 
 
+# The release banner and historical citations can name a version. Setup copy
+# should direct readers to the current download, even when styled across tags.
+PINNED_SETUP = re.compile(
+    r'\b(?:install(?: or update to)?|download|update to|upgrade to|use|requires?)\s+'
+    r'(?:the\s+)?(?:muesli(?:-cli)?\s+)?v?\d+\.\d+\.\d+\b'
+    r'|\bmuesli(?:-cli)?\s+v?\d+\.\d+\.\d+\s+(?:(?:or|and) (?:later|newer)|CLI)\b',
+    re.I,
+)
+
+
 class Page(HTMLParser):
     def __init__(self, html):
         super().__init__()
         self.links, self.ids, self.canonicals, self.text = [], set(), [], []
+        self.descriptions = []
         self.h1s = 0
         self.in_script = False
         self.feed(html)
@@ -26,6 +37,10 @@ class Page(HTMLParser):
             self.links.append(attrs['href'])
         if tag == 'link' and attrs.get('rel') == 'canonical':
             self.canonicals.append(attrs['href'])
+        if tag == 'meta' and (attrs.get('property') or attrs.get('name')) in (
+            'description', 'og:title', 'og:description', 'twitter:title', 'twitter:description'
+        ):
+            self.descriptions.append(attrs.get('content', ''))
         if tag == 'h1':
             self.h1s += 1
         if tag == 'script':
@@ -50,6 +65,9 @@ identities = set()
 count = 0
 for file in DIST.rglob('index.html'):
     html = file.read_text()
+    page = Page(html)
+    match = PINNED_SETUP.search(' '.join(page.text + page.descriptions))
+    assert not match, f'{file}: version-specific instructions: {match.group()}'
     for node in schemas(html):
         if node.get('@id') == 'https://muesli.works/#software':
             identities.add(json.dumps(node, sort_keys=True))
@@ -63,7 +81,14 @@ for route in ROUTES:
     visible = ' '.join(page.text)
     assert page.h1s == 1, route
     assert page.canonicals == [f'https://muesli.works/{route}'], route
-    assert '2026-10-29' in html and 'v0.8.5/README.md' in html, route
+    sources = re.search(r'<aside class="evidence-sources".*?</aside>', html, re.S)
+    assert sources and re.search(r'<time datetime="\d{4}-\d{2}-\d{2}"', sources.group(), re.I), route
+    links = Page(sources.group()).links
+    repo = 'https://github.com/Muesli-HQ/muesli'
+    if route == 'on-device-dictation':
+        assert any(url.startswith(repo + '/blob/') and url.endswith('/README.md') for url in links), route
+    else:
+        assert {repo, '/windows', '/windows/privacy'}.issubset(links), route
     assert 'macOS 14.2' in visible and 'Apple Silicon' in visible, route
     assert '/download/' in page.links, route
     assert 'hosted' in visible.lower(), route

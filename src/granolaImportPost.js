@@ -1,8 +1,8 @@
 export const granolaImportPost = {
   "path": "/blog/import-granola-notes",
   "title": "Bring your Granola notes home to muesli",
-  "seoTitle": "Export Granola Notes to muesli | muesli 0.8.6",
-  "description": "Bring your Granola meeting history to your Mac. muesli imports notes and transcripts from the official export, ready to search, edit, and keep.",
+  "seoTitle": "How to export Granola notes and import them into muesli on Mac",
+  "description": "Granola’s free export includes older meetings. Here’s how to bring the ZIP or CSV into muesli on your Mac and check what came across.",
   "date": "2026-10-25",
   "category": "Meeting Notes",
   "tags": [
@@ -10,7 +10,7 @@ export const granolaImportPost = {
     "Privacy",
     "Local AI"
   ],
-  "readTime": "5 min read",
+  "readTime": "3 min read",
   "image": "/images/granola-export-guide.png",
   "imageAlt": "Export Granola notes in three steps: open Settings, generate an export, and choose workspaces.",
   "imageWidth": 2117,
@@ -19,90 +19,15 @@ export const granolaImportPost = {
   "blocks": [
     {
       "type": "paragraph",
-      "text": "Your customer calls, interviews, and team meetings become more useful when you can return to them months later. A decision from last quarter. The exact words a customer used. A commitment you need to follow through on."
+      "text": "If I move from Granola to muesli today, what happens to the meeting I had six months ago? Chances are that’s the one I’ll go looking for tomorrow."
     },
     {
       "type": "paragraph",
-      "text": "We believe you should be able to keep that history on your own machine, search it, and take it wherever you work next. That is why **muesli 0.8.6 supports Granola imports**."
-    },
-    {
-      "type": "paragraph",
-      "text": "Export your history from Granola, import it into muesli, and keep your notes and transcripts in a free, open-source app on your Mac. Your imported archive will remain available without a muesli subscription or a rolling history cutoff."
+      "text": "On your Mac, muesli can import the ZIP or CSV you get with [Granola’s free export](https://docs.granola.ai/help-center/sharing/exporting-notes). You won’t need their [paid API](https://docs.granola.ai/introduction)."
     },
     {
       "type": "heading",
-      "text": "Keep your meeting history with you"
-    },
-    {
-      "type": "paragraph",
-      "text": "Michael recently [asked for help leaving Granola](https://x.com/michael_chomsky/status/2113141317786386907):"
-    },
-    {
-      "type": "tweet",
-      "url": "https://twitter.com/michael_chomsky/status/2113141317786386907",
-      "author": "Michael (@michael_chomsky)",
-      "date": "October 22, 2026",
-      "text": "I'm looking to migrate from Granola and export away all of my data"
-    },
-    {
-      "type": "paragraph",
-      "text": "Earlier, Guido Appenzeller criticised the loss of local access and asked what other people were switching to:"
-    },
-    {
-      "type": "tweet",
-      "url": "https://twitter.com/appenz/status/2033597347868111004",
-      "author": "Guido Appenzeller (@appenz)",
-      "date": "March 16, 2026",
-      "text": "Any recommendations for good alternatives? What are you switching to?"
-    },
-    {
-      "type": "paragraph",
-      "text": "These posts describe their experiences at the time. Granola now offers a [public API on paid plans](https://docs.granola.ai/introduction) and an [official export available on Basic](https://docs.granola.ai/help-center/sharing/exporting-notes). That export is the route we use to bring your history into muesli."
-    },
-    {
-      "type": "paragraph",
-      "text": "We built this import for people making that move. You have already spent the time in those meetings. Switching apps should let you carry that work forward."
-    },
-    {
-      "type": "paragraph",
-      "text": "The difficulty of relying on someone else's storage has also shown up in community tools. The maintainer of [Granary](https://github.com/wassimk/granary), a Granola-to-Markdown exporter, archived the project after encrypted cache changes broke its exports. muesli's importer uses Granola's supported export, so you can move your history without maintaining a workaround."
-    },
-    {
-      "type": "paragraph",
-      "text": "Once imported, your notes live in muesli's local meeting library. You can search old conversations, edit notes, and export notes or transcripts as Markdown or PDF. Keep a copy in your project folder, add it to your own knowledge base, or share a document with a colleague."
-    },
-    {
-      "type": "paragraph",
-      "text": "You should have that same freedom to leave muesli. Exporting your work is part of the app."
-    },
-    {
-      "type": "heading",
-      "text": "Make muesli your next meeting notebook"
-    },
-    {
-      "type": "paragraph",
-      "text": "muesli brings dictation and meeting transcription to Apple Silicon Macs, with speech-to-text running on your device. You can continue building your meeting history alongside the notes you bring over from Granola."
-    },
-    {
-      "type": "list",
-      "items": [
-        "**Keep a local archive.** Your imported meetings are stored on your Mac. Optional iCloud sync follows your existing muesli settings.",
-        "**Find older conversations.** Global meeting search reaches imported records beyond the latest 200 shown in the meeting browser.",
-        "**Keep the original content.** Import preserves the summaries, manual notes, and transcripts present in your export, without rewriting them.",
-        "**Use ordinary files outside the app.** Export notes and transcripts as Markdown or PDF whenever you need them."
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "muesli is free and open source. For new meetings, optional AI summaries use the backend you configure, which may involve a cloud provider and its own charges. Importing existing summaries does not call an AI service."
-    },
-    {
-      "type": "heading",
-      "text": "Export from Granola in three steps"
-    },
-    {
-      "type": "paragraph",
-      "text": "Export your history from Granola, then import the ZIP or CSV into muesli 0.8.6 or later."
+      "text": "Export your notes from Granola"
     },
     {
       "type": "image",
@@ -121,59 +46,90 @@ export const granolaImportPost = {
     },
     {
       "type": "paragraph",
-      "text": "Granola will email a download link. Use the same account to download your export within 24 hours, before the link expires. Keep the ZIP or CSV files for the next step."
+      "text": "Open the email from Granola and sign in with the account you used to request the export. You have 24 hours to download it. Keep the original ZIP or CSV as a backup."
     },
     {
       "type": "paragraph",
-      "text": "**You can export on Granola's free plan.** Its official export includes eligible notes older than the 30-day in-app history window. Export is enabled on Basic and Business; Enterprise administrators control access. [Granola's export instructions](https://docs.granola.ai/help-center/sharing/exporting-notes)."
+      "text": "The useful bit for anyone on Basic is that the 30-day limit on what you can see in the app doesn’t apply to the export. It includes older eligible notes you own. On Enterprise your workspace admin has to enable exports. [Granola’s export instructions](https://docs.granola.ai/help-center/sharing/exporting-notes)"
     },
     {
       "type": "heading",
-      "text": "Bring the export into muesli"
+      "text": "Import the ZIP or CSV on your Mac"
     },
     {
       "type": "paragraph",
-      "text": "In muesli 0.8.6, open **Meetings → Import → Granola**. Select your ZIP or CSV files, check the preview, and import."
+      "text": "In muesli, open **Meetings → Import → Granola**, select the files and check the preview. Click **Import**. You’ll find the meetings in a **Granola** folder."
     },
     {
       "type": "paragraph",
-      "text": "Your meetings will appear in a **Granola** folder, with their titles and creation dates. Generated summaries keep their exported Markdown, manual notes remain separate, and transcripts retain their text and line breaks. Previously imported document IDs are skipped, preserving your local edits when you select the same records again."
+      "text": "Open an old meeting you remember well. Your own notes should be separate from Granola’s summary, and the transcript should have its original line breaks. We keep the exported Markdown. Running another AI model over a summary you already have would be a fairly odd way of importing it."
     },
     {
       "type": "paragraph",
-      "text": "This is a one-time file transfer. Once the content is imported, reading it in muesli does not require a connection to your Granola account. [Import details](https://github.com/Muesli-HQ/muesli/blob/main/docs/plans/granola-csv-import.md)."
+      "text": "If you have more than 200 meetings, use global meeting search. The browser shows the latest 200. Search goes back through the rest of your library."
+    },
+    {
+      "type": "paragraph",
+      "text": "Already edited a meeting in muesli? We skip document IDs we’ve seen before, so importing the same file again leaves your edits alone. The import is a one-time copy on your Mac. Optional iCloud sync follows your settings. [How the importer works](https://github.com/Muesli-HQ/muesli/blob/main/docs/plans/granola-csv-import.md)"
     },
     {
       "type": "heading",
-      "text": "Before you leave your old archive"
+      "text": "What to check before you switch"
     },
     {
       "type": "paragraph",
-      "text": "Check a few important meetings after importing, and keep the original export as a backup."
+      "text": "Look for a few important calls before you close your account. [Granola’s export](https://docs.granola.ai/help-center/sharing/exporting-notes) covers notes you own. It leaves out deleted notes and any note without a summary."
     },
     {
       "type": "paragraph",
-      "text": "Granola's export covers notes you own that have a summary. Deleted notes and notes without summaries are excluded, so your exported count may be lower than your in-app count. [Export scope](https://docs.granola.ai/help-center/sharing/exporting-notes)."
-    },
-    {
-      "type": "paragraph",
-      "text": "muesli can preserve only what the file contains. The October 2026 export we tested did not include audio, duration, structured participant lists, or speaker timestamps. Creation dates are labelled “Created”; missing content stays empty."
+      "text": "In the October 2026 export we tested, we got creation dates, but no audio, duration, participant list or speaker timestamps. That’s why the date you see in muesli says “Created”."
     },
     {
       "type": "heading",
-      "text": "Bring your next meeting to muesli"
+      "text": "Why we used the official export"
     },
     {
       "type": "paragraph",
-      "text": "Bring your Granola history into muesli and keep it alongside everything you record next."
+      "text": "Michael [asked how to take his data with him](https://x.com/michael_chomsky/status/2113141317786386907) when he left Granola."
+    },
+    {
+      "type": "tweet",
+      "url": "https://twitter.com/michael_chomsky/status/2113141317786386907",
+      "author": "Michael (@michael_chomsky)",
+      "date": "October 22, 2026",
+      "text": "I'm looking to migrate from Granola and export away all of my data"
     },
     {
       "type": "paragraph",
-      "text": "Your meeting notes should stay useful for as long as you need them. Keep them on your Mac, make your own backups, and choose what you do with them."
+      "text": "Guido Appenzeller had a similar question after he lost local access to his notes."
+    },
+    {
+      "type": "tweet",
+      "url": "https://twitter.com/appenz/status/2033597347868111004",
+      "author": "Guido Appenzeller (@appenz)",
+      "date": "March 16, 2026",
+      "text": "Any recommendations for good alternatives? What are you switching to?"
     },
     {
       "type": "paragraph",
-      "text": "[Download muesli for Mac](https://muesli.works/download/) · [See the 0.8.6 release](https://github.com/Muesli-HQ/muesli/releases)"
+      "text": "For a while you could use a tool like [Granary](https://github.com/wassimk/granary) to turn the local cache into Markdown. Then the cache changed, the tool could no longer read the encrypted data and the maintainer archived it. We went with the export Granola supports."
+    },
+    {
+      "type": "paragraph",
+      "text": "And if six months from now you want to leave muesli?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Open a meeting and export the notes or transcript as Markdown or PDF. Try it with the first meeting you import. We’d look fairly ridiculous asking you to move here to own your notes if we then made it difficult for you to leave."
+    },
+    {
+      "type": "paragraph",
+      "text": "muesli is free and open source. You can record new meetings on your Apple Silicon Mac and transcribe them locally. If you choose a cloud provider for new summaries, it receives the transcript and may charge for the service."
+    },
+    {
+      "type": "paragraph",
+      "text": "[Download muesli for Mac](/download/)"
     }
-  ]
+  ],
+  "modifiedDate": "2027-01-01"
 };

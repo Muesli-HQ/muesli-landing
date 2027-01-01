@@ -31,7 +31,7 @@ Meeting summaries and optional text-processing features have their own model set
 
 ## Try your first dictation
 
-Install or update to Muesli 0.8.4, open Models, and download Bodhan Core or Flex. Choose your language, wait for the model to become ready, then place your cursor in a text field and use your dictation hotkey.
+[Install muesli](https://muesli.works/download/), open Models, and download Bodhan Core or Flex. Choose your language, wait for the model to become ready, then place your cursor in a text field and use your dictation hotkey.
 
 Start with a few sentences you would actually send. Include an English term if you normally mix languages. Check the transcript and try the other Bodhan model if you prefer a different script treatment.
 

@@ -71,7 +71,7 @@ export const searchGuides = {
       ['Is muesli a free Granola alternative?', 'Yes. Dictation and local meeting transcription are free on Mac and Windows. You can keep your meeting history without a subscription.'],
       ['Can I use muesli for Windows without a meeting bot?', 'Yes. muesli captures your microphone and PC audio. Download a speech model once and you can transcribe calls offline.'],
       ['Does Granola let me access the raw transcript?', 'Yes. Granola has a copy-all option in its transcript panel. muesli saves the transcript on your computer. The Mac app can also export it as Markdown or PDF.'],
-      ['Can I import my Granola history?', 'On Mac, muesli 0.8.6 and later can import Granola’s official ZIP or CSV exports, including the notes, summaries and transcripts they contain. Keep the original export as a backup.'],
+      ['Can I import my Granola history?', 'On Mac, muesli can import Granola’s official ZIP or CSV exports, including the notes, summaries and transcripts they contain. Keep the original export as a backup.'],
       ['Does muesli work on an Intel Mac?', 'The Mac app requires Apple Silicon and macOS 14.2 or later. Some models need a newer version of macOS.'],
     ],
     related: [['Meeting notes on Windows', '/windows#meeting-notes'], ['Local meeting setup on Mac', '/local-meeting-transcription-mac'], ['Detailed Granola vs muesli comparison', '/granola-vs-muesli'], ['Meeting notes on Mac', '/meeting-notes']],

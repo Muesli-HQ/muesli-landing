@@ -1028,7 +1028,7 @@ const speechToTextGuideConfigs = {
     ctaTitle: 'Try it with a passage from your specialty.',
     ctaBody: 'Start with a de-identified note and check the draft against what you said.',
     lede: [
-      'For English medical dictation, we recommend this pair on an Apple Silicon Mac running macOS 15 or later. muesli added MedASR in 0.8.6 and MedGemma cleanup in 0.8.7. Once downloaded, both work offline.',
+      'To run both models, you’ll need an Apple Silicon Mac with macOS 15 or later. Once you’ve downloaded them, you can dictate and clean up drafts offline.',
     ],
     factsTitle: 'Set up medical dictation in muesli',
     tutorial: MedicalDictationTutorial,
@@ -1084,7 +1084,7 @@ const speechToTextGuideConfigs = {
       ['Bot-free meeting notes', '/bot-free-meeting-notes', 'For care-team discussions where the Mac already in the call can capture notes without adding a meeting bot.'],
     ],
     sources: [
-      ['muesli 0.8.7 release notes', 'https://github.com/Muesli-HQ/muesli/releases/tag/v0.8.7'],
+      ['MedGemma cleanup release notes', 'https://github.com/Muesli-HQ/muesli/releases/tag/v0.8.7'],
       ['Microsoft Dragon Medical One', 'https://www.microsoft.com/en-us/health-solutions/clinical-workflow/dragon-medical-one'],
       ['Microsoft Dragon Copilot', 'https://www.microsoft.com/en-us/health-solutions/clinical-workflow/dragon-copilot'],
       ['Abridge clinical conversations platform', 'https://www.abridge.com/product'],
@@ -4877,10 +4877,10 @@ function SpeechToTextGuidePage({ route }) {
   );
 }
 
-function EvidenceSources({ sources, date = reviewed, release }) {
+function EvidenceSources({ sources, date = reviewed }) {
   return (
     <aside className="evidence-sources" aria-label="Sources and review date">
-      <p>Checked <time dateTime={date}>{formatBlogDate(date)}</time>. {release && `muesli features verified against release ${release}. `}Vendor plans and features can change.</p>
+      <p>Checked <time dateTime={date}>{formatBlogDate(date)}</time>. Vendor plans and features can change.</p>
       <ul>{sources.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
     </aside>
   );
@@ -5094,7 +5094,7 @@ function OnDeviceDictationPage() {
         </div>
       </section>
 
-      <section className="product-section"><EvidenceSources sources={muesliSources} release="0.8.5" /></section>
+      <section className="product-section"><EvidenceSources sources={muesliSources} /></section>
 
       <section className="product-section dictation-faq-section">
         <div className="dictation-faq-heading">

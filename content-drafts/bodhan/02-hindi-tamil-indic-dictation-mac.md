@@ -7,7 +7,7 @@ status: draft
 
 # How to dictate in Hindi, Tamil, and other Indian languages on Mac
 
-You can use Bodhan in Muesli to dictate in Hindi, Tamil, Telugu, Malayalam, Bengali, and other supported Indian languages on an Apple Silicon Mac. Install Muesli 0.8.4 or later, download a Bodhan model, and select your language. The Bodhan integration requires macOS 15 or later. [Muesli's model guide](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/README.md)
+You can use Bodhan in Muesli to dictate in Hindi, Tamil, Telugu, Malayalam, Bengali, and other supported Indian languages on an Apple Silicon Mac. [Install muesli](https://muesli.works/download/), download a Bodhan model, and select your language. The Bodhan integration requires macOS 15 or later. [Muesli's model guide](https://github.com/Muesli-HQ/muesli/blob/v0.8.4/README.md)
 
 This guide walks through a first dictation and a useful way to compare the two model choices.
 

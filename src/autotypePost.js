@@ -1,9 +1,10 @@
 export const autotypePost = {
   path: '/blog/offline-autocomplete-mac',
-  title: 'How to autocomplete text in any Mac app offline',
+  title: 'How to autocomplete text offline on your Mac',
   seoTitle: 'Offline autocomplete on Mac with muesli Autotype',
-  description: 'Turn on typeahead in muesli and add muesli AutoType as a Mac input source. Once the model downloads, you can accept suggestions with Tab even with Wi-Fi off.',
+  description: 'Set up muesli AutoType on your Mac. Accept a word at a time or press Tab for the entire suggestion, even with Wi-Fi off.',
   date: '2026-12-16',
+  modifiedDate: '2027-01-01',
   category: 'Local AI',
   tags: ['Local AI', 'Privacy'],
   readTime: '2 min read',
@@ -20,7 +21,11 @@ export const autotypePost = {
   blocks: [
     {
       type: 'paragraph',
-      text: 'Why does macOS ask you to add a keyboard? That’s how [Autotype](/features/autotype) can finish a sentence in Mail, Notes or a browser without a separate extension for each app. You keep your usual keyboard and can switch back to it anytime.',
+      text: 'The slightly confusing bit about setting up [Autotype](/features/autotype) is that at some point your Mac will ask you to add a keyboard. All you wanted was for it to finish a sentence.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Registering muesli as an input source lets us suggest text in Mail, Notes and your browser without building an extension for each one. Your regular keyboard stays in the list.',
     },
     {
       type: 'tutorial',
@@ -58,10 +63,10 @@ export const autotypePost = {
       type: 'paragraph',
       text: 'Click **Add**, then **Done**. With the guide open, muesli switches to AutoType as soon as you add it.',
     },
-    { type: 'heading', text: '4. Try it in any text field' },
+    { type: 'heading', text: '4. Try it in Mail' },
     {
       type: 'paragraph',
-      text: 'Click in any text field. Start typing, hit the space bar and pause. A suggestion should appear in grey after your cursor. Once the model has downloaded, try it again with Wi-Fi off.',
+      text: 'Open a draft in Mail. Type the first few words of a sentence, hit the space bar and pause. Look for a suggestion in grey after the cursor. Once the model has downloaded, try the same thing with Wi-Fi off.',
     },
     {
       type: 'paragraph',
@@ -75,7 +80,7 @@ export const autotypePost = {
     { type: 'heading', text: 'How do I keep suggestions in Mail but turn them off in Xcode?' },
     {
       type: 'paragraph',
-      text: 'If Xcode already finishes your code, you probably don’t want muesli chiming in too. Leave **Typeahead suggestions** on. In **Settings → Experimental → AutoType**, find **Quiet in these apps** and click **Add app**.',
+      text: 'Getting two suggestions for the same line of code is one too many. Leave **Typeahead suggestions** on. In **Settings → Experimental → AutoType**, find **Quiet in these apps** and click **Add app**.',
     },
     {
       type: 'paragraph',

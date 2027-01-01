@@ -35,6 +35,7 @@ This repository builds the public website with React, Vite and a static prerende
 
 ## Publishing content
 
+- Keep install steps and page descriptions independent of the current muesli version. Link to /download/ on Mac or use `brew install --cask muesli`. Preserve OS and hardware requirements, release history and pinned technical citations.
 - Register articles in `src/articlePosts.js` using the existing post block format. The blog listing, metadata and related articles share these records. Preserve the original `date`. Set `modifiedDate` for substantive revisions. Keep quoted examples, embeds and source links intact.
 - Feature pages use `src/featureData.js`. Check `src/searchGuides.js`, comparison modules, `src/docsContent.js`, `src/siteData.js` and `src/App.jsx` for other page types. Check `prerenderRoutes`, route rendering and `vercel.json` for new paths. Preserve old URLs with redirects when necessary.
 - Give each page a single descriptive H1, a useful title and description, an early direct answer and relevant internal links. Match canonical URLs exactly, including existing slash conventions. Keep structured data consistent with visible text. Add FAQs only when they answer real questions.

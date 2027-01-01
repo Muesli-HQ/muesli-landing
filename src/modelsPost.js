@@ -2,7 +2,7 @@ export const modelsPost = {
   "path": "/blog/muesli-models-hugging-face",
   "title": "muesli models are on Hugging Face",
   "seoTitle": "muesli Cleanup Models and Apple Silicon Ports on Hugging Face",
-  "description": "Download muesli dictation cleanup models in MLX, GGUF, and LiteRT formats, plus CoreML speech recognition ports for Apple Silicon.",
+  "description": "Download our dictation cleanup models in MLX, GGUF and LiteRT formats, plus our Core ML ports of Bodhan for Apple Silicon.",
   "date": "2026-10-26",
   "category": "Model Guides",
   "tags": [
@@ -10,7 +10,7 @@ export const modelsPost = {
     "Local AI",
     "Dictation"
   ],
-  "readTime": "3 min read",
+  "readTime": "2 min read",
   "image": "/images/muesli-hugging-face-banner.webp",
   "imageAlt": "muesli’s blue waveform logo beside the yellow Hugging Face logo, above the words muesli models on Hugging Face.",
   "imageWidth": 1774,
@@ -19,19 +19,19 @@ export const modelsPost = {
   "blocks": [
     {
       "type": "paragraph",
-      "text": "We are publishing the models we fine-tune and port for muesli on [muesli HQ on Hugging Face](https://huggingface.co/Muesli-HQ). Download the weights, read the prompts, and use them in your own local speech tools under each model’s license."
+      "text": "Dictate “Move the call to Friday, sorry, Thursday.” A speech model can get every word right and still leave you with two days to choose from."
     },
     {
       "type": "paragraph",
-      "text": "Our work covers dictation cleanup and speech recognition on Apple Silicon. Publishing it lets other developers inspect our choices, reproduce the documented tests, and build on the same models."
+      "text": "We fine-tune smaller models to make that edit for you. We’ve put the weights and prompts on [Hugging Face](https://huggingface.co/Muesli-HQ) so you can try them outside muesli as well."
     },
     {
       "type": "heading",
-      "text": "Dictation cleanup models"
+      "text": "Pick a cleanup model"
     },
     {
       "type": "paragraph",
-      "text": "The cleanup models take a transcript and are trained to remove fillers, apply spoken corrections, format dictated lists, and fix clear recognition mistakes while preserving the speaker’s wording. They support English and optional app context."
+      "text": "These models take English text as input. They can remove fillers, apply corrections and lay out a list. You can also give them context from the app you’re dictating into. We’ve written up [how we taught them when to leave a sentence alone](/blog/dictation-cleanup-models/)."
     },
     {
       "type": "list",
@@ -44,11 +44,11 @@ export const modelsPost = {
     },
     {
       "type": "paragraph",
-      "text": "The cards include training details, exact prompt formats, and evaluation results. Use those prompts when testing. The reported cleanup benchmarks use authored examples; performance on your own dictations can differ."
+      "text": "Use the prompt on the model card for your first run. Our published scores use examples we wrote. I’d be more interested in how the model handles the last five things you had to correct by hand."
     },
     {
       "type": "heading",
-      "text": "Speech recognition ports for Apple Silicon"
+      "text": "Transcribe Indic speech on Apple Silicon"
     },
     {
       "type": "list",
@@ -59,20 +59,21 @@ export const modelsPost = {
     },
     {
       "type": "paragraph",
-      "text": "The Indic ports have been checked against upstream transcripts in a small set of smoke tests. Their tested configuration uses CPU and GPU on macOS 15 or later. Broader language coverage and long recordings need further evaluation."
+      "text": "We checked a small set of transcripts against the upstream models using CPU and GPU on macOS 15 or later. We still have more testing to do across languages and longer recordings."
     },
     {
       "type": "heading",
-      "text": "Build with us"
+      "text": "Before you reuse the weights"
     },
     {
       "type": "paragraph",
-      "text": "These releases build on Qwen, Liquid AI, Google, Bodhan AI / AI4Bharat, and NVIDIA. Each card identifies its upstream model and license. Check those terms before reuse, especially the custom licenses attached to LFM and Indic models."
+      "text": "Each card lists the upstream model and license. Check the terms for the one you’re using, particularly the custom licenses on the Liquid AI and Indic models. Our work builds on models from Qwen, Liquid AI, Google, Bodhan AI, AI4Bharat and NVIDIA."
     },
     {
       "type": "paragraph",
-      "text": "Start with the [muesli model collection](https://huggingface.co/Muesli-HQ/models), or explore the [muesli source code](https://github.com/Muesli-HQ/muesli). For the app, [download muesli](https://muesli.works/download/). Our [Bodhan CoreML and MLX guide](https://muesli.works/blog/bodhan-coreml-mlx-apple-silicon/) goes deeper into the Apple ports."
+      "text": "[All muesli models](https://huggingface.co/Muesli-HQ/models) · [Source code](https://github.com/Muesli-HQ/muesli) · [Download muesli](https://muesli.works/download/) · [How we ported Bodhan](https://muesli.works/blog/bodhan-coreml-mlx-apple-silicon/)"
     }
   ],
-  "imageBanner": true
+  "imageBanner": true,
+  "modifiedDate": "2027-01-01"
 };

@@ -2,7 +2,7 @@ export const medasrPost = {
   "path": "/blog/medical-dictation-mac-medasr",
   "title": "Medical dictation on Mac with MedASR and MedGemma",
   "seoTitle": "Medical dictation on Mac with MedASR and MedGemma | muesli",
-  "description": "Set up MedASR for English medical dictation and MedGemma 2 E4B for on-device cleanup. Try both on your Mac with a short sample report.",
+  "description": "Use MedASR for English medical dictation and MedGemma 2 E4B for cleanup on your Mac. Test each step against a sample report you know well.",
   "date": "2026-11-11",
   "category": "Model Guides",
   "tags": [
@@ -19,19 +19,19 @@ export const medasrPost = {
   "blocks": [
     {
       "type": "paragraph",
-      "text": "“No pleural effusion.” Three words in a radiology report. Drop the first and the finding reads the other way."
+      "text": "There are three words in “No pleural effusion.” I’d be quite interested in how well a medical dictation model spells “effusion”. I’d be a lot more worried if it missed “no”."
     },
     {
       "type": "paragraph",
-      "text": "We added Google’s MedASR to muesli in 0.8.6 so you could dictate English medical terminology on your Mac. In 0.8.7 we added MedGemma 2 E4B for the next step. MedASR turns speech into text. MedGemma takes that transcript, removes filler words, and applies spoken corrections. Once you download both models, you can dictate and clean up a draft offline. [muesli 0.8.7 release notes](https://github.com/Muesli-HQ/muesli/releases/tag/v0.8.7)"
+      "text": "You can check what happened at each step in muesli. Google’s [MedASR](https://huggingface.co/google/medasr) transcribes the audio. If you turn on cleanup, MedGemma 2 E4B removes fillers and applies spoken corrections. Both models work offline once you’ve downloaded them."
     },
     {
       "type": "paragraph",
-      "text": "MedASR is still an unusual option in a Mac dictation app. Handy also offers it. For muesli, we converted the model to Apple’s Core ML format and published the weights. The same model handles a sentence you dictate live and a recording you transcribe later. [Our Core ML model](https://huggingface.co/Muesli-HQ/medasr-coreml) · [Handy’s model list](https://models.handy.computer/models/medasr/)"
+      "text": "We converted MedASR to Core ML and published [the weights](https://huggingface.co/Muesli-HQ/medasr-coreml). You can use them for live dictation and for audio files through the CLI. [Handy](https://models.handy.computer/models/medasr/) also offers MedASR."
     },
     {
       "type": "heading",
-      "text": "Try it with a passage you know"
+      "text": "Check the transcript before and after cleanup"
     },
     {
       "type": "medicalDictationTutorial"
@@ -46,11 +46,11 @@ export const medasrPost = {
     },
     {
       "type": "paragraph",
-      "text": "For a first pass, open a blank note and dictate “Small left pleural effusion. No pneumothorax.” Read the sample back. Did it keep *left*? Did it keep *no*? Try saying “new paragraph” before the impression. muesli turns that spoken cue into a paragraph break."
+      "text": "Try a sample in a blank note. Dictate “Small left pleural effusion. No pneumothorax.” Say “new paragraph” before the impression. Check the paragraph break, then check *left* and *no* in the finished draft."
     },
     {
       "type": "paragraph",
-      "text": "To test MedASR alone on a de-identified recording, run `muesli-cli transcribe sample.wav --model medasr`. To evaluate the cleaned draft, dictate the same passage with the app hotkey and compare it with your reference text. [CLI transcription guide](/docs/cli/transcribe/)"
+      "text": "To check recognition separately, try MedASR by itself on a de-identified recording of the same passage. Run `muesli-cli transcribe sample.wav --model medasr`. Compare both drafts with your reference and check whether cleanup changed any clinical wording. [CLI transcription guide](/docs/cli/transcribe/)"
     },
     {
       "type": "heading",
@@ -62,12 +62,12 @@ export const medasrPost = {
     },
     {
       "type": "paragraph",
-      "text": "For clinicians evaluating dictation, the words that change meaning deserve their own tally. Count a missed negation or a wrong dose separately from a misplaced comma. Google calls for validation in each intended workflow and independent verification of the output. Start with a few de-identified passages from your specialty, use your usual microphone, and keep the reference text beside you. [Google’s intended use and limitations](https://huggingface.co/google/medasr#usage-and-limitations)"
+      "text": "Keep a separate count of missed negations, wrong doses and changes in laterality. A word error rate alone won’t tell you which errors changed the meaning. Validate the workflow with de-identified examples from your specialty and independently verify every draft. [Google’s intended use and limitations](https://huggingface.co/google/medasr#usage-and-limitations)"
     },
     {
       "type": "paragraph",
       "text": "[Download muesli for Mac](/download/)"
     }
   ],
-  "modifiedDate": "2026-12-09"
+  "modifiedDate": "2027-01-01"
 };

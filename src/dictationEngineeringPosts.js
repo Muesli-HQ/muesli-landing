@@ -3,7 +3,7 @@ export const dictationEngineeringPosts = [
     "path": "/blog/one-pass-dictation-mac",
     "title": "How we fine-tuned a speech model for one-pass dictation on Mac",
     "seoTitle": "One-pass dictation on Mac with muesli Pro and Lite | muesli",
-    "description": "How we fine-tuned LFM3-Audio to transcribe speech and apply edits in one pass, then tested muesli Pro and Lite against 11 local speech models.",
+    "description": "We fine-tuned LFM3-Audio to handle spoken corrections in one pass. One particularly expensive edit cost us 84 words.",
     "date": "2026-12-20",
     "category": "Model Guides",
     "tags": [
@@ -21,11 +21,11 @@ export const dictationEngineeringPosts = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "An early build of muesli got the first sentence exactly right. Then it deleted the other 84 words."
+        "text": "We gave an early version of muesli a 91-word dictation. We wanted it to change one word."
       },
       {
         "type": "paragraph",
-        "text": "The recording started with “Put the sampling note in the summary.” The speaker went on for half a minute about field interviews, a map and some footnotes. Then came the edit."
+        "text": "It started with “Put the sampling note in the summary.” The speaker spent the next half a minute talking about field interviews, a map and some footnotes, and then said this."
       },
       {
         "type": "quote",
@@ -33,19 +33,19 @@ export const dictationEngineeringPosts = [
       },
       {
         "type": "paragraph",
-        "text": "Our 4-bit model returned “Put the sampling note in the appendix.” End of document."
+        "text": "Our 4-bit model duly obliged. “Put the sampling note in the appendix.”"
       },
       {
         "type": "paragraph",
-        "text": "We kept that recording in our test suite. It captures what we wanted from muesli Pro and Lite. You should be able to change your mind halfway through a dictation and trust that the rest of the paragraph will survive."
+        "text": "Where did the other 84 words go?"
       },
       {
         "type": "heading",
-        "text": "Teaching one model to listen and edit"
+        "text": "How do you teach a model to leave the rest alone?"
       },
       {
         "type": "paragraph",
-        "text": "Our usual setup ran speech recognition first. A second model read the transcript, applied corrections and formatted the text. We wanted to go straight from audio to the words you’d paste."
+        "text": "We kept that recording in our test suite. In our usual setup we could inspect the raw transcript and see what the second model had changed during cleanup. With one-pass dictation we were asking a single model to listen, make the edit and give us the finished paragraph."
       },
       {
         "type": "paragraph",
@@ -53,11 +53,11 @@ export const dictationEngineeringPosts = [
       },
       {
         "type": "paragraph",
-        "text": "The part of our custom dataset that mattered most for that disappearing paragraph was a set of long dictations with edits aimed at one specific phrase. We gave those examples twice the weight of ordinary recordings. We also mixed in 4,300 text examples per training pass so the decoder kept practicing how to lay out an email or fix a number."
+        "text": "For our custom dataset we put together long dictations where the speaker went back and corrected one specific phrase. We gave those recordings twice the weight of ordinary dictations. We also mixed in 4,300 text examples per pass so the decoder kept practising how to lay out an email or correct a number."
       },
       {
         "type": "paragraph",
-        "text": "After three passes, we exported the same fine-tune at two precisions. Pro uses 8-bit weights. Lite uses 4-bit weights. Both returned all 91 words on the sampling note test. Lite even picked a side on “neighbourhoods.” It went with the American spelling."
+        "text": "Three passes later we exported the same fine-tune twice. Pro got the 8-bit decoder and Lite got the 4-bit one. We went back to the sampling note. **Both returned all 91 words.** Lite did take the liberty of changing “neighbourhoods” to “neighborhoods”."
       },
       {
         "type": "heading",
@@ -107,19 +107,20 @@ export const dictationEngineeringPosts = [
       },
       {
         "type": "paragraph",
-        "text": "For a long email where you tend to double back, we’d pick Pro. For quick replies, Lite has a good argument. In a separate timing test, we alternated which model ran first. Lite finished sooner on all 24 clips, with a median decode time of 643 ms against Pro’s 1,205 ms."
+        "text": "So why bother with Lite? We timed both on the same 24 clips and alternated which one went first. Lite finished sooner all 24 times. Median decode time was 643 ms for Lite and 1,205 ms for Pro. For a quick reply I’d pick Lite. For the sort of email where I’m still editing the first paragraph halfway through the third, I’d pick Pro."
       },
       {
         "type": "paragraph",
         "text": "Try changing the opening line of your next [dictation on Mac](/on-device-dictation). We’ve published both decoders on Hugging Face. [muesli Pro](https://huggingface.co/Muesli-HQ/muesli-pro-asr-v1-mlx-8bit) · [muesli Lite](https://huggingface.co/Muesli-HQ/muesli-lite-asr-v1-mlx-4bit)"
       }
-    ]
+    ],
+    "modifiedDate": "2027-01-01"
   },
   {
     "path": "/blog/dictation-cleanup-models",
     "title": "How we trained muesli to format dictated emails, lists and corrections",
     "seoTitle": "How muesli formats dictated emails, lists and corrections | muesli",
-    "description": "When should three items become a list? See the transcripts we used to test our cleanup models and how often they matched the intended formatting.",
+    "description": "We fine-tuned three models to clean up dictation on a Mac. Getting a small model to leave a sentence alone took a surprising amount of work.",
     "date": "2026-12-20",
     "category": "Model Guides",
     "tags": [
@@ -145,7 +146,7 @@ export const dictationEngineeringPosts = [
       },
       {
         "type": "paragraph",
-        "text": "We’d send it as one sentence. But give us three repairs to jot down for the flat and we’d like a checklist. Getting a small model to make that call took more work than getting it to drop an “um.”"
+        "text": "I’d be very surprised to receive that message with three bullet points. And yet if I were making a note of three things to fix in the flat, I’d be quite annoyed if I had to go back and add the bullets myself."
       },
       {
         "type": "heading",
@@ -153,11 +154,11 @@ export const dictationEngineeringPosts = [
       },
       {
         "type": "paragraph",
-        "text": "We built a custom dataset of rough transcripts paired with the text we wanted at the cursor. For every example where we wanted bullets, we had to think about what would make us keep the same words in a sentence."
+        "text": "So much for counting the items. Both sentences have three. So when we built our custom dataset, we paired each rough transcript with the text we’d actually want pasted into the app."
       },
       {
         "type": "paragraph",
-        "text": "Here’s an actual input from our held-out set."
+        "text": "Take this one from our test set."
       },
       {
         "type": "quote",
@@ -186,7 +187,7 @@ export const dictationEngineeringPosts = [
       },
       {
         "type": "paragraph",
-        "text": "One of our tests starts with a request to delete something."
+        "text": "How much of this would you delete?"
       },
       {
         "type": "quote",
@@ -194,7 +195,7 @@ export const dictationEngineeringPosts = [
       },
       {
         "type": "paragraph",
-        "text": "Here’s what the model pasted."
+        "text": "This is what came back."
       },
       {
         "type": "quote",
@@ -202,7 +203,7 @@ export const dictationEngineeringPosts = [
       },
       {
         "type": "paragraph",
-        "text": "We deliberately kept “Okay so.” You can hear how the person talks. We wanted the model to pick up the change of plan and leave that voice alone."
+        "text": "We left “Okay so” in our reference answer on purpose. If that’s how you start a sentence, why should a dictation app have an opinion on it?"
       },
       {
         "type": "paragraph",
@@ -254,23 +255,24 @@ export const dictationEngineeringPosts = [
       },
       {
         "type": "paragraph",
-        "text": "The smallest model went from **46 to 119 exact matches**. On the 28 email examples alone, it went from two to 14. That’s the result we care about when you’re halfway out the door, dictating a reply you’d like to send as soon as you lift your finger."
+        "text": "The smallest model went from **46 to 119 exact matches**. On the 28 emails alone it went from two to 14. A sevenfold improvement, which sounds quite impressive until you realise we still had to edit half the emails to match our own answers."
       },
       {
         "type": "paragraph",
-        "text": "Our reference text reflects our own formatting choices. If you’re trying the models, give them a shopping list and a message asking someone to pick up the same groceries. See which one gets bullets."
+        "text": "Of course, we wrote the answers too. If you want to see whether you agree with us, dictate a shopping list. Then ask somebody to pick up the very same groceries over WhatsApp. See which one gets bullets."
       },
       {
         "type": "paragraph",
         "text": "[Download the cleanup models on Hugging Face](https://huggingface.co/collections/Muesli-HQ/muesli-cleanup-models-blend-v15-6b093bebd62742b964dec28b) · [Try dictation in muesli](/on-device-dictation)"
       }
-    ]
+    ],
+    "modifiedDate": "2027-01-01"
   },
   {
     "path": "/blog/metal-4-dictation-apple-silicon",
     "title": "How Metal 4 cut peak memory by 80% for muesli Pro on Apple Silicon",
     "seoTitle": "Metal 4 for Mac dictation with 80% less peak memory | muesli",
-    "description": "We wrote a native Metal 4 decoder for Apple Silicon. On an M5, muesli Pro’s peak memory fell from 2,502 MB to 505 MB. Here’s how Lite fared on speed.",
+    "description": "On an M5 we brought muesli Pro’s peak memory down from 2,502 MB to 505 MB. On one set of recordings we also made Pro slower.",
     "date": "2026-12-20",
     "category": "Model Guides",
     "tags": [
@@ -288,23 +290,23 @@ export const dictationEngineeringPosts = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "We got a 30-second dictation down to just under a second of processing time. Then we turned to the memory bill. If you’re running a browser, a video call and an editor, how much room does that leave for dictation?"
+        "text": "We had a fairly elaborate way of making you wait for your first dictation. We’d load the model in advance so you wouldn’t have to wait for it, and then promptly throw it out of memory."
       },
       {
         "type": "paragraph",
-        "text": "On our test Mac, muesli Pro peaked at **2,502 MB** in the MLX benchmark. Our native Metal 4 decoder brought that down to **505 MB**. The biggest speed gain went to muesli Lite."
+        "text": "Preloading the meeting model evicted the dictation model we’d just warmed up. So when you let go of the hotkey, your Mac had to load the same model all over again."
       },
       {
         "type": "heading",
-        "text": "First we fixed the wait after launch"
+        "text": "What we fixed in MLX"
       },
       {
         "type": "paragraph",
-        "text": "We’d warm up the dictation model when muesli opened. Then the app would preload a meeting model and evict the dictation model we’d just warmed up. You paid the loading cost again the first time you let go of the hotkey."
+        "text": "We stopped the meeting model from evicting the dictation model, removed a duplicate copy of the audio encoder weights and cached the instructions that stay the same between dictations. In a live development build, the wait after the first dictation fell from 3.44 seconds to 0.76 seconds. [MLX performance changes](https://github.com/Muesli-HQ/muesli/pull/835)"
       },
       {
         "type": "paragraph",
-        "text": "We fixed that, removed a duplicate copy of the audio encoder weights and cached the instructions that stay the same between dictations. In a live development build, the wait after the first dictation fell from 3.44 seconds to 0.76 seconds. All of that happened while we were still using MLX. [MLX performance changes](https://github.com/Muesli-HQ/muesli/pull/835)"
+        "text": "We could process a 30-second dictation in just under a second. But muesli Pro still peaked at **2,502 MB** in our MLX benchmark. That’s quite a bit of memory for an app sitting in your menu bar."
       },
       {
         "type": "heading",
@@ -373,11 +375,11 @@ export const dictationEngineeringPosts = [
       },
       {
         "type": "paragraph",
-        "text": "Lite saved nearly half a second on the [Voice Arena recordings](https://voicearena.com/dictation-bench). Pro took 210 ms longer on that set. We kept the result in the table because it changes which model we’d pick for rapid-fire replies."
+        "text": "On the 151 [Voice Arena recordings](https://voicearena.com/dictation-bench), Lite saved 450 ms. Pro took 210 ms longer. If we’d only run our 40 internal clips, we’d have told you both models got faster. And we’d have been wrong."
       },
       {
         "type": "paragraph",
-        "text": "We checked the words too. On Voice Arena, Pro’s intended word error rate went from 4.29% to 4.38%. Lite’s went from 4.80% to 4.86%."
+        "text": "Pro’s peak memory fell to **505 MB**, about a fifth of what it used in MLX. On Voice Arena its intended word error rate went from 4.29% to 4.38%. Lite went from 4.80% to 4.86%."
       },
       {
         "type": "heading",
@@ -395,6 +397,7 @@ export const dictationEngineeringPosts = [
         "type": "paragraph",
         "text": "If you already have the MLX models on macOS 26 or later, you can choose **Update** in Models when the Metal upgrade appears. Your existing download keeps working offline until you switch. [How model updates work](https://github.com/Muesli-HQ/muesli/pull/852)"
       }
-    ]
+    ],
+    "modifiedDate": "2027-01-01"
   }
 ];

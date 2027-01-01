@@ -2,8 +2,9 @@ export const audioFilePost = {
   path: '/blog/transcribe-audio-file-mac',
   title: 'How to transcribe an audio file offline on your Mac',
   seoTitle: 'How to transcribe audio offline on Mac for free | muesli',
-  description: 'Open muesli, go to Meetings → Import → Audio file… and pick an M4A, MP3, WAV or MP4. Once you’ve downloaded a speech model, your Mac can transcribe the recording offline for free.',
+  description: 'AirDrop a voice memo to your Mac, transcribe it offline in muesli and export the transcript as Markdown or PDF. You can also import a Zoom MP4.',
   date: '2026-12-16',
+  modifiedDate: '2027-01-01',
   category: 'Meeting Notes',
   tags: ['Meeting Notes', 'Local AI', 'Privacy'],
   readTime: '2 min read',
@@ -19,11 +20,11 @@ export const audioFilePost = {
   blocks: [
     {
       type: 'paragraph',
-      text: '“I don’t use it enough” and “my team won’t use it” are two very different reasons to cancel a subscription. If I’ve spent an hour interviewing a customer, I want their exact words.',
+      text: 'An hour-long interview in Voice Memos takes an hour to play back. Thankfully you can skip the part where you hold your iPhone up to your Mac’s microphone.',
     },
     {
       type: 'paragraph',
-      text: 'If you recorded the interview in Voice Memos on your iPhone, AirDrop it to your Mac. You can give muesli the M4A file as is.',
+      text: 'AirDrop the M4A to your Mac and open it in muesli. You can import an MP3, WAV or MP4 the same way. Download the local models first and you can do the rest offline.',
     },
     { type: 'heading', text: 'From Voice Memos to a transcript' },
     {
@@ -41,7 +42,7 @@ export const audioFilePost = {
       src: '/tour/0.8.7/voice-memo.gif',
       alt: 'Choose on-device summaries, import a voice memo in Meetings, open Transcript, then choose Export Transcript.',
     },
-    { type: 'heading', text: 'Want to know who said what?' },
+    { type: 'heading', text: 'How do I tell the two speakers apart?' },
     {
       type: 'audioExample',
       src: '/examples/interviews.m4a?v=2',
@@ -60,7 +61,7 @@ export const audioFilePost = {
     },
     {
       type: 'paragraph',
-      text: 'Open `interviews.md` to see the speaker labels. In the clip above, muesli picked up the second speaker five seconds in, right on “Thursday works for me.” You’ll still have to put names to the voices.',
+      text: 'Open `interviews.md`. Five seconds into the clip above, “Thursday works for me” belongs to the second speaker. That’s the change you’re looking for in the labels. You’ll still have to put names to the voices.',
     },
     {
       type: 'paragraph',
@@ -74,7 +75,7 @@ export const audioFilePost = {
     { type: 'heading', text: 'Can I get plain text instead?' },
     {
       type: 'paragraph',
-      text: 'Yes. The [transcribe command](/docs/cli/transcribe/) prints plain text by default. This version uses the same downloaded model and writes the transcript to a text file.',
+      text: 'The [transcribe command](/docs/cli/transcribe/) gives you plain text by default. Leave out the speaker labels and save the result to a text file like this.',
     },
     {
       type: 'code',

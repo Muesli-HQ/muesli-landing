@@ -1,8 +1,8 @@
 // These comparisons are checked against released muesli features, not main.
 export const reviewed = '2026-10-29';
 export const muesliSources = [
-  ['muesli 0.8.5 features, requirements and data paths', 'https://github.com/Muesli-HQ/muesli/blob/v0.8.5/README.md'],
-  ['muesli 0.8.5 release', 'https://github.com/Muesli-HQ/muesli/releases/tag/v0.8.5'],
+  ['Mac features, requirements and data paths at the time of review', 'https://github.com/Muesli-HQ/muesli/blob/v0.8.5/README.md'],
+  ['Release notes for the reviewed build', 'https://github.com/Muesli-HQ/muesli/releases/tag/v0.8.5'],
 ];
 
 const desktopSources = [

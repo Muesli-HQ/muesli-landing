@@ -2,8 +2,9 @@ export const longDictationPost = {
   path: '/blog/recover-lost-dictation-mac',
   title: 'Does Wispr Flow keep losing your long yapping sessions?',
   seoTitle: 'How to save and retranscribe long dictations on Mac | muesli',
-  description: 'Turn on Keep long dictation recordings in muesli before your next rant. You can replay the audio on your Mac or transcribe it again offline with another speech model.',
+  description: 'Keep long recordings on your Mac so you can replay a dictation or run it through another model. Here’s what you can recover if you forgot to turn it on.',
   date: '2026-12-16',
+  modifiedDate: '2027-01-01',
   category: 'Dictation',
   tags: ['Dictation', 'Local AI'],
   readTime: '2 min read',
@@ -20,7 +21,7 @@ export const longDictationPost = {
   blocks: [
     {
       type: 'paragraph',
-      text: 'You’ve just spent ten minutes explaining a bug to Claude Code. Halfway through, you worked out why it only happens on the second login. You stop dictating. The cursor is still blinking in an empty box.',
+      text: 'You’ve spent ten minutes explaining a bug to Claude Code and somewhere in the middle of all that yapping you’ve figured out why it happens only on the second login. You let go of the key and there’s absolutely nothing in the text box.',
     },
     {
       type: 'paragraph',
@@ -28,7 +29,7 @@ export const longDictationPost = {
     },
     {
       type: 'paragraph',
-      text: 'That’s why we built **Keep long dictation recordings** into muesli. You decide what counts as long. We keep the audio on your Mac so you can go straight back to minute six.',
+      text: 'So we added **Keep long dictation recordings** to muesli. You decide what qualifies as long. The next time this happens, you can go straight back to minute six.',
     },
     { type: 'heading', text: 'How to save long dictations on your Mac' },
     {
@@ -56,7 +57,7 @@ export const longDictationPost = {
     { type: 'heading', text: 'What if I get no text at all?' },
     {
       type: 'paragraph',
-      text: 'Open **Dictations** in muesli. If the text is there, copy it. If transcription failed, look under **Recordings to recover**. When muesli has a recovery copy, you can retry even if you never turned on long recordings.',
+      text: 'First check **Dictations**. If the text is there, copy it. If transcription failed, look under **Recordings to recover**. It’s worth checking even if you never turned on long recordings. There may still be a recovery copy.',
     },
     {
       type: 'paragraph',
