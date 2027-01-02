@@ -3014,20 +3014,22 @@ function FloatingNav({ className, children }) {
   return <nav ref={navRef} className={`${className} floating-nav`}>{children}</nav>;
 }
 
-function ProductPageNav({ downloadHref = downloadUrl }) {
+function ProductPageNav({ windows = false, downloadHref = windows ? windowsProduct.downloadUrl : downloadUrl }) {
   return (
     <FloatingNav className="product-nav">
-      <a className="brand" href="/" aria-label="muesli home">
+      <a className="brand" href={windows ? '/windows' : '/'} aria-label="muesli home">
         <img src={iconUrl} alt="muesli local speech-to-text app icon" />
         <span>muesli</span>
       </a>
       <div className="product-nav-links">
-        <ProductMenu />
+        {windows ? <a href="/windows">Windows</a> : <ProductMenu />}
         <a href="/ios">iPhone</a>
-        <a href="/#privacy">Privacy</a>
+        <a href={windows ? '/windows/privacy' : '/#privacy'}>Privacy</a>
         <a href="/blog/">Blog</a>
-        <a href="/docs/">Docs</a>
-        <a href="/changelog">Releases</a>
+        {windows ? <a href="/windows#faq">Help</a> : <>
+          <a href="/docs/">Docs</a>
+          <a href="/changelog">Releases</a>
+        </>}
         <a className="product-nav-cta download-cta" href={downloadHref}>
           <Download size={17} />
           Download
@@ -3149,6 +3151,7 @@ function GuideTable({ caption, table }) {
 }
 
 function BodhanArticle({ post }) {
+  const windows = post.platform === 'windows';
   const articleRef = useRef(null);
   const relatedPosts = articlePosts.filter(other => {
     if (other.path === post.path) return false;
@@ -3196,7 +3199,7 @@ function BodhanArticle({ post }) {
   }]);
   return <main className="product-page article-page bodhan-page">
     <JsonLd data={schema} />
-    <ProductPageNav />
+    <ProductPageNav windows={windows} />
     <article>
       <header className={`bodhan-hero${post.imageInBody ? ' article-guide-hero' : post.imageBanner ? ' article-banner-hero' : ''}`}>
         <div>
@@ -3255,7 +3258,7 @@ function BodhanArticle({ post }) {
         </footer>}
       </div>
     </article>
-    <SiteFooterDirectory />
+    <SiteFooterDirectory windows={windows} />
   </main>;
 }
 

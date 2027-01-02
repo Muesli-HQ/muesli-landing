@@ -72,6 +72,30 @@
       "destination": "/windows/index.html"
     },
     {
+      "source": "/blog/dictation-without-word-limits",
+      "destination": "/blog/dictation-without-word-limits/index.html"
+    },
+    {
+      "source": "/blog/dictation-without-a-subscription",
+      "destination": "/blog/dictation-without-a-subscription/index.html"
+    },
+    {
+      "source": "/blog/dictate-offline-without-internet",
+      "destination": "/blog/dictate-offline-without-internet/index.html"
+    },
+    {
+      "source": "/blog/where-dictation-audio-goes",
+      "destination": "/blog/where-dictation-audio-goes/index.html"
+    },
+    {
+      "source": "/blog/dictation-latency-mac",
+      "destination": "/blog/dictation-latency-mac/index.html"
+    },
+    {
+      "source": "/blog/free-voice-dictation-windows",
+      "destination": "/blog/free-voice-dictation-windows/index.html"
+    },
+    {
       "source": "/blog/tinyasr-offline-dictation-mac",
       "destination": "/blog/tinyasr-offline-dictation-mac/index.html"
     },
