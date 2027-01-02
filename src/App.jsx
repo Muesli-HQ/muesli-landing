@@ -3153,8 +3153,13 @@ function BodhanArticle({ post }) {
   const relatedPosts = articlePosts.filter(other => {
     if (other.path === post.path) return false;
     if (post.series) return other.series === post.series;
-    return !post.artSource || other.artSource;
+    return post.artSource ? other.artSource : other.tags.some(tag => post.tags.includes(tag));
   });
+  if (!post.series) {
+    const relevance = other => Number(other.category === post.category) +
+      other.tags.filter(tag => post.tags.includes(tag)).length;
+    relatedPosts.sort((a, b) => relevance(b) - relevance(a));
+  }
   useEffect(() => {
     if (!post.blocks.some(block => block.type === 'tweet')) return;
     const loadTweets = () => {
@@ -3216,6 +3221,16 @@ function BodhanArticle({ post }) {
             ? <div className="article-tweet" key={block.url}><blockquote className="twitter-tweet" data-dnt="true" data-conversation="none" data-theme="light"><p>{block.text}</p><a href={block.url}>{block.author} · {block.date}</a></blockquote></div>
           : block.type === 'medicalDictationTutorial'
             ? <MedicalDictationTutorial key={index} />
+          : block.type === 'walkthrough'
+            ? <figure id="walkthrough" className="article-guide-image article-walkthrough" key={block.src}>
+                <video controls playsInline preload="none" width="1440" height="900"
+                  src={block.src} poster={block.poster} aria-label={block.title} />
+                <figcaption>
+                  <span>{block.title}</span>
+                  <a href={block.src} aria-label={`Open video in a new tab. ${block.title}, ${block.duration} seconds`}
+                    target="_blank" rel="noopener">MP4 · {block.duration}s</a>
+                </figcaption>
+              </figure>
           : block.type === 'tutorial'
             ? <figure className="article-guide-image" key={index}>
                 <img src={block.src} alt={block.alt} width="900" height="560" loading="lazy" />
@@ -3233,7 +3248,7 @@ function BodhanArticle({ post }) {
             : <p key={index}><ArticleInline text={block.text} /></p>)}
         <aside className="bodhan-related" aria-label="Related articles">
           <h2>{post.series || (post.artSource ? "More on Bodhan" : "More guides")}</h2>
-          {relatedPosts.map(other => <a key={other.path} href={`${other.path}/`}>{boldBrand(other.title)} →</a>)}
+          {relatedPosts.slice(0, 4).map(other => <a key={other.path} href={`${other.path}/`}>{boldBrand(other.title)} →</a>)}
         </aside>
         {post.artSource && <footer className="bodhan-art-credit">
           Cover: <cite>{post.artTitle}</cite>{post.artDate ? ` (${post.artDate})` : ''} by {post.artArtist || 'Raja Ravi Varma'}. <a href={post.artSource}>{post.artCollection || 'Wikimedia Commons'}</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">Public domain</a>.

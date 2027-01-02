@@ -17,7 +17,7 @@
   </url>
   <url>
     <loc>https://muesli.works/blog</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -202,6 +202,38 @@
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
+    <loc>https://muesli.works/blog/tinyasr-offline-dictation-mac/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://muesli.works/blog/vidshot-bug-report-mac/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://muesli.works/blog/record-meeting-screen-mac/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://muesli.works/blog/calendar-meetings-mac-menu-bar/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://muesli.works/blog/ask-meeting-transcripts-mac/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://muesli.works/blog/dictation-hotkey-delay-mac/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://muesli.works/blog/dictation-dictionary-mac-iphone/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://muesli.works/blog/update-dictation-cleanup-models-mac/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
     <loc>https://muesli.works/blog/bodhan-indic-transcription-mac/</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
@@ -262,11 +294,11 @@
   </url>
   <url>
     <loc>https://muesli.works/docs/cli/transcribe/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://muesli.works/docs/cli/models/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://muesli.works/docs/cli/dictionary/</loc>

@@ -72,6 +72,38 @@
       "destination": "/windows/index.html"
     },
     {
+      "source": "/blog/tinyasr-offline-dictation-mac",
+      "destination": "/blog/tinyasr-offline-dictation-mac/index.html"
+    },
+    {
+      "source": "/blog/vidshot-bug-report-mac",
+      "destination": "/blog/vidshot-bug-report-mac/index.html"
+    },
+    {
+      "source": "/blog/record-meeting-screen-mac",
+      "destination": "/blog/record-meeting-screen-mac/index.html"
+    },
+    {
+      "source": "/blog/calendar-meetings-mac-menu-bar",
+      "destination": "/blog/calendar-meetings-mac-menu-bar/index.html"
+    },
+    {
+      "source": "/blog/ask-meeting-transcripts-mac",
+      "destination": "/blog/ask-meeting-transcripts-mac/index.html"
+    },
+    {
+      "source": "/blog/dictation-hotkey-delay-mac",
+      "destination": "/blog/dictation-hotkey-delay-mac/index.html"
+    },
+    {
+      "source": "/blog/dictation-dictionary-mac-iphone",
+      "destination": "/blog/dictation-dictionary-mac-iphone/index.html"
+    },
+    {
+      "source": "/blog/update-dictation-cleanup-models-mac",
+      "destination": "/blog/update-dictation-cleanup-models-mac/index.html"
+    },
+    {
       "source": "/blog/one-pass-dictation-mac",
       "destination": "/blog/one-pass-dictation-mac/index.html"
     },
